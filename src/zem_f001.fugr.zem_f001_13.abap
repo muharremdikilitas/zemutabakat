@@ -52,11 +52,6 @@ function zem_f001_13 .
 *  select * from zem_t004 up to 1 rows order by primary key. "#EC CI_ALL_FIELDS_NEEDED
 *  endselect.
 
-select lifnr  name1 from  lfa1 into corresponding fields of table lt_lifnr.
-
-  select kunnr name1 from   kna1 into corresponding fields of table lt_kunnr .
-
-
   select * into e_mdata from zem_t011 up to 1 rows "#EC CI_ALL_FIELDS_NEEDED
                                 where bukrs eq i_bukrs
                                 and   gjahr eq i_gjahr
@@ -90,6 +85,16 @@ select lifnr  name1 from  lfa1 into corresponding fields of table lt_lifnr.
 *          and   gjahr eq i_gjahr
 *          and   perio eq i_perio.
     endcase .
+
+    if lt_itab_mut[] is not initial.
+      select supplier as lifnr suppliername as name1 from i_supplier into corresponding fields of table lt_lifnr
+        for all entries in lt_itab_mut
+        where supplier = lt_itab_mut-accno.
+
+      select customer as kunnr customername as name1 from i_customer into corresponding fields of table lt_kunnr
+        for all entries in lt_itab_mut
+        where customer = lt_itab_mut-accno.
+    endif.
 
 
 *   Collect Table ..

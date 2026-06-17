@@ -652,7 +652,9 @@ endloop.
 
   endif.
 
-  select mandt blart from zem_t023 into table lt_t023 .
+  select mandt blart from zem_t023 into table lt_t023
+    where blart is not initial
+    order by primary key.
 
   loop at lt_t023 into ls_t023.
     lr_t023-sign = 'I' .

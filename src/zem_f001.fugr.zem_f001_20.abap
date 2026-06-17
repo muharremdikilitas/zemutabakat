@@ -59,24 +59,22 @@ PAFKT       type zem_t015-pafkt,
 
     select * into corresponding fields of ls_t017 "#EC CI_ALL_FIELDS_NEEDED
           from zem_t017 as t017
-   left outer join kna1 as k1 on t017~accno eq k1~kunnr
        where t017~accno eq i_bpid
          and t017~btype eq 'B'
          and t017~bukrs eq i_bukrs order by t017~accno.
     endselect.
 
-    select single name1 from kna1 into lv_name1 where kunnr eq i_bpid.
+    select single customername from i_customer into lv_name1 where customer eq i_bpid.
 
     if lv_name1 is  initial.
 
       select * into corresponding fields of ls_t017 from zem_t017 as t017 "#EC CI_ALL_FIELDS_NEEDED
-                                             left outer join lfa1 as k1 on t017~accno eq k1~lifnr
                                                  where t017~accno eq i_bpid
                                                    and t017~btype eq 'B'
                                                    and t017~bukrs eq i_bukrs order by t017~accno.
       endselect.
 
-      select single name1 from lfa1 into lv_name1 where lifnr eq i_bpid.
+      select single suppliername from i_supplier into lv_name1 where supplier eq i_bpid.
       perform user_exit_account_name(zem_p000) using 'K' i_bpid changing lv_name1 .   "#EC PF_NUM_ARG
 
     else.
@@ -150,7 +148,7 @@ PAFKT       type zem_t015-pafkt,
 
 
     select * into corresponding fields of ls_t017 "#EC CI_ALL_FIELDS_NEEDED
-         from zem_t017 as t017 left outer join kna1 as k1 on t017~accno eq k1~kunnr
+         from zem_t017 as t017
 
               where t017~accno eq i_kunnr
                 and t017~btype eq 'D'
@@ -159,7 +157,7 @@ PAFKT       type zem_t015-pafkt,
     endselect.
 
 
-    select single name1 from kna1 into lv_name1 where kunnr eq i_kunnr.
+    select single customername from i_customer into lv_name1 where customer eq i_kunnr.
 
     perform user_exit_account_name(zem_p000) using 'D'    "#EC PF_NUM_ARG
                                                    i_kunnr
@@ -245,14 +243,14 @@ PAFKT       type zem_t015-pafkt,
   elseif i_lifnr is not initial.
 
     select * into corresponding fields of ls_t017 "#EC CI_ALL_FIELDS_NEEDED
-         from zem_t017 as t017 left outer join lfa1 as ll on t017~accno eq ll~lifnr up to 1 rows
+         from zem_t017 as t017 up to 1 rows
             where t017~accno eq i_lifnr
               and t017~btype eq 'K'
-              and t017~bukrs eq i_bukrs order by ll~lifnr.
+              and t017~bukrs eq i_bukrs order by t017~accno.
     endselect.
 
-    select single name1 from lfa1 into lv_name1
-            where lifnr eq i_lifnr.
+    select single suppliername from i_supplier into lv_name1
+            where supplier eq i_lifnr.
 
     baint = ls_t017-bares.
     bsint = ls_t017-bsres.

@@ -267,12 +267,7 @@ function zem_f001_38.
 
     replace '.' with ',' into lv_netwr .
 
-    call function 'FKK_AMOUNT_CHECK_AND_CONVERT'
-      exporting
-        i_amount   = lv_netwr
-        i_waers    = ls_c-waers
-      importing
-        e_amount_c = lv_netwr.
+    condense lv_netwr no-gaps.
 
     concatenate lv_text_v lv_count 'Adet' lv_netwr ls_c-waers '-' into lv_text_v separated by space .
 
@@ -303,12 +298,7 @@ function zem_f001_38.
 
     replace '.' with ',' into lv_netwr .
 
-    call function 'FKK_AMOUNT_CHECK_AND_CONVERT'
-      exporting
-        i_amount   = lv_netwr
-        i_waers    = ls_c-waers
-      importing
-        e_amount_c = lv_netwr.
+    condense lv_netwr no-gaps.
 
     lv_tutar = lv_netwr.
     concatenate '-' lv_tutar into lv_tutar.

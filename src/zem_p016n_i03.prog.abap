@@ -4,13 +4,8 @@
 define netwr .
 
   replace '.' with ',' into &1 .
-
-  call function 'FKK_AMOUNT_CHECK_AND_CONVERT'
-    exporting
-      i_amount   = &1
-      i_waers    = 'TRY'
-    importing
-      e_amount_c = &2.
+  &2 = &1.
+  condense &2 no-gaps.
 
 end-of-definition .
 
@@ -168,17 +163,19 @@ return.
     progress_indicator( text-p01 ).
 
 *-
-    select ka~kunnr ka~lifnr ka~name1 ka~land1 ka~loevm ka~sperr kb~loevm kb~sperr
-       from kna1 as ka inner join knb1 as kb on kb~kunnr eq ka~kunnr
+    select ka~customer as kunnr ka~supplier as lifnr ka~customername as name1 ka~country as land1
+           ka~deletionindicator as loevm ka~postingisblocked as sperr
+           kb~deletionindicator as bloevm kb~postingisblocked as bsperr
+       from i_customer as ka inner join i_customercompany as kb on kb~customer eq ka~customer
       into table lt_customer
-      where ka~kunnr in s_kunnr
-      and   ka~loevm in gr_loevm
-      and   ka~sperr in gr_sperr
-      and   kb~loevm in gr_bloevm
-      and   kb~sperr in gr_bsperr
-      and   kb~bukrs eq p_bukrs
-      and   kb~akont in s_akont
-      and   ka~ktokd in s_ktokd .
+      where ka~customer in s_kunnr
+      and   ka~deletionindicator in gr_loevm
+      and   ka~postingisblocked in gr_sperr
+      and   kb~deletionindicator in gr_bloevm
+      and   kb~postingisblocked in gr_bsperr
+      and   kb~companycode eq p_bukrs
+      and   kb~reconciliationaccount in s_akont
+      and   ka~customeraccountgroup in s_ktokd .
 
     loop at lt_customer into data(ls_customer) .
       append initial line to mt_list assigning field-symbol(<fs_customer>) .
@@ -683,7 +680,9 @@ endif.
     loop at mt_list into ls_list_tmp where kunnr eq ms_list-kunnr   "#EC CI_STDSEQ
                                      and   icon  eq icon_led_green .
 
-      select * from zem_t024 into table lt_t024 . "#EC CI_ALL_FIELDS_NEEDED
+      select * from zem_t024 into table lt_t024 "#EC CI_ALL_FIELDS_NEEDED
+        where btype = 'D'
+        order by primary key.
       select * from t074t into table lt_t074t "#EC CI_ALL_FIELDS_NEEDED
         where koart = 'D' order by primary key.
 

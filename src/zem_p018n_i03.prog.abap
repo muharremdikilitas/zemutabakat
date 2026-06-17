@@ -5,13 +5,8 @@
 define netwr .
 
   replace '.' with ',' into &1 .
-
-  call function 'FKK_AMOUNT_CHECK_AND_CONVERT'
-    exporting
-      i_amount   = &1
-      i_waers    = 'TRY'
-    importing
-      e_amount_c = &2.
+  &2 = &1.
+  condense &2 no-gaps.
 
 end-of-definition .
 
@@ -170,17 +165,19 @@ return.
     progress_indicator( text-p01 ).
 
 *-
-    select ka~lifnr ka~kunnr ka~name1 ka~land1 ka~loevm ka~sperr kb~loevm kb~sperr
-       from lfa1 as ka inner join lfb1 as kb on kb~lifnr eq ka~lifnr
+    select ka~supplier as lifnr ka~customer as kunnr ka~suppliername as name1 ka~country as land1
+           ka~deletionindicator as loevm ka~postingisblocked as sperr
+           kb~deletionindicator as bloevm kb~postingisblocked as bsperr
+       from i_supplier as ka inner join i_suppliercompany as kb on kb~supplier eq ka~supplier
       into table lt_vendor
-      where ka~lifnr in s_lifnr
-      and   ka~loevm in gr_loevm
-      and   ka~sperr in gr_sperr
-      and   kb~loevm in gr_bloevm
-      and   kb~sperr in gr_bsperr
-      and   kb~bukrs eq p_bukrs
-      and   kb~akont in s_akont
-      and   ka~ktokk in s_ktokk .
+      where ka~supplier in s_lifnr
+      and   ka~deletionindicator in gr_loevm
+      and   ka~postingisblocked in gr_sperr
+      and   kb~deletionindicator in gr_bloevm
+      and   kb~postingisblocked in gr_bsperr
+      and   kb~companycode eq p_bukrs
+      and   kb~reconciliationaccount in s_akont
+      and   ka~supplieraccountgroup in s_ktokk .
 
     loop at lt_vendor into data(ls_vendor) .
       append initial line to mt_list assigning field-symbol(<fs_vendor>) .
@@ -830,7 +827,9 @@ endif.
     loop at mt_list into ls_list_tmp where lifnr eq ms_list-lifnr "#EC CI_STDSEQ
                                      and   icon  eq icon_led_green .
 
-      select * from zem_t024 into table lt_t024 . "#EC CI_ALL_FIELDS_NEEDED
+      select * from zem_t024 into table lt_t024 "#EC CI_ALL_FIELDS_NEEDED
+        where btype = 'K'
+        order by primary key.
       select * from t074t into table lt_t074t "#EC CI_ALL_FIELDS_NEEDED
         where koart = 'K' order by primary key.
 

@@ -35,9 +35,6 @@ function zem_f001_04 .
            name1 like lfa1-name1,
          end of lt_lifnr            .
 
-  select lifnr name1 from lfa1 into corresponding fields of table lt_lifnr .
-  select kunnr name1 from kna1 into corresponding fields of table lt_kunnr .
-
   select single @abap_true from zem_t004 into @data(lv_dummy). "#EC CI_NOFIELD
 
 *  case i_mtype .
@@ -58,6 +55,16 @@ function zem_f001_04 .
 *        and   accno eq i_accno
 *        and   btype eq i_btype .
 *  endcase .
+
+  if lt_itab[] is not initial.
+    select supplier as lifnr suppliername as name1 from i_supplier into corresponding fields of table lt_lifnr
+      for all entries in lt_itab
+      where supplier = lt_itab-accno.
+
+    select customer as kunnr customername as name1 from i_customer into corresponding fields of table lt_kunnr
+      for all entries in lt_itab
+      where customer = lt_itab-accno.
+  endif.
 
 
 * Collect Table ..

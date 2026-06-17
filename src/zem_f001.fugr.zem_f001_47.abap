@@ -157,7 +157,9 @@ function zem_f001_47.
          " lr_lv_waers for bkpf-waers     ,
           lr_t023  for zem_t023-blart .
 
-  select mandt blart from zem_t023 into table lt_t023 .
+  select mandt blart from zem_t023 into table lt_t023
+    where blart is not initial
+    order by primary key.
 
     if LV_KDATE1 is not INITIAL.
       endif.
@@ -225,7 +227,7 @@ function zem_f001_47.
 
   if ls_sirkod is not initial.
     if lv_upb_typ is initial.
-      select waers from t001 into lv_upb_typ up to 1 rows where bukrs = ls_sirkod.
+      select currency from i_companycode into lv_upb_typ up to 1 rows where companycode = ls_sirkod.
       endselect.
 
       if lv_upb_typ is initial.
@@ -368,7 +370,7 @@ endselect.
 
       if ls_accdtl-bukrs is not initial.
         if lv_upb_typ is initial.
-          select waers from t001 into lv_upb_typ up to 1 rows where bukrs = ls_accdtl-bukrs.
+          select currency from i_companycode into lv_upb_typ up to 1 rows where companycode = ls_accdtl-bukrs.
           endselect.
 
           if lv_upb_typ is initial.
@@ -894,7 +896,7 @@ endselect.
 
         if ls_sirkod is not initial.
           if lv_upb_typ is initial.
-            select waers from t001 into lv_upb_typ up to 1 rows where bukrs = ls_sirkod.
+            select currency from i_companycode into lv_upb_typ up to 1 rows where companycode = ls_sirkod.
             endselect.
 
             if lv_upb_typ is initial.
@@ -980,7 +982,7 @@ endselect.
 
         if ls_sirkod is not initial.
           if lv_upb_typ is initial.
-            select waers from t001 into lv_upb_typ up to 1 rows where bukrs = ls_sirkod.
+            select currency from i_companycode into lv_upb_typ up to 1 rows where companycode = ls_sirkod.
             endselect.
 
             if lv_upb_typ is initial.

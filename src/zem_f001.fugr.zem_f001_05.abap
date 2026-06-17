@@ -34,9 +34,6 @@ function zem_f001_05 .
          lv_cpudt(8)  type c,
          lt_itab      type zem_t050 occurs 0 with header line.
 
-  select lifnr name1 from lfa1 into corresponding fields of table lt_lifnr .
-  select kunnr name1 from kna1 into corresponding fields of table lt_kunnr .
-
   select single @abap_true from zem_t004 into @data(lv_dummy). "#EC CI_NOFIELD
 
   if i_stcd2 = '0000000001'.
@@ -82,6 +79,16 @@ function zem_f001_05 .
     endcase .
   endif .
 
+  if lt_itab[] is not initial.
+    select supplier as lifnr suppliername as name1 from i_supplier into corresponding fields of table lt_lifnr
+      for all entries in lt_itab
+      where supplier = lt_itab-accno.
+
+    select customer as kunnr customername as name1 from i_customer into corresponding fields of table lt_kunnr
+      for all entries in lt_itab
+      where customer = lt_itab-accno.
+  endif.
+
 *
   sort lt_itab  by stcd2.
   sort lt_kunnr by kunnr.
@@ -110,10 +117,10 @@ function zem_f001_05 .
                                                       lt_itab-accno
                                              changing e_detail-name1  .
 
-    select single xblnr from bkpf into e_detail-xblnr
-                       where bukrs  eq e_detail-bukrs
-                         and belnr  eq e_detail-belnr
-                         and gjahr  eq e_detail-gjahr.
+    select single documentreferenceid from i_journalentry into e_detail-xblnr
+                       where companycode       eq e_detail-bukrs
+                         and accountingdocument eq e_detail-belnr
+                         and fiscalyear        eq e_detail-gjahr.
 
     lv_dntam = e_detail-dntam.
     lv_dtxam = e_detail-dtxam.

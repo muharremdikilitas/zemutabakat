@@ -105,13 +105,8 @@ data: "gs_receipt       type ty_receipt,
 define netwr .
 
   replace '.' with ',' into &1 .
-
-  call function 'FKK_AMOUNT_CHECK_AND_CONVERT'
-    exporting
-      i_amount   = &1
-      i_waers    = 'TRY'
-    importing
-      e_amount_c = &2.
+  &2 = &1.
+  condense &2 no-gaps.
 
 
 end-of-definition .

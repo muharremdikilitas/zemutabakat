@@ -139,7 +139,9 @@ gv_curdt = sy-datum+6(2).
 
 select bukrs jcdpd jcldt jfndt jhmdy jstdt
   from zem_t005
-  into corresponding fields of table gt_t005.
+  into corresponding fields of table gt_t005
+  where bukrs is not initial
+  order by primary key.
 
 loop at gt_t005 into gs_t005.
 

@@ -33,9 +33,6 @@ function zem_f001_03 .
 
   data lt_itab type zem_t050 occurs 0 with header line .
 
-  select lifnr name1 from lfa1 into corresponding fields of table lt_lifnr .
-  select kunnr name1 from kna1 into corresponding fields of table lt_kunnr .
-
   select single @abap_true from zem_t004 into @data(lv_t004_exists). "#EC CI_NOFIELD
 
 
@@ -62,6 +59,16 @@ function zem_f001_03 .
 *        and   perio eq i_perio
 *        and   stcd2 eq i_stcd2.
   endcase .
+
+  if lt_itab[] is not initial.
+    select supplier as lifnr suppliername as name1 from i_supplier into corresponding fields of table lt_lifnr
+      for all entries in lt_itab
+      where supplier = lt_itab-accno.
+
+    select customer as kunnr customername as name1 from i_customer into corresponding fields of table lt_kunnr
+      for all entries in lt_itab
+      where customer = lt_itab-accno.
+  endif.
 
 
 * Collect Table ..

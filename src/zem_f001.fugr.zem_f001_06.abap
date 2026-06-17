@@ -99,21 +99,21 @@ function zem_f001_06.
     if bukrs is not initial.
 *
 *      if  rows is initial and lv_name1 is not initial.
-*        select a1~lifnr , a1~name1, a1~land1 into corresponding fields of table @lt_lfa1 from lfa1 as a1
-*                                                                                   inner join lfb1 as b1 on ( a1~lifnr eq b1~lifnr )
+*        select a1~supplier as lifnr, a1~suppliername as name1, a1~country as land1 into corresponding fields of table @lt_lfa1 from i_supplier as a1
+*                                                                                   inner join i_suppliercompany as b1 on ( a1~supplier eq b1~supplier )
 *                                                           where a1~name1 like @lv_name1
 *                                                             and b1~bukrs in @lr_bukrs_opt.
 *      elseif rows is not initial and lv_name1 is initial.
-*        select a1~lifnr , a1~name1, a1~land1 into corresponding fields of table @lt_lfa1 up to @rows rows from lfa1 as a1
-*                                                                                                    inner join lfb1 as b1 on ( a1~lifnr eq b1~lifnr )
+*        select a1~supplier as lifnr, a1~suppliername as name1, a1~country as land1 into corresponding fields of table @lt_lfa1 up to @rows rows from i_supplier as a1
+*                                                                                                    inner join i_suppliercompany as b1 on ( a1~supplier eq b1~supplier )
 *                                                           where b1~bukrs in @lr_bukrs_opt.
 *      elseif rows is initial and lv_name1 is initial.
-*        select a1~lifnr , a1~name1, a1~land1 into corresponding fields of table @lt_lfa1 from lfa1 as a1
-*                                                                                   inner join lfb1 as b1 on ( a1~lifnr eq b1~lifnr )
+*        select a1~supplier as lifnr, a1~suppliername as name1, a1~country as land1 into corresponding fields of table @lt_lfa1 from i_supplier as a1
+*                                                                                   inner join i_suppliercompany as b1 on ( a1~supplier eq b1~supplier )
 *                                                    where b1~bukrs in @lr_bukrs_opt.
 *      elseif rows is not initial and lv_name1 is not initial.
-*        select a1~lifnr , a1~name1, a1~land1 into corresponding fields of table @lt_lfa1 up to @rows rows from lfa1 as a1
-*                                                                                                    inner join lfb1 as b1 on ( a1~lifnr eq b1~lifnr )
+*        select a1~supplier as lifnr, a1~suppliername as name1, a1~country as land1 into corresponding fields of table @lt_lfa1 up to @rows rows from i_supplier as a1
+*                                                                                                    inner join i_suppliercompany as b1 on ( a1~supplier eq b1~supplier )
 *                                                           where a1~name1 like @lv_name1
 *                                                             and b1~bukrs in @lr_bukrs_opt.
 *      endif.
@@ -124,9 +124,17 @@ function zem_f001_06.
       "  select * from lfa1 into corresponding fields of table lt_lfa1  "#EC CI_ALL_FIELDS_NEEDED
       "     where name1 like lv_name1. "#EC CI_NOFIELD
       elseif rows is not initial and lv_name1 is initial.
-        select lifnr name1 land1 from lfa1 into corresponding fields of table lt_lfa1 up to rows rows .
+        select supplier as lifnr suppliername as name1 country as land1
+          from i_supplier
+          into corresponding fields of table lt_lfa1 up to rows rows
+          where supplier is not initial
+          order by primary key.
       elseif rows is initial and lv_name1 is initial.
-        select lifnr name1 land1 from lfa1 into corresponding fields of table lt_lfa1.
+        select supplier as lifnr suppliername as name1 country as land1
+          from i_supplier
+          into corresponding fields of table lt_lfa1
+          where supplier is not initial
+          order by primary key.
       elseif rows is not initial and lv_name1 is not initial.
       "  select lifnr  name1 land1 from lfa1 into corresponding fields of table lt_lfa1 up to rows rows where name1 like lv_name1. "#EC CI_NOFIELD
       endif.
@@ -142,28 +150,28 @@ function zem_f001_06.
 
       if  rows is initial and lv_name1 is not initial.
 
-        select a1~kunnr  a1~name1 a1~land1 into corresponding fields of table lt_kna1 from kna1 as a1
-                                                      inner join knb1 as b1 on ( a1~kunnr eq b1~kunnr )
-                                                           where a1~name1 like lv_name1
-                                                             and b1~bukrs in lr_bukrs_opt.
+        select a1~customer as kunnr a1~customername as name1 a1~country as land1 into corresponding fields of table lt_kna1 from i_customer as a1
+                                                      inner join i_customercompany as b1 on ( a1~customer eq b1~customer )
+                                                           where a1~customername like lv_name1
+                                                             and b1~companycode in lr_bukrs_opt.
 
 
       elseif rows is not initial and lv_name1 is initial.
 
-        select  a1~kunnr  a1~name1 a1~land1 into corresponding fields of table lt_kna1 up to rows rows from kna1 as a1
-                                                                                                     inner join knb1 as b1 on ( a1~kunnr eq b1~kunnr )
-                                                                                                      where b1~bukrs in lr_bukrs_opt.
+        select  a1~customer as kunnr a1~customername as name1 a1~country as land1 into corresponding fields of table lt_kna1 up to rows rows from i_customer as a1
+                                                                                                     inner join i_customercompany as b1 on ( a1~customer eq b1~customer )
+                                                                                                      where b1~companycode in lr_bukrs_opt.
       elseif rows is initial and lv_name1 is initial.
 
-        select  a1~kunnr  a1~name1 a1~land1 into corresponding fields of table lt_kna1 from kna1 as a1
-                                                                                    inner join knb1 as b1 on ( a1~kunnr eq b1~kunnr )
-                                                                                     where b1~bukrs in lr_bukrs_opt.
+        select  a1~customer as kunnr a1~customername as name1 a1~country as land1 into corresponding fields of table lt_kna1 from i_customer as a1
+                                                                                    inner join i_customercompany as b1 on ( a1~customer eq b1~customer )
+                                                                                     where b1~companycode in lr_bukrs_opt.
       elseif rows is not initial and lv_name1 is not initial.
 
-        select  a1~kunnr  a1~name1 a1~land1 into corresponding fields of table lt_kna1 up to rows rows from kna1 as a1
-                                                                                                     inner join knb1 as b1 on ( a1~kunnr eq b1~kunnr )
-                                                                                                            where a1~name1 like lv_name1
-                                                                                                              and b1~bukrs in lr_bukrs_opt.
+        select  a1~customer as kunnr a1~customername as name1 a1~country as land1 into corresponding fields of table lt_kna1 up to rows rows from i_customer as a1
+                                                                                                     inner join i_customercompany as b1 on ( a1~customer eq b1~customer )
+                                                                                                            where a1~customername like lv_name1
+                                                                                                              and b1~companycode in lr_bukrs_opt.
       endif.
 
     elseif bukrs is initial.
@@ -171,9 +179,17 @@ function zem_f001_06.
       if  rows is initial and lv_name1 is not initial.
 "        select kunnr  name1 land1 from kna1 into corresponding fields of table lt_kna1 where name1 like lv_name1.  "#EC CI_NOFIELD
       elseif rows is not initial and lv_name1 is initial.
-        select kunnr  name1 land1 from kna1 into corresponding fields of table lt_kna1 up to rows rows .
+        select customer as kunnr customername as name1 country as land1
+          from i_customer
+          into corresponding fields of table lt_kna1 up to rows rows
+          where customer is not initial
+          order by primary key.
       elseif rows is initial and lv_name1 is initial.
-        select kunnr  name1 land1 from kna1 into corresponding fields of table lt_kna1.
+        select customer as kunnr customername as name1 country as land1
+          from i_customer
+          into corresponding fields of table lt_kna1
+          where customer is not initial
+          order by primary key.
 *      elseif rows is not initial and lv_name1 is not initial.
 *        select kunnr  name1 land1 from kna1 into corresponding fields of table lt_kna1 up to rows rows where name1 like lv_name1. "#EC CI_NOFIELD
       endif.
@@ -233,28 +249,28 @@ function zem_f001_06.
 
       if  rows is initial and lv_name1 is not initial.
 
-        select a1~kunnr a1~name1 a1~land1 into corresponding fields of table lt_kna1 from kna1 as a1
-                                                      inner join knb1 as b1 on ( a1~kunnr eq b1~kunnr )
-                                                           where a1~name1 like lv_name1
-                                                             and b1~bukrs in lr_bukrs_opt.
+        select a1~customer as kunnr a1~customername as name1 a1~country as land1 into corresponding fields of table lt_kna1 from i_customer as a1
+                                                      inner join i_customercompany as b1 on ( a1~customer eq b1~customer )
+                                                           where a1~customername like lv_name1
+                                                             and b1~companycode in lr_bukrs_opt.
 
 
       elseif rows is not initial and lv_name1 is initial.
 
-        select a1~kunnr a1~name1 a1~land1 into corresponding fields of table lt_kna1 up to rows rows from kna1 as a1
-                                                                      inner join knb1 as b1 on ( a1~kunnr eq b1~kunnr )
-                                                           where b1~bukrs in lr_bukrs_opt.
+        select a1~customer as kunnr a1~customername as name1 a1~country as land1 into corresponding fields of table lt_kna1 up to rows rows from i_customer as a1
+                                                                      inner join i_customercompany as b1 on ( a1~customer eq b1~customer )
+                                                           where b1~companycode in lr_bukrs_opt.
       elseif rows is initial and lv_name1 is initial.
 
-        select a1~kunnr a1~name1 a1~land1 into corresponding fields of table lt_kna1 from kna1 as a1
-                                                      inner join knb1 as b1 on ( a1~kunnr eq b1~kunnr )
-                                                    where b1~bukrs in lr_bukrs_opt.
+        select a1~customer as kunnr a1~customername as name1 a1~country as land1 into corresponding fields of table lt_kna1 from i_customer as a1
+                                                      inner join i_customercompany as b1 on ( a1~customer eq b1~customer )
+                                                    where b1~companycode in lr_bukrs_opt.
       elseif rows is not initial and lv_name1 is not initial.
 
-        select a1~kunnr a1~name1 a1~land1 into corresponding fields of table lt_kna1 up to rows rows from kna1 as a1
-                                                                      inner join knb1 as b1 on ( a1~kunnr eq b1~kunnr )
-                                                           where a1~name1 like lv_name1
-                                                             and b1~bukrs in lr_bukrs_opt.
+        select a1~customer as kunnr a1~customername as name1 a1~country as land1 into corresponding fields of table lt_kna1 up to rows rows from i_customer as a1
+                                                                      inner join i_customercompany as b1 on ( a1~customer eq b1~customer )
+                                                           where a1~customername like lv_name1
+                                                             and b1~companycode in lr_bukrs_opt.
       endif.
 
     elseif bukrs is initial.
@@ -263,9 +279,17 @@ function zem_f001_06.
         "select * from kna1 into corresponding fields of table lt_kna1  "#EC CI_ALL_FIELDS_NEEDED
          " where name1 like lv_name1. "#EC CI_NOFIELD
       elseif rows is not initial and lv_name1 is initial.
-        select kunnr name1 land1 from kna1 into corresponding fields of table lt_kna1 up to  rows rows .
+        select customer as kunnr customername as name1 country as land1
+          from i_customer
+          into corresponding fields of table lt_kna1 up to  rows rows
+          where customer is not initial
+          order by primary key.
       elseif rows is initial and lv_name1 is initial.
-        select kunnr name1 land1 from kna1 into corresponding fields of table lt_kna1.
+        select customer as kunnr customername as name1 country as land1
+          from i_customer
+          into corresponding fields of table lt_kna1
+          where customer is not initial
+          order by primary key.
       elseif rows is not initial and lv_name1 is not initial.
 "        select kunnr name1 land1 from kna1 into corresponding fields of table lt_kna1 up to rows rows where name1 like lv_name1.  "#EC CI_NOFIELD
       endif.
@@ -312,9 +336,17 @@ function zem_f001_06.
 
    "   select partner name_org1 from but000 into corresponding fields of table lt_but000 where name_org1 like lv_name1.  "#EC CI_NOFIELD
     elseif rows is not initial and lv_name1 is initial.
-      select partner name_org1 from but000 into corresponding fields of table lt_but000 up to  rows rows .
+      select businesspartner as partner businesspartnername as name_org1
+        from i_businesspartner
+        into corresponding fields of table lt_but000 up to  rows rows
+        where businesspartner is not initial
+        order by primary key.
     elseif rows is initial and lv_name1 is initial.
-      select partner name_org1 from but000 into corresponding fields of table lt_but000.
+      select businesspartner as partner businesspartnername as name_org1
+        from i_businesspartner
+        into corresponding fields of table lt_but000
+        where businesspartner is not initial
+        order by primary key.
 *    elseif rows is not initial and lv_name1 is not initial.
 *      select partner name_org1 from but000 into corresponding fields of table lt_but000 up to rows rows where name_org1 like lv_name1.  "#EC CI_NOFIELD
 *      exec sql.
@@ -417,9 +449,17 @@ function zem_f001_06.
 
      " select partner name_org1 from but000 into corresponding fields of table lt_but000 where name_org1 like lv_name1.  "#EC CI_NOFIELD
     elseif rows is not initial and lv_name1 is initial.
-      select partner name_org1 from but000 into corresponding fields of table lt_but000 up to  rows rows .
+      select businesspartner as partner businesspartnername as name_org1
+        from i_businesspartner
+        into corresponding fields of table lt_but000 up to  rows rows
+        where businesspartner is not initial
+        order by primary key.
     elseif rows is initial and lv_name1 is initial.
-      select partner name_org1 from but000 into corresponding fields of table lt_but000.
+      select businesspartner as partner businesspartnername as name_org1
+        from i_businesspartner
+        into corresponding fields of table lt_but000
+        where businesspartner is not initial
+        order by primary key.
     elseif rows is not initial and lv_name1 is not initial.
     "  select partner name_org1 from but000 into corresponding fields of table lt_but000 up to rows rows where name_org1 like lv_name1. "#EC CI_NOFIELD
     endif.
@@ -461,19 +501,19 @@ function zem_f001_06.
     if bukrs is not initial.
 
       if  rows is initial and lv_name1 is not initial.
-        select a1~lifnr a1~name1 a1~land1 into corresponding fields of table lt_lfa1 from lfa1 as a1 inner join lfb1 as b1 on ( a1~lifnr eq b1~lifnr )
-                                                           where a1~name1 like lv_name1
-                                                             and b1~bukrs in lr_bukrs_opt.
+        select a1~supplier as lifnr a1~suppliername as name1 a1~country as land1 into corresponding fields of table lt_lfa1 from i_supplier as a1 inner join i_suppliercompany as b1 on ( a1~supplier eq b1~supplier )
+                                                           where a1~suppliername like lv_name1
+                                                             and b1~companycode in lr_bukrs_opt.
       elseif rows is not initial and lv_name1 is initial.
-        select a1~lifnr a1~name1 a1~land1 into corresponding fields of table lt_lfa1 up to rows rows from lfa1 as a1 inner join lfb1 as b1 on ( a1~lifnr eq b1~lifnr )
-                                                           where b1~bukrs in lr_bukrs_opt.
+        select a1~supplier as lifnr a1~suppliername as name1 a1~country as land1 into corresponding fields of table lt_lfa1 up to rows rows from i_supplier as a1 inner join i_suppliercompany as b1 on ( a1~supplier eq b1~supplier )
+                                                           where b1~companycode in lr_bukrs_opt.
       elseif rows is initial and lv_name1 is initial.
-        select a1~lifnr a1~name1 a1~land1 into corresponding fields of table lt_lfa1 from lfa1 as a1 inner join lfb1 as b1 on ( a1~lifnr eq b1~lifnr )
-                                                    where b1~bukrs in lr_bukrs_opt.
+        select a1~supplier as lifnr a1~suppliername as name1 a1~country as land1 into corresponding fields of table lt_lfa1 from i_supplier as a1 inner join i_suppliercompany as b1 on ( a1~supplier eq b1~supplier )
+                                                    where b1~companycode in lr_bukrs_opt.
       elseif rows is not initial and lv_name1 is not initial.
-        select a1~lifnr a1~name1 a1~land1 into corresponding fields of table lt_lfa1 up to rows rows from lfa1 as a1 inner join lfb1 as b1 on ( a1~lifnr eq b1~lifnr )
-                                                           where a1~name1 like lv_name1
-                                                             and b1~bukrs in lr_bukrs_opt.
+        select a1~supplier as lifnr a1~suppliername as name1 a1~country as land1 into corresponding fields of table lt_lfa1 up to rows rows from i_supplier as a1 inner join i_suppliercompany as b1 on ( a1~supplier eq b1~supplier )
+                                                           where a1~suppliername like lv_name1
+                                                             and b1~companycode in lr_bukrs_opt.
       endif.
 
     elseif bukrs is initial.
@@ -481,9 +521,17 @@ function zem_f001_06.
       if  rows is initial and lv_name1 is not initial.
 "        select lifnr name1 land1 from lfa1 into corresponding fields of table lt_lfa1 where name1 like lv_name1.  "#EC CI_NOFIELD
       elseif rows is not initial and lv_name1 is initial.
-        select lifnr name1 land1 from lfa1 into corresponding fields of table lt_lfa1 up to  rows rows .
+        select supplier as lifnr suppliername as name1 country as land1
+          from i_supplier
+          into corresponding fields of table lt_lfa1 up to  rows rows
+          where supplier is not initial
+          order by primary key.
       elseif rows is initial and lv_name1 is initial.
-        select lifnr name1 land1 from lfa1 into corresponding fields of table lt_lfa1.
+        select supplier as lifnr suppliername as name1 country as land1
+          from i_supplier
+          into corresponding fields of table lt_lfa1
+          where supplier is not initial
+          order by primary key.
       elseif rows is not initial and lv_name1 is not initial.
 "        select lifnr name1 land1 from lfa1 into corresponding fields of table lt_lfa1 up to rows rows where name1 like lv_name1.  "#EC CI_NOFIELD
       endif.
@@ -518,13 +566,13 @@ function zem_f001_06.
   elseif stype eq 'BUKRS'.
 
     if  rows is initial and lv_name1 is not initial.
-      select t5~bukrs t1~butxt into corresponding fields of table lt_t005 from zem_t005 as t5 inner join t001 as t1 on t5~bukrs eq t1~bukrs where t1~butxt like lv_name1.
+      select t5~bukrs c1~companycodename as butxt into corresponding fields of table lt_t005 from zem_t005 as t5 inner join i_companycode as c1 on t5~bukrs eq c1~companycode where c1~companycodename like lv_name1.
     elseif rows is not initial and lv_name1 is initial.
-      select t5~bukrs t1~butxt into corresponding fields of table lt_t005 from zem_t005 as t5 inner join t001 as t1 on t5~bukrs eq t1~bukrs where t1~butxt like lv_name1.
+      select t5~bukrs c1~companycodename as butxt into corresponding fields of table lt_t005 from zem_t005 as t5 inner join i_companycode as c1 on t5~bukrs eq c1~companycode where c1~companycodename like lv_name1.
     elseif rows is initial and lv_name1 is initial.
-      select t5~bukrs t1~butxt into corresponding fields of table lt_t005 from zem_t005 as t5 inner join t001 as t1 on t5~bukrs eq t1~bukrs where t1~butxt like lv_name1.
+      select t5~bukrs c1~companycodename as butxt into corresponding fields of table lt_t005 from zem_t005 as t5 inner join i_companycode as c1 on t5~bukrs eq c1~companycode where c1~companycodename like lv_name1.
     elseif rows is not initial and lv_name1 is not initial.
-      select t5~bukrs t1~butxt into corresponding fields of table lt_t005 from zem_t005 as t5 inner join t001 as t1 on t5~bukrs eq t1~bukrs where t1~butxt like lv_name1.
+      select t5~bukrs c1~companycodename as butxt into corresponding fields of table lt_t005 from zem_t005 as t5 inner join i_companycode as c1 on t5~bukrs eq c1~companycode where c1~companycodename like lv_name1.
     endif.
 
     describe table lt_t005 lines lv_count.

@@ -152,7 +152,7 @@ statu
 
 
 
-    select waers from t001 into e_upb up to 1 rows where bukrs = ls_info-bukrs.
+    select currency from i_companycode into e_upb up to 1 rows where companycode = ls_info-bukrs.
     endselect.
 
     if e_upb is initial.
