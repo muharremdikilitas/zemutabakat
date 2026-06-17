@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_DTEL" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <DD04V>
+    <ROLLNAME>ZEM_DE_069</ROLLNAME>
+    <DDLANGUAGE>T</DDLANGUAGE>
+    <DOMNAME>ZEM_DO_052</DOMNAME>
+    <HEADLEN>44</HEADLEN>
+    <SCRLEN1>07</SCRLEN1>
+    <SCRLEN2>20</SCRLEN2>
+    <SCRLEN3>40</SCRLEN3>
+    <DDTEXT>E-Mutabakat UPB Cinsinden Bakiye&apos;nin Görüntülenme Durumu</DDTEXT>
+    <REPTEXT>UPB Cinsinden Bakiye&apos;nin Görüntülenme Durumu</REPTEXT>
+    <SCRTEXT_S>UPB Gör</SCRTEXT_S>
+    <SCRTEXT_M>UPB Cinsinden Bakiye</SCRTEXT_M>
+    <SCRTEXT_L>UPB Cinsinden Bakiye&apos;nin Görüntülenme Du</SCRTEXT_L>
+    <DTELMASTER>T</DTELMASTER>
+    <REFKIND>D</REFKIND>
+   </DD04V>
+  </asx:values>
+ </asx:abap>
+</abapGit>

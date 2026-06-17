@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_DTEL" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <DD04V>
+    <ROLLNAME>ZEM_DE_065</ROLLNAME>
+    <DDLANGUAGE>T</DDLANGUAGE>
+    <DOMNAME>XFELD</DOMNAME>
+    <HEADLEN>34</HEADLEN>
+    <SCRLEN1>10</SCRLEN1>
+    <SCRLEN2>17</SCRLEN2>
+    <SCRLEN3>34</SCRLEN3>
+    <DDTEXT>E-Mutabakat Onay Ekranı Extre Görüntüleyebilme Durumu</DDTEXT>
+    <REPTEXT>Onay Ekranı Extre Görüntüleyebilme</REPTEXT>
+    <SCRTEXT_S>Ekstre Gör</SCRTEXT_S>
+    <SCRTEXT_M>Onay Ekranı Extre</SCRTEXT_M>
+    <SCRTEXT_L>Onay Ekranı Extre Görüntüleyebilme</SCRTEXT_L>
+    <DTELMASTER>T</DTELMASTER>
+    <REFKIND>D</REFKIND>
+   </DD04V>
+  </asx:values>
+ </asx:abap>
+</abapGit>

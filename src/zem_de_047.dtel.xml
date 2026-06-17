@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_DTEL" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <DD04V>
+    <ROLLNAME>ZEM_DE_047</ROLLNAME>
+    <DDLANGUAGE>T</DDLANGUAGE>
+    <DOMNAME>XFELD</DOMNAME>
+    <HEADLEN>27</HEADLEN>
+    <SCRLEN1>10</SCRLEN1>
+    <SCRLEN2>17</SCRLEN2>
+    <SCRLEN3>27</SCRLEN3>
+    <DDTEXT>BA/BS Z li Raporla Çalıştırma Parametresi</DDTEXT>
+    <REPTEXT>Z li Raporla BA/BS Çalıştır</REPTEXT>
+    <SCRTEXT_S>Z. Rap. Çl</SCRTEXT_S>
+    <SCRTEXT_M>Zli Raporla Çalış</SCRTEXT_M>
+    <SCRTEXT_L>Z li Raporla BA/BS Çalıştır</SCRTEXT_L>
+    <DTELMASTER>T</DTELMASTER>
+    <REFKIND>D</REFKIND>
+   </DD04V>
+  </asx:values>
+ </asx:abap>
+</abapGit>

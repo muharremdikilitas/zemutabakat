@@ -1,0 +1,2373 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_WAPA" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <ATTRIBUTES>
+    <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+    <APPLEXT>zem_bsp_004_ext</APPLEXT>
+    <ORIGLANG>T</ORIGLANG>
+    <MODIFLANG>T</MODIFLANG>
+    <TEXT>E-Mutabakat</TEXT>
+   </ATTRIBUTES>
+   <PAGES>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A001_IH01.HTM</PAGEKEY>
+      <PAGENAME>a001_ih01.htm</PAGENAME>
+      <PAGETYPE>X</PAGETYPE>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Meta</DESCRIPT>
+     </ATTRIBUTES>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A001_IH02.HTM</PAGEKEY>
+      <PAGENAME>a001_ih02.htm</PAGENAME>
+      <PAGETYPE>X</PAGETYPE>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Links</DESCRIPT>
+     </ATTRIBUTES>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A001_IH03.HTM</PAGEKEY>
+      <PAGENAME>a001_ih03.htm</PAGENAME>
+      <PAGETYPE>X</PAGETYPE>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Babs Modal</DESCRIPT>
+     </ATTRIBUTES>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A001_IH04.HTM</PAGEKEY>
+      <PAGENAME>a001_ih04.htm</PAGENAME>
+      <PAGETYPE>X</PAGETYPE>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Header</DESCRIPT>
+     </ATTRIBUTES>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A001_IH05.HTM</PAGEKEY>
+      <PAGENAME>a001_ih05.htm</PAGENAME>
+      <PAGETYPE>X</PAGETYPE>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Menu</DESCRIPT>
+     </ATTRIBUTES>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A001_IH06.HTM</PAGEKEY>
+      <PAGENAME>a001_ih06.htm</PAGENAME>
+      <PAGETYPE>X</PAGETYPE>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Content</DESCRIPT>
+     </ATTRIBUTES>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A001_IH07.HTM</PAGEKEY>
+      <PAGENAME>a001_ih07.htm</PAGENAME>
+      <PAGETYPE>X</PAGETYPE>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Footer</DESCRIPT>
+     </ATTRIBUTES>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A001_IH08.HTM</PAGEKEY>
+      <PAGENAME>a001_ih08.htm</PAGENAME>
+      <PAGETYPE>X</PAGETYPE>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Dummy Modal</DESCRIPT>
+     </ATTRIBUTES>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A001_IH09.HTM</PAGEKEY>
+      <PAGENAME>a001_ih09.htm</PAGENAME>
+      <PAGETYPE>X</PAGETYPE>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Reconciliation Content</DESCRIPT>
+     </ATTRIBUTES>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A001_IH10.HTM</PAGEKEY>
+      <PAGENAME>a001_ih10.htm</PAGENAME>
+      <PAGETYPE>X</PAGETYPE>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Graphical Reporting</DESCRIPT>
+     </ATTRIBUTES>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A001_IH11.HTM</PAGEKEY>
+      <PAGENAME>a001_ih11.htm</PAGENAME>
+      <PAGETYPE>X</PAGETYPE>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Reconciliation Contact</DESCRIPT>
+     </ATTRIBUTES>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A001_IH12.HTM</PAGEKEY>
+      <PAGENAME>a001_ih12.htm</PAGENAME>
+      <PAGETYPE>X</PAGETYPE>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Links For LT IE9</DESCRIPT>
+     </ATTRIBUTES>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A001_IH13.HTM</PAGEKEY>
+      <PAGENAME>a001_ih13.htm</PAGENAME>
+      <PAGETYPE>X</PAGETYPE>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Invoice Detail</DESCRIPT>
+     </ATTRIBUTES>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A001_IH14.HTM</PAGEKEY>
+      <PAGENAME>a001_ih14.htm</PAGENAME>
+      <PAGETYPE>X</PAGETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Print</DESCRIPT>
+     </ATTRIBUTES>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A002.HTM</PAGEKEY>
+      <PAGENAME>a002.htm</PAGENAME>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Reconciliation Screen for LT IE9</DESCRIPT>
+     </ATTRIBUTES>
+     <EVENT_HANDLERS>
+      <O2PAGEVHS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A002.HTM</PAGEKEY>
+       <EVHANDLER>ONCREATE</EVHANDLER>
+       <VERSION>A</VERSION>
+       <EVHNAME>OnCreate</EVHNAME>
+       <SOURCE>
+        <item>* this handler is called once the page is first created (stateful mode)</item>
+        <item>* it performs a once-off data initialization or object creation</item>
+        <item/>
+       </SOURCE>
+      </O2PAGEVHS>
+      <O2PAGEVHS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A002.HTM</PAGEKEY>
+       <EVHANDLER>ONINITIALIZATION</EVHANDLER>
+       <VERSION>A</VERSION>
+       <EVHNAME>OnInitialization</EVHNAME>
+       <SOURCE>
+        <item>* event handler for data retrieval</item>
+        <item/>
+       </SOURCE>
+      </O2PAGEVHS>
+      <O2PAGEVHS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A002.HTM</PAGEKEY>
+       <EVHANDLER>ONREQUEST</EVHANDLER>
+       <VERSION>A</VERSION>
+       <EVHNAME>OnRequest</EVHNAME>
+       <SOURCE>
+        <item>* the handler is called whenever a request is made for a particular page</item>
+        <item>* it is used to restore the internal data structures from the request</item>
+        <item>*</item>
+        <item/>
+        <item>data : lv_rdest type zem_de_104 ,</item>
+        <item>       lv_navigation type string.</item>
+        <item/>
+        <item>formn  = request-&gt;get_form_field(&apos;formn&apos;).</item>
+        <item>guid   = request-&gt;get_form_field(&apos;guid&apos;).</item>
+        <item>parnr  = request-&gt;get_form_field(&apos;parnr&apos;).</item>
+        <item>seqno  = request-&gt;get_form_field(&apos;seqno&apos;).</item>
+        <item/>
+        <item>select single  rdest from zem_t005 into lv_rdest</item>
+        <item>  where bukrs eq formn+6(4) .</item>
+        <item/>
+        <item>call function &apos;ZEM_F002_01&apos; destination lv_rdest</item>
+        <item>  exporting</item>
+        <item>    formn        = formn</item>
+        <item>    guid         = guid</item>
+        <item>    parnr        = parnr</item>
+        <item>    seqno        = seqno</item>
+        <item>  importing</item>
+        <item>    navigation   = lv_navigation</item>
+        <item>    subrc        = subrc</item>
+        <item>    senderinfo   = senderinfo</item>
+        <item>    receiverinfo = receiverinfo</item>
+        <item>    minfo        = minfo</item>
+        <item>    spimg        = spimg</item>
+        <item>    logo         = logo</item>
+        <item>    recdt        = recdt.</item>
+        <item/>
+        <item>if lv_navigation is not initial .  navigation-&gt;goto_page( lv_navigation ). endif .</item>
+       </SOURCE>
+      </O2PAGEVHS>
+     </EVENT_HANDLERS>
+     <PARAMETERS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A002.HTM</PAGEKEY>
+       <COMPNAME>FORMN</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_DE_001</TYPE>
+       <ALIASNAME>formn</ALIASNAME>
+       <TEXT>Mutabakat Form Numarası</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A002.HTM</PAGEKEY>
+       <COMPNAME>GUID</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>SYSUUID_C</TYPE>
+       <ALIASNAME>guid</ALIASNAME>
+       <TEXT>UUID in character form</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A002.HTM</PAGEKEY>
+       <COMPNAME>LOGO</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_DE_008</TYPE>
+       <ALIASNAME>logo</ALIASNAME>
+       <TEXT>Logo</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A002.HTM</PAGEKEY>
+       <COMPNAME>LT_T003</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>IT_T003</TYPE>
+       <ALIASNAME>lt_t003</ALIASNAME>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A002.HTM</PAGEKEY>
+       <COMPNAME>LT_T008</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>IT_T008</TYPE>
+       <ALIASNAME>lt_t008</ALIASNAME>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A002.HTM</PAGEKEY>
+       <COMPNAME>MINFO</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_S010</TYPE>
+       <ALIASNAME>MINFO</ALIASNAME>
+       <TEXT>E Mutabakat Mutabakakat Bilgileri Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A002.HTM</PAGEKEY>
+       <COMPNAME>PARNR</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>PARNR</TYPE>
+       <ALIASNAME>parnr</ALIASNAME>
+       <TEXT>İlgili kişi numarası</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A002.HTM</PAGEKEY>
+       <COMPNAME>RECDT</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_TT018</TYPE>
+       <ALIASNAME>recdt</ALIASNAME>
+       <TEXT>E Mutabakat Cari Mutabakatı Mail Gönderimi Mutabakat Veriler</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A002.HTM</PAGEKEY>
+       <COMPNAME>RECEIVERINFO</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_S009</TYPE>
+       <ALIASNAME>RECEIVERINFO</ALIASNAME>
+       <TEXT>E Mutabakat Alıcı Bilgileri Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A002.HTM</PAGEKEY>
+       <COMPNAME>RECONTYPE</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_DE_006</TYPE>
+       <ALIASNAME>recontype</ALIASNAME>
+       <TEXT>Mutabakat Durumu</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A002.HTM</PAGEKEY>
+       <COMPNAME>SENDERINFO</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_S008</TYPE>
+       <ALIASNAME>SENDERINFO</ALIASNAME>
+       <TEXT>E Mutabakat Gönderici Bilgileri Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A002.HTM</PAGEKEY>
+       <COMPNAME>SEQNO</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>SEQNO</TYPE>
+       <ALIASNAME>seqno</ALIASNAME>
+       <TEXT>Sıra numarası</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A002.HTM</PAGEKEY>
+       <COMPNAME>SPIMG</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_DE_008</TYPE>
+       <ALIASNAME>SPIMG</ALIASNAME>
+       <TEXT>Logo</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A002.HTM</PAGEKEY>
+       <COMPNAME>SUBRC</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>SY-SUBRC</TYPE>
+       <ALIASNAME>SUBRC</ALIASNAME>
+       <TEXT>Return Value of ABAP Statements</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A002.HTM</PAGEKEY>
+       <COMPNAME>S_RECDT</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_S019</TYPE>
+       <ALIASNAME>s_recdt</ALIASNAME>
+       <TEXT>E Mutabakat Cari Mutabakatı Mail Gönderim Mutabakat Verileri</TEXT>
+      </O2PAGPARS>
+     </PARAMETERS>
+     <TYPES>
+      <item>types : it_t003 type standard table of ZEM_T003 .</item>
+      <item>types : it_t008 type standard table of ZEM_T008 .</item>
+     </TYPES>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A003.HTM</PAGEKEY>
+      <PAGENAME>a003.htm</PAGENAME>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Reconciliation Screen</DESCRIPT>
+     </ATTRIBUTES>
+     <EVENT_HANDLERS>
+      <O2PAGEVHS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <EVHANDLER>ONCREATE</EVHANDLER>
+       <VERSION>A</VERSION>
+       <EVHNAME>OnCreate</EVHNAME>
+       <SOURCE>
+        <item>* this handler is called once the page is first created (stateful mode)</item>
+        <item>* it performs a once-off data initialization or object creation</item>
+        <item/>
+       </SOURCE>
+      </O2PAGEVHS>
+      <O2PAGEVHS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <EVHANDLER>ONINITIALIZATION</EVHANDLER>
+       <VERSION>A</VERSION>
+       <EVHNAME>OnInitialization</EVHNAME>
+       <SOURCE>
+        <item>* event handler for data retrieval</item>
+        <item/>
+       </SOURCE>
+      </O2PAGEVHS>
+      <O2PAGEVHS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <EVHANDLER>ONINPUTPROCESSING</EVHANDLER>
+       <VERSION>A</VERSION>
+       <EVHNAME>OnInputProcessing</EVHNAME>
+       <SOURCE>
+        <item>* event handler for checking and processing user input and</item>
+        <item>* for defining navigation</item>
+       </SOURCE>
+      </O2PAGEVHS>
+      <O2PAGEVHS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <EVHANDLER>ONREQUEST</EVHANDLER>
+       <VERSION>A</VERSION>
+       <EVHNAME>OnRequest</EVHNAME>
+       <SOURCE>
+        <item>* the handler is called whenever a request is made for a particular page</item>
+        <item>* it is used to restore the internal data structures from the request</item>
+        <item>*</item>
+        <item>data: ls_t001       type zem_t001,</item>
+        <item>      lv_spras      type langu value &apos;TR&apos;,</item>
+        <item>      lv_accno      type zem_de_005,</item>
+        <item>      lv_kdate(10)  type c,</item>
+        <item>      keydate       type datum,</item>
+        <item>      xdetail       type xfeld,</item>
+        <item>      ls_s001       type zem_s001,</item>
+        <item>      gt_s001       type zem_tt001,</item>
+        <item>      ls_s002       type zem_s001,</item>
+        <item>      gt_s002       type zem_tt001,</item>
+        <item>      lv_count      type i,</item>
+        <item>      lv_netwr(20)  type c,</item>
+        <item>      lv_shkzx(1)   type c,</item>
+        <item>      lv_shtxt      type string,</item>
+        <item>      lv_bldat(10)  type c,</item>
+        <item>      lv_cpudt(10)  type c,</item>
+        <item>      lv_str1       type string,</item>
+        <item>      responsejson  type string,</item>
+        <item>      lv_bukrs      type bukrs,</item>
+        <item>      lv_adrnr      type adrnr,</item>
+        <item>      ls_adrc       type adrc,</item>
+        <item>      ls_adr2       type adr2,</item>
+        <item>      ls_adr3       type adr3,</item>
+        <item>      lv_wblnk      type zem_de_024,</item>
+        <item>      lv_subrc      type subrc,</item>
+        <item>      lv_rdest      type zem_de_104,</item>
+        <item>      lv_navigation type string.</item>
+        <item/>
+        <item>data : ls_items type bapi3008_2,</item>
+        <item>       lt_items like table of ls_items,</item>
+        <item>       ls_itms  type bapi3007_2,</item>
+        <item>       lt_itms  like table of ls_itms.</item>
+        <item/>
+        <item/>
+        <item>data : begin of ls_info,</item>
+        <item>         accno type zem_de_005,</item>
+        <item>         bukrs type bukrs,</item>
+        <item>         mstat type zem_de_006,</item>
+        <item>         kdat1 type zem_de_077,</item>
+        <item>         budat type char10,</item>
+        <item>         mtype type zem_de_002,</item>
+        <item>       end of ls_info.</item>
+        <item/>
+        <item>data: lv_begda type begda.</item>
+        <item/>
+        <item/>
+        <item>formn        = request-&gt;get_form_field(&apos;formn&apos;).</item>
+        <item>guid         = request-&gt;get_form_field(&apos;guid&apos;).</item>
+        <item>loginid      = request-&gt;get_form_field(&apos;lgnid&apos;).</item>
+        <item>parnr        = request-&gt;get_form_field(&apos;parnr&apos;).</item>
+        <item>seqno        = request-&gt;get_form_field(&apos;seqno&apos;).</item>
+        <item>errorhandler = request-&gt;get_form_field(&apos;errorhandler&apos;).</item>
+        <item/>
+        <item/>
+        <item>select single  rdest from zem_t005 into lv_rdest</item>
+        <item>  where bukrs eq formn+6(4) .</item>
+        <item/>
+        <item>call function &apos;ZEM_F002_02&apos; destination lv_rdest</item>
+        <item>  exporting</item>
+        <item>    formn        = formn</item>
+        <item>    guid         = guid</item>
+        <item>    loginid      = loginid</item>
+        <item>    parnr        = parnr</item>
+        <item>    seqno        = seqno</item>
+        <item>    errorhandler = errorhandler</item>
+        <item>  importing</item>
+        <item>    navigation   = lv_navigation</item>
+        <item>    s_required   = s_required</item>
+        <item>    raptar       = raptar</item>
+        <item>    kdat1        = kdat1</item>
+        <item>    chktx        = chktx</item>
+        <item>    t_toplam     = t_toplam</item>
+        <item>    accno        = accno</item>
+        <item>    extrc        = extrc</item>
+        <item>    extrx        = extrx</item>
+        <item>    website      = website</item>
+        <item>    name1        = name1</item>
+        <item>    adress       = adress</item>
+        <item>    stcd1        = stcd1</item>
+        <item>    lv_land1     = lv_land1</item>
+        <item>    spras        = spras</item>
+        <item>    recdt        = recdt</item>
+        <item>    recdt2       = recdt2</item>
+        <item>    receiverinfo = receiverinfo</item>
+        <item>    senderinfo   = senderinfo</item>
+        <item>    minfo        = minfo</item>
+        <item>    subrc        = subrc</item>
+        <item>    count        = count</item>
+        <item>    ls_t005      = ls_t005</item>
+        <item>    spimg        = spimg</item>
+        <item>    logo         = logo</item>
+        <item>    darklogo     = darklogo.</item>
+        <item/>
+        <item>if lv_navigation is not initial .  navigation-&gt;goto_page( lv_navigation ). endif .</item>
+        <item/>
+        <item/>
+        <item>*- begin of -* label value *-</item>
+        <item/>
+        <item>select * from zem_t001 into table lt_t001</item>
+        <item>  where spras eq lv_spras</item>
+        <item>  and   seqnr gt 142 .</item>
+        <item/>
+        <item>clear: ls_t001.</item>
+        <item/>
+        <item>sort lt_t001 by seqnr ascending .</item>
+        <item>loop at lt_t001 into ls_t001.</item>
+        <item>  case sy-tabix.</item>
+        <item>    when 1.  move ls_t001-textl to s_021-001.</item>
+        <item>    when 2.  move ls_t001-textl to s_021-002.</item>
+        <item>    when 3.  move ls_t001-textl to s_021-003.</item>
+        <item>    when 4.  move ls_t001-textl to s_021-004.</item>
+        <item>    when 5.  move ls_t001-textl to s_021-005.</item>
+        <item>    when 6.  move ls_t001-textl to s_021-006.</item>
+        <item>    when 7.  move ls_t001-textl to s_021-007.</item>
+        <item>    when 8.  move ls_t001-textl to s_021-008.</item>
+        <item>    when 9.  move ls_t001-textl to s_021-009.</item>
+        <item>    when 10. move ls_t001-textl to s_021-010.</item>
+        <item>    when 11. move ls_t001-textl to s_021-011.</item>
+        <item>    when 12. move ls_t001-textl to s_021-012.</item>
+        <item>    when 13. move ls_t001-textl to s_021-013.</item>
+        <item>    when 14. move ls_t001-textl to s_021-014.</item>
+        <item>    when 15. move ls_t001-textl to s_021-015.</item>
+        <item>    when 16. move ls_t001-textl to s_021-016.</item>
+        <item>    when 17. move ls_t001-textl to s_021-017.</item>
+        <item>    when 18. move ls_t001-textl to s_021-018.</item>
+        <item>    when 19. move ls_t001-textl to s_021-019.</item>
+        <item>    when 20. move ls_t001-textl to s_021-020.</item>
+        <item>    when 21. move ls_t001-textl to s_021-021.</item>
+        <item>    when 22. move ls_t001-textl to s_021-022.</item>
+        <item>    when 23. move ls_t001-textl to s_021-023.</item>
+        <item>    when 24. move ls_t001-textl to s_021-024.</item>
+        <item>    when 25. move ls_t001-textl to s_021-025.</item>
+        <item>    when 26. move ls_t001-textl to s_021-026.</item>
+        <item>    when 27. move ls_t001-textl to s_021-027.</item>
+        <item>    when 28. move ls_t001-textl to s_021-028.</item>
+        <item>    when 29. move ls_t001-textl to s_021-029.</item>
+        <item>    when 30. move ls_t001-textl to s_021-030.</item>
+        <item>    when 31. move ls_t001-textl to s_021-031.</item>
+        <item>    when 32. move ls_t001-textl to s_021-032.</item>
+        <item>    when 33. move ls_t001-textl to s_021-033.</item>
+        <item>    when 34. move ls_t001-textl to s_021-034.</item>
+        <item>    when 35. move ls_t001-textl to s_021-035.</item>
+        <item>    when 36. move ls_t001-textl to s_021-036.</item>
+        <item>    when 37. move ls_t001-textl to s_021-037.</item>
+        <item>    when 38. move ls_t001-textl to s_021-038.</item>
+        <item>    when 39. move ls_t001-textl to s_021-039.</item>
+        <item>    when 40. move ls_t001-textl to s_021-040.</item>
+        <item>    when 41. move ls_t001-textl to s_021-041.</item>
+        <item>    when 42. move ls_t001-textl to s_021-042.</item>
+        <item>    when 43. move ls_t001-textl to s_021-043.</item>
+        <item>    when 44. move ls_t001-textl to s_021-044.</item>
+        <item>    when 45. move ls_t001-textl to s_021-045.</item>
+        <item>    when 46. move ls_t001-textl to s_021-046.</item>
+        <item>    when 47. move ls_t001-textl to s_021-047.</item>
+        <item>    when 48. move ls_t001-textl to s_021-048.</item>
+        <item>    when 49. move ls_t001-textl to s_021-049.</item>
+        <item>    when 50. move ls_t001-textl to s_021-050.</item>
+        <item>    when 51. move ls_t001-textl to s_021-051.</item>
+        <item>    when 52. move ls_t001-textl to s_021-052.</item>
+        <item>    when 53. move ls_t001-textl to s_021-053.</item>
+        <item>    when 54. move ls_t001-textl to s_021-054.</item>
+        <item>    when 55. move ls_t001-textl to s_021-055.</item>
+        <item>    when 56. move ls_t001-textl to s_021-056.</item>
+        <item>    when 57. move ls_t001-textl to s_021-057.</item>
+        <item>    when 58. move ls_t001-textl to s_021-058.</item>
+        <item>    when 59. move ls_t001-textl to s_021-059.</item>
+        <item>    when 60. move ls_t001-textl to s_021-060.</item>
+        <item>    when 61. move ls_t001-textl to s_021-061.</item>
+        <item>    when 62. move ls_t001-textl to s_021-062.</item>
+        <item>    when 63. move ls_t001-textl to s_021-063.</item>
+        <item>    when 64. move ls_t001-textl to s_021-064.</item>
+        <item>    when 65. move ls_t001-textl to s_021-065.</item>
+        <item>    when 66. move ls_t001-textl to s_021-066.</item>
+        <item>    when 67. move ls_t001-textl to s_021-067.</item>
+        <item>    when 68. move ls_t001-textl to s_021-068.</item>
+        <item>    when 69. move ls_t001-textl to s_021-069.</item>
+        <item>    when 70. move ls_t001-textl to s_021-070.</item>
+        <item>    when 71. move ls_t001-textl to s_021-071.</item>
+        <item>    when 72. move ls_t001-textl to s_021-072.</item>
+        <item>    when 73. move ls_t001-textl to s_021-073.</item>
+        <item>    when 74. move ls_t001-textl to s_021-074.</item>
+        <item>    when 75. move ls_t001-textl to s_021-075.</item>
+        <item>    when 76. move ls_t001-textl to s_021-076.</item>
+        <item>    when 77. move ls_t001-textl to s_021-077.</item>
+        <item>    when 78. move ls_t001-textl to s_021-078.</item>
+        <item>    when 79. move ls_t001-textl to s_021-079.</item>
+        <item>    when 80. move ls_t001-textl to s_021-080.</item>
+        <item>    when 81. move ls_t001-textl to s_021-081.</item>
+        <item>    when 82. move ls_t001-textl to s_021-082.</item>
+        <item>    when 83. move ls_t001-textl to s_021-083.</item>
+        <item>    when 84. move ls_t001-textl to s_021-084.</item>
+        <item>    when 85. move ls_t001-textl to s_021-085.</item>
+        <item>    when 86. move ls_t001-textl to s_021-086.</item>
+        <item>    when 87. move ls_t001-textl to s_021-087.</item>
+        <item>    when 88. move ls_t001-textl to s_021-088.</item>
+        <item>    when 89. move ls_t001-textl to s_021-089.</item>
+        <item>    when 90. move ls_t001-textl to s_021-090.</item>
+        <item>    when 91. move ls_t001-textl to s_021-091.</item>
+        <item>    when 92. move ls_t001-textl to s_021-092.</item>
+        <item>    when 93. move ls_t001-textl to s_021-093.</item>
+        <item>    when 94. move ls_t001-textl to s_021-094.</item>
+        <item>    when 95. move ls_t001-textl to s_021-095.</item>
+        <item>    when 96. move ls_t001-textl to s_021-096.</item>
+        <item>    when 97. move ls_t001-textl to s_021-097.</item>
+        <item>    when 98. move ls_t001-textl to s_021-098.</item>
+        <item>    when 99. move ls_t001-textl to s_021-099.</item>
+        <item>    when 100. move ls_t001-textl to s_021-100.</item>
+        <item>    when 101. move ls_t001-textl to s_021-101.</item>
+        <item>    when 102. move ls_t001-textl to s_021-102.</item>
+        <item>    when 103. move ls_t001-textl to s_021-103.</item>
+        <item>    when 104. move ls_t001-textl to s_021-104.</item>
+        <item>    when 105. move ls_t001-textl to s_021-105.</item>
+        <item>    when 106. move ls_t001-textl to s_021-106.</item>
+        <item>    when 107. move ls_t001-textl to s_021-107.</item>
+        <item>    when 108. move ls_t001-textl to s_021-108.</item>
+        <item>    when 109. move ls_t001-textl to s_021-109.</item>
+        <item>    when 110. move ls_t001-textl to s_021-110.</item>
+        <item>    when 111. move ls_t001-textl to s_021-111.</item>
+        <item>    when 112. move ls_t001-textl to s_021-112.</item>
+        <item>    when 113. move ls_t001-textl to s_021-113.</item>
+        <item>    when 114. move ls_t001-textl to s_021-114.</item>
+        <item>    when 115. move ls_t001-textl to s_021-115.</item>
+        <item>    when 116. move ls_t001-textl to s_021-116.</item>
+        <item>    when 117. move ls_t001-textl to s_021-117.</item>
+        <item>    when 118. move ls_t001-textl to s_021-118.</item>
+        <item>    when 119. move ls_t001-textl to s_021-119.</item>
+        <item>    when 120. move ls_t001-textl to s_021-120.</item>
+        <item>    when 121. move ls_t001-textl to s_021-121.</item>
+        <item>    when 122. move ls_t001-textl to s_021-122.</item>
+        <item>    when 123. move ls_t001-textl to s_021-123.</item>
+        <item>  endcase.</item>
+        <item>endloop.</item>
+        <item/>
+        <item>concatenate s_021-073 &apos;:&apos; ls_adr2-tel_number s_021-074 &apos;:&apos; ls_adr3-fax_number into telnumber separated by space.</item>
+        <item/>
+        <item>*- end of -* label value *-</item>
+       </SOURCE>
+      </O2PAGEVHS>
+     </EVENT_HANDLERS>
+     <PARAMETERS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>ACCNO</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_DE_005</TYPE>
+       <ALIASNAME>accno</ALIASNAME>
+       <TEXT>Cari Numarası</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>ADRESS</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>TEXT255</TYPE>
+       <ALIASNAME>adress</ALIASNAME>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>ATTACHCOUNT</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>I</TYPE>
+       <ALIASNAME>attachcount</ALIASNAME>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>CHKTX</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>TEXT255</TYPE>
+       <ALIASNAME>chktx</ALIASNAME>
+       <TEXT>Text, 255 Characters</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>COUNT</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>INT4</TYPE>
+       <ALIASNAME>count</ALIASNAME>
+       <TEXT>Doğal sayı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>DARKLOGO</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_DE_008</TYPE>
+       <ALIASNAME>darklogo</ALIASNAME>
+       <TEXT>Logo</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>ERRORHANDLER</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>STRING</TYPE>
+       <ALIASNAME>errorhandler</ALIASNAME>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>EXTRC</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>XFELD</TYPE>
+       <ALIASNAME>extrc</ALIASNAME>
+       <TEXT>Extre Karşılaştırma Görüntüleyebilme</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>EXTRX</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>XFELD</TYPE>
+       <ALIASNAME>extrx</ALIASNAME>
+       <TEXT>Extre Görüntüleyebilme</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>FORMN</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_DE_001</TYPE>
+       <ALIASNAME>formn</ALIASNAME>
+       <TEXT>Mutabakat Form Numarası</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>GUID</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>SYSUUID_C</TYPE>
+       <ALIASNAME>guid</ALIASNAME>
+       <TEXT>UUID in character form</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>KDACC</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_TT017</TYPE>
+       <ALIASNAME>kdacc</ALIASNAME>
+       <TEXT>E Mutabakat Cari Mutabakatı Cari ve Para Birimi Liste Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>KDAT1</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>CHAR10</TYPE>
+       <ALIASNAME>kdat1</ALIASNAME>
+       <TEXT>E-Mutabakat Tüm Kalemler Rapor Başlangıç Tarihi</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>LOGINID</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>SYSUUID_C</TYPE>
+       <ALIASNAME>loginid</ALIASNAME>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>LOGO</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_DE_008</TYPE>
+       <ALIASNAME>logo</ALIASNAME>
+       <TEXT>Net Tutar(UPB)</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>LS_T001</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_S020</TYPE>
+       <ALIASNAME>ls_t001</ALIASNAME>
+       <TEXT>E Mutabakat Dil Değişkenleri Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>LS_T005</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_T005</TYPE>
+       <ALIASNAME>ls_t005</ALIASNAME>
+       <TEXT>E Mutabakat Şirket Kodları</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>LT_T001</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_TT019</TYPE>
+       <ALIASNAME>lt_t001</ALIASNAME>
+       <TEXT>E Mutabakat Dil Değişkenleri Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>LT_T003</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>IT_T003</TYPE>
+       <ALIASNAME>lt_t003</ALIASNAME>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>LT_T008</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>IT_T008</TYPE>
+       <ALIASNAME>lt_t008</ALIASNAME>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>LV_COUNT</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>INT4</TYPE>
+       <ALIASNAME>lv_count</ALIASNAME>
+       <TEXT>Doğal sayı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>LV_LAND1</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>LAND1</TYPE>
+       <ALIASNAME>lv_land1</ALIASNAME>
+       <TEXT>Ülke anahtarı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>MINFO</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_S010</TYPE>
+       <ALIASNAME>MINFO</ALIASNAME>
+       <TEXT>E Mutabakat Mutabakakat Bilgileri Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>NAME1</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>TEXT255</TYPE>
+       <ALIASNAME>name1</ALIASNAME>
+       <TEXT>Ad</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>PARNR</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>PARNR</TYPE>
+       <ALIASNAME>parnr</ALIASNAME>
+       <TEXT>İlgili kişi numarası</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>RAPTAR</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>CHAR10</TYPE>
+       <ALIASNAME>raptar</ALIASNAME>
+       <TEXT>Karakter alanı uzunluğu 10</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>RECDT</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_TT018</TYPE>
+       <ALIASNAME>recdt</ALIASNAME>
+       <TEXT>E Mutabakat Cari Mutabakatı Mail Gönderim Mutabakat Verileri</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>RECDT2</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_TT018</TYPE>
+       <ALIASNAME>recdt2</ALIASNAME>
+       <TEXT>E Mutabakat Cari Mutabakatı Mail Gönderimi Mutabakat Veriler</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>RECEIVERINFO</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_S009</TYPE>
+       <ALIASNAME>RECEIVERINFO</ALIASNAME>
+       <TEXT>E Mutabakat Alıcı Bilgileri Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>RECONTYPE</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_DE_006</TYPE>
+       <ALIASNAME>recontype</ALIASNAME>
+       <TEXT>Mutabakat Durumu</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>SENDERINFO</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_S008</TYPE>
+       <ALIASNAME>SENDERINFO</ALIASNAME>
+       <TEXT>E Mutabakat Gönderici Bilgileri Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>SEQNO</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>SEQNO</TYPE>
+       <ALIASNAME>seqno</ALIASNAME>
+       <TEXT>Sıra numarası</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>SPIMG</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_DE_008</TYPE>
+       <ALIASNAME>SPIMG</ALIASNAME>
+       <TEXT>Logo</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>SPRAS</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>LANGU</TYPE>
+       <ALIASNAME>spras</ALIASNAME>
+       <TEXT>Dil anahtarı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>STCD1</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>STCD1</TYPE>
+       <ALIASNAME>stcd1</ALIASNAME>
+       <TEXT>Vergi numarası 1</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>SUBRC</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>SY-SUBRC</TYPE>
+       <ALIASNAME>SUBRC</ALIASNAME>
+       <TEXT>Return Value of ABAP Statements</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>S_021</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_S021</TYPE>
+       <ALIASNAME>s_021</ALIASNAME>
+       <TEXT>E Mutabakat Dil Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>S_ATTACH</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_S025</TYPE>
+       <ALIASNAME>s_attach</ALIASNAME>
+       <TEXT>E Mutabakat Mutabık Olmama Nedeni Attachment Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>S_FIELDS</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>IHTTPNVP</TYPE>
+       <ALIASNAME>s_fields</ALIASNAME>
+       <TEXT>HTTP Framework (iHTTP) Name/Value Pair</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>S_RECDT</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_S019</TYPE>
+       <ALIASNAME>s_recdt</ALIASNAME>
+       <TEXT>E Mutabakat Cari Mutabakatı Mail Gönderim Mutabakat Verileri</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>S_RECDT2</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_S019</TYPE>
+       <ALIASNAME>s_recdt2</ALIASNAME>
+       <TEXT>E Mutabakat Cari Mutabakatı Mail Gönderim Mutabakat Verileri</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>S_REQUIRED</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>TY_REQUIRED</TYPE>
+       <ALIASNAME>s_required</ALIASNAME>
+       <TEXT>Zorunlu alanlar</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>S_TOPLAM</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>TLINE</TYPE>
+       <ALIASNAME>s_toplam</ALIASNAME>
+       <TEXT>SAPscript: Text Lines</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>TELNUMBER</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>TEXT255</TYPE>
+       <ALIASNAME>telnumber</ALIASNAME>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>T_ATTACH</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_TT024</TYPE>
+       <ALIASNAME>t_attach</ALIASNAME>
+       <TEXT>E Mutabakat Mutabık Olmama Durumu Tablo Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>T_FIELDS</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>TIHTTPNVP</TYPE>
+       <ALIASNAME>t_fields</ALIASNAME>
+       <TEXT>HTTP Framework (iHTTP) Table Name/Value Pairs</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>T_TOPLAM</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_TT032</TYPE>
+       <ALIASNAME>t_toplam</ALIASNAME>
+       <TEXT>SAPscript: Text Lines</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A003.HTM</PAGEKEY>
+       <COMPNAME>WEBSITE</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_DE_024</TYPE>
+       <ALIASNAME>website</ALIASNAME>
+       <TEXT>E Mutabakat Form URL</TEXT>
+      </O2PAGPARS>
+     </PARAMETERS>
+     <TYPES>
+      <item>types : it_t003 type standard table of ZEM_T003 .</item>
+      <item>types : it_t008 type standard table of ZEM_T008 .</item>
+      <item>TYPES : BEGIN OF ty_required ,</item>
+      <item>        reason TYPE boolean,</item>
+      <item>        amount TYPE boolean,</item>
+      <item>        count  TYPE boolean,</item>
+      <item>        repliedby type boolean,</item>
+      <item>        END OF ty_Required.</item>
+     </TYPES>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A004.HTM</PAGEKEY>
+      <PAGENAME>a004.htm</PAGENAME>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Error Page</DESCRIPT>
+     </ATTRIBUTES>
+     <EVENT_HANDLERS>
+      <O2PAGEVHS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A004.HTM</PAGEKEY>
+       <EVHANDLER>ONREQUEST</EVHANDLER>
+       <VERSION>A</VERSION>
+       <EVHNAME>OnRequest</EVHNAME>
+       <SOURCE>
+        <item>* the handler is called whenever a request is made for a particular page</item>
+        <item>* it is used to restore the internal data structures from the request</item>
+        <item/>
+        <item>errorhandler  = request-&gt;get_form_field(&apos;errorhandler&apos;).</item>
+       </SOURCE>
+      </O2PAGEVHS>
+     </EVENT_HANDLERS>
+     <PARAMETERS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A004.HTM</PAGEKEY>
+       <COMPNAME>ERRORHANDLER</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>STRING</TYPE>
+       <ALIASNAME>errorhandler</ALIASNAME>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A004.HTM</PAGEKEY>
+       <COMPNAME>ERRORPAGE</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>STRING</TYPE>
+       <ALIASNAME>errorpage</ALIASNAME>
+      </O2PAGPARS>
+     </PARAMETERS>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A005.HTM</PAGEKEY>
+      <PAGENAME>a005.htm</PAGENAME>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Reconciliation Ajax Processes</DESCRIPT>
+     </ATTRIBUTES>
+     <EVENT_HANDLERS>
+      <O2PAGEVHS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <EVHANDLER>ONINPUTPROCESSING</EVHANDLER>
+       <VERSION>A</VERSION>
+       <EVHNAME>OnInputProcessing</EVHNAME>
+       <SOURCE>
+        <item>* event handler for checking and processing user input and</item>
+        <item>* for defining navigation</item>
+       </SOURCE>
+      </O2PAGEVHS>
+      <O2PAGEVHS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <EVHANDLER>ONREQUEST</EVHANDLER>
+       <VERSION>A</VERSION>
+       <EVHNAME>OnRequest</EVHNAME>
+       <SOURCE>
+        <item>* the handler is called whenever a request is made for a particular page</item>
+        <item>* it is used to restore the internal data structures from the request</item>
+        <item/>
+        <item>data: lv_netwr      type string,</item>
+        <item>      lv_netnc(16)  type c,</item>
+        <item>      lv_waers      type string,</item>
+        <item>      lv_subrc      type sy-subrc,</item>
+        <item>      lv_sbrc       type subrc,</item>
+        <item>      ls_minfo      type zem_s010,</item>
+        <item>      lv_str1       type string,</item>
+        <item>      lv_str2       type string,</item>
+        <item>      lv_str3       type string,</item>
+        <item>      lv_count      type i,</item>
+        <item>      lv_dntam(16)  type c,</item>
+        <item>      lv_dnetm(16)  type c,</item>
+        <item>      lv_wtamn(16)  type c,</item>
+        <item>      lv_wtxam(16)  type c,</item>
+        <item>      lv_wntam(16)  type c,</item>
+        <item>      lv_dtamn(16)  type c,</item>
+        <item>      lv_dtxam(16)  type c,</item>
+        <item>      lv_dntams(16) type c,</item>
+        <item>      lv_wtamns(16) type c,</item>
+        <item>      lv_wtxams(16) type c,</item>
+        <item>      lv_wntams(16) type c,</item>
+        <item>      lv_dtamns(16) type c,</item>
+        <item>      lv_dtxams(16) type c,</item>
+        <item>      lv_invcn(16)  type c,</item>
+        <item>      lv_spras      type langu value &apos;TR&apos;,</item>
+        <item>      lv_land1      type land1,</item>
+        <item>      lv_kdate(10)  type c,</item>
+        <item>      keydate       type datum,</item>
+        <item>      xdetail       type xfeld,</item>
+        <item>      ls_s001       type zem_s001,</item>
+        <item>      gt_s001       type zem_tt001,</item>
+        <item>      ls_s002       type zem_s001,</item>
+        <item>      gt_s002       type zem_tt001,</item>
+        <item>      ls_s016       type zem_s016,</item>
+        <item>      gt_s016       type zem_tt016,</item>
+        <item>      lv_bldat(10)  type c,</item>
+        <item>      lv_cpudt(10)  type c,</item>
+        <item>      lv_guid       type guid_32,</item>
+        <item>      lv_umscs      type xfeld,</item>
+        <item>      lv_extrx      type xfeld,</item>
+        <item>      lv_frmdt      type bapi3008-from_date,</item>
+        <item>      lv_tdate      type bapi3008-to_date,</item>
+        <item>      lv_kunnr      type kunnr,</item>
+        <item>      lv_lifnr      type lifnr,</item>
+        <item>      ls_ccds       type string,</item>
+        <item>      lv_index(10)  type c,</item>
+        <item>      lv_tabix      type i,</item>
+        <item>      ls_t005       type zem_t005,</item>
+        <item>      lv_rdest      type zem_de_104.</item>
+        <item/>
+        <item>data : lt_split type table of string,</item>
+        <item>       ls_split type string.</item>
+        <item/>
+        <item>data : ls_titems type zem_s026,</item>
+        <item>       lt_titems type zem_tt025,</item>
+        <item>       ls_exdtl  type zem_s027,</item>
+        <item>       lt_t003t  type table of t003t,</item>
+        <item>       ls_t003t  type t003t.</item>
+        <item/>
+        <item>data: begin of gs_mumskz,</item>
+        <item>        mumsk type zem_de_037,</item>
+        <item>        umscs type xfeld,</item>
+        <item>        sitms type zem_de_040,</item>
+        <item>        oitms type zem_de_041,</item>
+        <item>        kitms type zem_de_063,</item>
+        <item>        litms type zem_de_064,</item>
+        <item>      end of gs_mumskz.</item>
+        <item/>
+        <item/>
+        <item>data: begin of gs_stcd2,</item>
+        <item>        kunnr type kunnr,</item>
+        <item>        lifnr type lifnr,</item>
+        <item>      end of gs_stcd2.</item>
+        <item/>
+        <item>data: ls_t003      type zem_t003,</item>
+        <item>      ls_t010      type zem_t010,</item>
+        <item>      lv_accno     type zem_de_020,</item>
+        <item>      lv_bukrs     type bukrs,</item>
+        <item>      ls_invdtl    type zem_s005,</item>
+        <item>      lv_shtxt     type string,</item>
+        <item>      lv_shkzx(1)  type c,</item>
+        <item>      lv_shkzxt(1) type c,</item>
+        <item>      ls_t001      type zem_t001,</item>
+        <item>      lt_t001      like table of ls_t001,</item>
+        <item>      lv_debtx     type baltmsg,</item>
+        <item>      lv_cretx     type baltmsg.</item>
+        <item/>
+        <item>data : ls_items type bapi3008_2,</item>
+        <item>       lt_items like table of ls_items,</item>
+        <item>       ls_itms  type bapi3007_2,</item>
+        <item>       lt_itms  like table of ls_itms.</item>
+        <item/>
+        <item>data : lv_debit(16)  type c,</item>
+        <item>       lv_credt(16)  type c,</item>
+        <item>       lv_debnc(16)  type c,</item>
+        <item>       lv_crenc(16)  type c,</item>
+        <item>       lv_dnetwr(16) type c,</item>
+        <item>       lv_dnetnc(16) type c,</item>
+        <item>       lv_shkzg      type shkzg,</item>
+        <item>       lv_shkzgx(3)  type c,</item>
+        <item>       lv_budat(10)  type c,</item>
+        <item>       lv_ipadr      type ipaddress.</item>
+        <item/>
+        <item>data : fields type tihttpnvp.</item>
+        <item>data : ls_fields type ihttpnvp.</item>
+        <item/>
+        <item>call method request-&gt;get_header_fields changing fields = fields.</item>
+        <item/>
+        <item>loop at fields into ls_fields where name eq &apos;~remote_addr&apos;.</item>
+        <item>  lv_ipadr = ls_fields-value.</item>
+        <item>endloop.</item>
+        <item/>
+        <item>formn        = request-&gt;get_form_field(&apos;formn&apos;).</item>
+        <item>guid         = request-&gt;get_form_field(&apos;guid&apos;).</item>
+        <item>parnr        = request-&gt;get_form_field(&apos;parnr&apos;).</item>
+        <item>seqno        = request-&gt;get_form_field(&apos;seqno&apos;).</item>
+        <item>statu        = request-&gt;get_form_field(&apos;statu&apos;).</item>
+        <item>lv_netwr     = request-&gt;get_form_field(&apos;netwr&apos;).</item>
+        <item>lv_waers     = request-&gt;get_form_field(&apos;waers&apos;).</item>
+        <item>reasn        = request-&gt;get_form_field(&apos;reasn&apos;).</item>
+        <item>dcoun        = request-&gt;get_form_field(&apos;dcoun&apos;).</item>
+        <item>pagerequest  = request-&gt;get_form_field(&apos;request&apos;).</item>
+        <item>exbudat      = request-&gt;get_form_field(&apos;exbudat&apos;).</item>
+        <item>exbudat2     = request-&gt;get_form_field(&apos;exbudat2&apos;).</item>
+        <item>exwaers      = request-&gt;get_form_field(&apos;exwaers&apos;).</item>
+        <item>rplyn        = request-&gt;get_form_field(&apos;rplyn&apos;).</item>
+        <item/>
+        <item>select single  rdest from zem_t005 into lv_rdest</item>
+        <item>  where bukrs eq formn+6(4) .</item>
+        <item/>
+        <item>call function &apos;ZEM_F002_03&apos; destination lv_rdest</item>
+        <item>  exporting</item>
+        <item>    formn        = formn</item>
+        <item>    guid         = guid</item>
+        <item>    parnr        = parnr</item>
+        <item>    seqno        = seqno</item>
+        <item>    statu        = statu</item>
+        <item>    lv_netwr     = lv_netwr</item>
+        <item>    lv_waers     = lv_waers</item>
+        <item>    reasn        = reasn</item>
+        <item>    dcoun        = dcoun</item>
+        <item>    pagerequest  = pagerequest</item>
+        <item>    exbudat      = exbudat</item>
+        <item>    exbudat2     = exbudat2</item>
+        <item>    exwaers      = exwaers</item>
+        <item>    rplyn        = rplyn</item>
+        <item>    lv_ipadr     = lv_ipadr</item>
+        <item>    fields       = fields</item>
+        <item>  importing</item>
+        <item>    netwr        = netwr</item>
+        <item>    waers        = waers</item>
+        <item>    responseajax = responseajax</item>
+        <item>    minfo        = minfo</item>
+        <item>    invdtl       = invdtl</item>
+        <item>    subrc        = subrc</item>
+        <item>    invdtlbf     = invdtlbf</item>
+        <item>    s_accdtl     = s_accdtl</item>
+        <item>    sirkod       = sirkod</item>
+        <item>    muskod       = muskod</item>
+        <item>    satkod       = satkod.</item>
+       </SOURCE>
+      </O2PAGEVHS>
+     </EVENT_HANDLERS>
+     <PARAMETERS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>BASE64FILE</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>STRING</TYPE>
+       <ALIASNAME>base64file</ALIASNAME>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>BASE64NAME</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>CHAR100</TYPE>
+       <ALIASNAME>base64name</ALIASNAME>
+       <TEXT>100 karakter</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>BASE64TYPE</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>CHAR100</TYPE>
+       <ALIASNAME>base64type</ALIASNAME>
+       <TEXT>100 karakter</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>DCOUN</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_DE_025</TYPE>
+       <ALIASNAME>dcoun</ALIASNAME>
+       <TEXT>E Mutabakat Belge Sayısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>EXBUDAT</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>CHAR10</TYPE>
+       <ALIASNAME>exbudat</ALIASNAME>
+       <TEXT>Karakter alanı uzunluğu 10</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>EXBUDAT2</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>CHAR10</TYPE>
+       <ALIASNAME>exbudat2</ALIASNAME>
+       <TEXT>Karakter alanı uzunluğu 10</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>EXWAERS</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>WAERS</TYPE>
+       <ALIASNAME>exwaers</ALIASNAME>
+       <TEXT>Para birimi anahtarı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>FORMN</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_DE_001</TYPE>
+       <ALIASNAME>formn</ALIASNAME>
+       <TEXT>Mutabakat Form Numarası</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>GUID</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>SYSUUID_C</TYPE>
+       <ALIASNAME>guid</ALIASNAME>
+       <TEXT>E Mutabakat GUID</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>INVDTL</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_TT005</TYPE>
+       <ALIASNAME>invdtl</ALIASNAME>
+       <TEXT>E Mutabakat Cari Detay Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>INVDTLBF</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_TT005</TYPE>
+       <ALIASNAME>invdtlbf</ALIASNAME>
+       <TEXT>E Mutabakat Cari Detay Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>KDACC</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_TT017</TYPE>
+       <ALIASNAME>kdacc</ALIASNAME>
+       <TEXT>E Mutabakat Cari Mutabakatı Cari ve Para Birimi Liste Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>MINFO</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_TT015</TYPE>
+       <ALIASNAME>minfo</ALIASNAME>
+       <TEXT>E Mutabakat Mutabakat Bilgileri Tablo Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>MUSKOD</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>KUNNR</TYPE>
+       <ALIASNAME>muskod</ALIASNAME>
+       <TEXT>Customer Number</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>NETWR</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>CHAR20</TYPE>
+       <ALIASNAME>netwr</ALIASNAME>
+       <TEXT>Belge para birimi cinsinden net değer</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>PAGEREQUEST</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>STRING</TYPE>
+       <ALIASNAME>pagerequest</ALIASNAME>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>PARNR</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>PARNR</TYPE>
+       <ALIASNAME>parnr</ALIASNAME>
+       <TEXT>İlgili kişi numarası</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>REASN</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>CHAR255</TYPE>
+       <ALIASNAME>reasn</ALIASNAME>
+       <TEXT>Metin alanı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>RESPONSEAJAX</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>STRING</TYPE>
+       <ALIASNAME>responseAjax</ALIASNAME>
+       <TEXT>Günlük dönem seçin</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>RPLYN</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_T010-RPLYN</TYPE>
+       <ALIASNAME>rplyn</ALIASNAME>
+       <TEXT>Yanıtlayan Adı Soyadı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>SATKOD</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>LIFNR</TYPE>
+       <ALIASNAME>satkod</ALIASNAME>
+       <TEXT>Account Number of Vendor or Creditor</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>SEQNO</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>SEQNO</TYPE>
+       <ALIASNAME>seqno</ALIASNAME>
+       <TEXT>Sıra numarası</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>SIRKOD</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>BUKRS</TYPE>
+       <ALIASNAME>sirkod</ALIASNAME>
+       <TEXT>Company Code</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>STATU</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_DE_023</TYPE>
+       <ALIASNAME>statu</ALIASNAME>
+       <TEXT>E Mutabakat Onaycı Statüsü</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>SUBRC</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>SUBRC</TYPE>
+       <ALIASNAME>subrc</ALIASNAME>
+       <TEXT>Dönüş kodu için alt programlar</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>S_ACCDTL</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_S022</TYPE>
+       <ALIASNAME>s_accdtl</ALIASNAME>
+       <TEXT>E Mutabakat Onay Ekranı Cari Mutabakat Cari Detay Bl. Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>S_ATTACH</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_S025</TYPE>
+       <ALIASNAME>s_attach</ALIASNAME>
+       <TEXT>E Mutabakat Mutabık Olmama Nedeni Attachment Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>T_ATTACH</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_TT024</TYPE>
+       <ALIASNAME>t_attach</ALIASNAME>
+       <TEXT>E Mutabakat Mutabık Olmama Nedeni Attachment Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A005.HTM</PAGEKEY>
+       <COMPNAME>WAERS</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>WAERS</TYPE>
+       <ALIASNAME>waers</ALIASNAME>
+       <TEXT>Para birimi anahtarı</TEXT>
+      </O2PAGPARS>
+     </PARAMETERS>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A006.HTM</PAGEKEY>
+      <PAGENAME>a006.htm</PAGENAME>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Upload Iframe</DESCRIPT>
+     </ATTRIBUTES>
+     <EVENT_HANDLERS>
+      <O2PAGEVHS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A006.HTM</PAGEKEY>
+       <EVHANDLER>ONINPUTPROCESSING</EVHANDLER>
+       <VERSION>A</VERSION>
+       <EVHNAME>OnInputProcessing</EVHNAME>
+       <SOURCE>
+        <item>* event handler for checking and processing user input and</item>
+        <item>* for defining navigation</item>
+        <item/>
+        <item>data: entity         type ref to if_http_entity,</item>
+        <item>      num_multiparts type i,</item>
+        <item>      i              type i value 1,</item>
+        <item>      fname          type string.</item>
+        <item/>
+        <item>data: guid      type guid_32.</item>
+        <item>data: lt_code   type table of string.</item>
+        <item>data: ls_code   type string.</item>
+        <item/>
+        <item>data: lv_ftype type string,</item>
+        <item>      lv_fcont type string,</item>
+        <item>      lv_fleng type string.</item>
+        <item/>
+        <item>data: v_string  type string,</item>
+        <item>      v_xstring type xstring,</item>
+        <item>      v_appl    type string,</item>
+        <item>      v_len     type i,</item>
+        <item>      v_fnam1   type c length 50,</item>
+        <item>      v_fnam2   type string.</item>
+        <item/>
+        <item>data: t_fields type tihttpnvp,</item>
+        <item>      s_fields type  ihttpnvp.</item>
+        <item/>
+        <item>data: lv_posid type char2,</item>
+        <item>      lv_gjahr type gjahr,</item>
+        <item>      lv_monat type monat.</item>
+        <item/>
+        <item>data lv_tabix type i.</item>
+        <item>data lv_pdesc type string.</item>
+        <item>data lv_lines type i.</item>
+        <item>data lv_code type string.</item>
+        <item>data lv_flag.</item>
+        <item>data lv_rdest type zem_de_104 .</item>
+        <item/>
+        <item>data lv_fguid type guid_32 .</item>
+        <item/>
+        <item>refresh t_fields .</item>
+        <item/>
+        <item>call method request-&gt;get_form_fields</item>
+        <item>  changing</item>
+        <item>    fields = t_fields.</item>
+        <item/>
+        <item>select single  rdest from zem_t005 into lv_rdest</item>
+        <item>  where bukrs eq formn+6(4) .</item>
+        <item/>
+        <item>loop at t_fields into s_fields.</item>
+        <item/>
+        <item>  lv_tabix = lv_tabix + 1.</item>
+        <item/>
+        <item>  do .</item>
+        <item>    read table t_fields into s_fields  index lv_tabix.</item>
+        <item>    if s_fields-name = &apos;filename&apos;.</item>
+        <item>      lv_tabix = sy-tabix + 1.</item>
+        <item>      num_multiparts = request-&gt;num_multiparts( ).</item>
+        <item/>
+        <item>      while i &lt;= num_multiparts.</item>
+        <item>        entity = request-&gt;get_multipart( i ).</item>
+        <item>        fname = entity-&gt;get_header_field( &apos;~content_filename&apos; ).</item>
+        <item/>
+        <item>        find s_fields-value in fname.</item>
+        <item/>
+        <item>        if sy-subrc eq 0.&quot;  found a file!</item>
+        <item/>
+        <item>          call function &apos;GUID_CREATE&apos;</item>
+        <item>            importing</item>
+        <item>              ev_guid_32 = guid.</item>
+        <item/>
+        <item>          s_attach-fguid = guid.</item>
+        <item>*            move-corresponding s_commit to s_attach.</item>
+        <item>          s_attach-fname = s_fields-value.</item>
+        <item>          s_attach-ftype = entity-&gt;get_header_field( &apos;Content-Type&apos; ).</item>
+        <item>          s_attach-fcont = entity-&gt;get_data( ).       &quot;  get file content</item>
+        <item>          s_attach-fleng = xstrlen( s_attach-fcont ). &quot;  get file size</item>
+        <item>          condense  s_attach-fleng.</item>
+        <item>          s_attach-erdat = sy-datum.</item>
+        <item>          s_attach-erzet = sy-uzeit.</item>
+        <item>          append s_attach to t_attach.</item>
+        <item>          clear s_attach.</item>
+        <item>          exit.</item>
+        <item>        endif.</item>
+        <item>        i = i + 1.</item>
+        <item>      endwhile.</item>
+        <item/>
+        <item>    elseif s_fields-name = &apos;oninputprocessing&apos;.</item>
+        <item/>
+        <item>      call function &apos;ZEM_F001_23&apos; destination lv_rdest</item>
+        <item>        exporting</item>
+        <item>          i_formn = formn</item>
+        <item>          i_guuid = guuid</item>
+        <item>          i_parnr = parnr</item>
+        <item>          i_seqno = seqno</item>
+        <item>        importing</item>
+        <item>          e_subrc = subrc.</item>
+        <item/>
+        <item>      if subrc ne &apos;1&apos;.</item>
+        <item/>
+        <item>*        delete from zem_t014 where formn eq formn</item>
+        <item>*                              and  seqno eq seqno</item>
+        <item>*                              and  parnr eq parnr</item>
+        <item>*                              and  fguid eq s_fields-value.</item>
+        <item/>
+        <item>        lv_fguid = s_fields-value .</item>
+        <item/>
+        <item>        call function &apos;ZEM_F002_05&apos; destination lv_rdest</item>
+        <item>          exporting</item>
+        <item>            i_operation = &apos;1&apos;</item>
+        <item>            formn       = formn</item>
+        <item>            seqno       = seqno</item>
+        <item>            parnr       = parnr</item>
+        <item>            fguid       = lv_fguid.</item>
+        <item/>
+        <item>      endif.</item>
+        <item/>
+        <item>      exit.</item>
+        <item/>
+        <item>    else.</item>
+        <item/>
+        <item>      exit.</item>
+        <item/>
+        <item>    endif.</item>
+        <item/>
+        <item>  enddo.</item>
+        <item/>
+        <item>endloop.</item>
+        <item/>
+        <item>call function &apos;ZEM_F001_23&apos; destination lv_rdest</item>
+        <item>  exporting</item>
+        <item>    i_formn = formn</item>
+        <item>    i_guuid = guuid</item>
+        <item>    i_parnr = parnr</item>
+        <item>    i_seqno = seqno</item>
+        <item>  importing</item>
+        <item>    e_subrc = subrc.</item>
+        <item/>
+        <item>check subrc ne &apos;1&apos;.</item>
+        <item/>
+        <item>call function &apos;ZEM_F002_05&apos; destination lv_rdest</item>
+        <item>  exporting</item>
+        <item>    i_operation = &apos;2&apos;</item>
+        <item>    formn       = formn</item>
+        <item>    seqno       = seqno</item>
+        <item>    parnr       = parnr</item>
+        <item>    fguid       = lv_fguid</item>
+        <item>    t_attach    = t_attach</item>
+        <item>  importing</item>
+        <item>    t_attach2   = t_attach2.</item>
+        <item/>
+        <item>*      call function &apos;ZEM_F001_28&apos;</item>
+        <item>*        exporting</item>
+        <item>*          i_formn  = formn</item>
+        <item>*          i_seqno  = seqno</item>
+        <item>*          i_parnr  = parnr</item>
+        <item>*        tables</item>
+        <item>*          t_attach = t_attach.</item>
+        <item>*</item>
+        <item>*</item>
+        <item>*      clear: t_attach2, s_attach2.</item>
+        <item>*</item>
+        <item>*      select * from zem_t014 into corresponding fields of table t_attach2</item>
+        <item>*              where formn eq formn</item>
+        <item>*                and seqno eq seqno</item>
+        <item>*                and parnr eq parnr.</item>
+       </SOURCE>
+      </O2PAGEVHS>
+      <O2PAGEVHS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A006.HTM</PAGEKEY>
+       <EVHANDLER>ONREQUEST</EVHANDLER>
+       <VERSION>A</VERSION>
+       <EVHNAME>OnRequest</EVHNAME>
+       <SOURCE>
+        <item>* the handler is called whenever a request is made for a particular page</item>
+        <item>* it is used to restore the internal data structures from the request</item>
+        <item/>
+        <item>data lv_rdest type zem_de_104.</item>
+        <item/>
+        <item>formn        = request-&gt;get_form_field(&apos;formn&apos;).</item>
+        <item>guuid        = request-&gt;get_form_field(&apos;guid&apos;).</item>
+        <item>parnr        = request-&gt;get_form_field(&apos;parnr&apos;).</item>
+        <item>seqno        = request-&gt;get_form_field(&apos;seqno&apos;).</item>
+        <item/>
+        <item>select single  rdest from zem_t005 into lv_rdest</item>
+        <item>  where bukrs eq formn+6(4) .</item>
+        <item/>
+        <item>call function &apos;ZEM_F002_04&apos; destination lv_rdest</item>
+        <item>  exporting</item>
+        <item>    formn     = formn</item>
+        <item>    guuid     = guuid</item>
+        <item>    parnr     = parnr</item>
+        <item>    seqno     = seqno</item>
+        <item>  importing</item>
+        <item>    t_attach2 = t_attach2 .</item>
+       </SOURCE>
+      </O2PAGEVHS>
+     </EVENT_HANDLERS>
+     <PARAMETERS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A006.HTM</PAGEKEY>
+       <COMPNAME>FORMN</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_DE_001</TYPE>
+       <ALIASNAME>formn</ALIASNAME>
+       <TEXT>Mutabakat Form Numarası</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A006.HTM</PAGEKEY>
+       <COMPNAME>GUUID</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>SYSUUID_C</TYPE>
+       <ALIASNAME>guuid</ALIASNAME>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A006.HTM</PAGEKEY>
+       <COMPNAME>PARNR</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>PARNR</TYPE>
+       <ALIASNAME>parnr</ALIASNAME>
+       <TEXT>İlgili kişi numarası</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A006.HTM</PAGEKEY>
+       <COMPNAME>SEQNO</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>SEQNO</TYPE>
+       <ALIASNAME>seqno</ALIASNAME>
+       <TEXT>Sıra numarası</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A006.HTM</PAGEKEY>
+       <COMPNAME>SUBRC</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>SUBRC</TYPE>
+       <ALIASNAME>subrc</ALIASNAME>
+       <TEXT>Dönüş kodu için alt programlar</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A006.HTM</PAGEKEY>
+       <COMPNAME>S_ATTACH</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_S025</TYPE>
+       <ALIASNAME>s_attach</ALIASNAME>
+       <TEXT>E Mutabakat Mutabık Olmama Nedeni Attachment Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A006.HTM</PAGEKEY>
+       <COMPNAME>S_ATTACH2</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_S025</TYPE>
+       <ALIASNAME>s_attach2</ALIASNAME>
+       <TEXT>E Mutabakat Mutabık Olmama Nedeni Attachment Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A006.HTM</PAGEKEY>
+       <COMPNAME>S_FIELDS</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>IHTTPNVP</TYPE>
+       <ALIASNAME>s_fields</ALIASNAME>
+       <TEXT>HTTP Framework (iHTTP) Name/Value Pair</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A006.HTM</PAGEKEY>
+       <COMPNAME>T_ATTACH</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_TT024</TYPE>
+       <ALIASNAME>t_attach</ALIASNAME>
+       <TEXT>E Mutabakat Mutabık Olmama Durumu Tablo Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A006.HTM</PAGEKEY>
+       <COMPNAME>T_ATTACH2</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_TT024</TYPE>
+       <ALIASNAME>t_attach2</ALIASNAME>
+       <TEXT>E Mutabakat Mutabık Olmama Durumu Tablo Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A006.HTM</PAGEKEY>
+       <COMPNAME>T_FIELDS</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>TIHTTPNVP</TYPE>
+       <ALIASNAME>t_fields</ALIASNAME>
+       <TEXT>HTTP Framework (iHTTP) Table Name/Value Pairs</TEXT>
+      </O2PAGPARS>
+     </PARAMETERS>
+    </item>
+    <item>
+     <ATTRIBUTES>
+      <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+      <PAGEKEY>A007.HTM</PAGEKEY>
+      <PAGENAME>a007.htm</PAGENAME>
+      <MIMETYPE>text/html</MIMETYPE>
+      <LAYOUTLANGU>T</LAYOUTLANGU>
+      <VERSION>A</VERSION>
+      <LANGU>T</LANGU>
+      <DESCRIPT>Uploaded Files</DESCRIPT>
+     </ATTRIBUTES>
+     <EVENT_HANDLERS>
+      <O2PAGEVHS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A007.HTM</PAGEKEY>
+       <EVHANDLER>ONINPUTPROCESSING</EVHANDLER>
+       <VERSION>A</VERSION>
+       <EVHNAME>OnInputProcessing</EVHNAME>
+       <SOURCE>
+        <item>* event handler for checking and processing user input and</item>
+        <item>* for defining navigation</item>
+        <item/>
+        <item>data: v_appl    type string.</item>
+        <item/>
+        <item> data: lv_ftype  type string,</item>
+        <item>       lv_fcont  type string,</item>
+        <item>       lv_fleng  type string.</item>
+        <item/>
+        <item> refresh t_fields .</item>
+        <item/>
+        <item> call method request-&gt;get_form_fields</item>
+        <item>   changing</item>
+        <item>     fields = t_fields.</item>
+        <item/>
+        <item/>
+        <item>select * from zem_t014 into corresponding fields of table t_attach.</item>
+        <item/>
+        <item>call function &apos;ZEM_F002_07&apos;</item>
+        <item> importing</item>
+        <item>   t_attach = t_attach  .</item>
+        <item/>
+        <item/>
+        <item>loop at t_fields into s_fields.</item>
+        <item/>
+        <item>read table t_attach into s_attach with key fguid = s_fields-value.</item>
+        <item/>
+        <item> check sy-subrc eq 0.</item>
+        <item> lv_ftype = s_attach-ftype.</item>
+        <item> lv_fcont = s_attach-fcont.</item>
+        <item> lv_fleng = s_attach-fleng.</item>
+        <item/>
+        <item> concatenate &apos;attachment;filename=&apos; s_attach-fname into s_attach-fname.</item>
+        <item> v_appl = s_attach-fname.</item>
+        <item> call method cl_bsp_utility=&gt;download</item>
+        <item>   exporting</item>
+        <item>     object_s            = s_attach-fcont</item>
+        <item>     content_type        = lv_ftype</item>
+        <item>     content_disposition = v_appl</item>
+        <item>     response            = _m_response</item>
+        <item>     navigation          = _m_navigation.</item>
+        <item/>
+        <item>endloop.</item>
+       </SOURCE>
+      </O2PAGEVHS>
+      <O2PAGEVHS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A007.HTM</PAGEKEY>
+       <EVHANDLER>ONREQUEST</EVHANDLER>
+       <VERSION>A</VERSION>
+       <EVHNAME>OnRequest</EVHNAME>
+       <SOURCE>
+        <item>* the handler is called whenever a request is made for a particular page</item>
+        <item>* it is used to restore the internal data structures from the request</item>
+        <item/>
+        <item>data lv_rdest type zem_de_104 .</item>
+        <item/>
+        <item>formn        = request-&gt;get_form_field(&apos;formn&apos;).</item>
+        <item>guuid         = request-&gt;get_form_field(&apos;guid&apos;).</item>
+        <item>parnr        = request-&gt;get_form_field(&apos;parnr&apos;).</item>
+        <item>seqno        = request-&gt;get_form_field(&apos;seqno&apos;).</item>
+        <item/>
+        <item>select single  rdest from zem_t005 into lv_rdest</item>
+        <item>  where bukrs eq formn+6(4) .</item>
+        <item/>
+        <item>call function &apos;ZEM_F002_06&apos; destination lv_rdest</item>
+        <item>  exporting</item>
+        <item>    formn    = formn</item>
+        <item>    seqno    = seqno</item>
+        <item>    parnr    = parnr</item>
+        <item>  importing</item>
+        <item>    t_attach = t_attach.</item>
+       </SOURCE>
+      </O2PAGEVHS>
+     </EVENT_HANDLERS>
+     <PARAMETERS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A007.HTM</PAGEKEY>
+       <COMPNAME>FORMN</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_DE_001</TYPE>
+       <ALIASNAME>formn</ALIASNAME>
+       <TEXT>Mutabakat Form Numarası</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A007.HTM</PAGEKEY>
+       <COMPNAME>GUUID</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>SYSUUID_C</TYPE>
+       <ALIASNAME>guuid</ALIASNAME>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A007.HTM</PAGEKEY>
+       <COMPNAME>PARNR</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>PARNR</TYPE>
+       <ALIASNAME>parnr</ALIASNAME>
+       <TEXT>İlgili kişi numarası</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A007.HTM</PAGEKEY>
+       <COMPNAME>SEQNO</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>SEQNO</TYPE>
+       <ALIASNAME>seqno</ALIASNAME>
+       <TEXT>Sıra numarası</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A007.HTM</PAGEKEY>
+       <COMPNAME>SUBRC</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>SUBRC</TYPE>
+       <ALIASNAME>subrc</ALIASNAME>
+       <TEXT>Dönüş kodu için alt programlar</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A007.HTM</PAGEKEY>
+       <COMPNAME>S_ATTACH</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_S025</TYPE>
+       <ALIASNAME>s_attach</ALIASNAME>
+       <TEXT>E Mutabakat Mutabık Olmama Nedeni Attachment Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A007.HTM</PAGEKEY>
+       <COMPNAME>S_FIELDS</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>IHTTPNVP</TYPE>
+       <ALIASNAME>s_fields</ALIASNAME>
+       <TEXT>HTTP Framework (iHTTP) Name/Value Pair</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A007.HTM</PAGEKEY>
+       <COMPNAME>T_ATTACH</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>ZEM_TT024</TYPE>
+       <ALIASNAME>t_attach</ALIASNAME>
+       <TEXT>E Mutabakat Mutabık Olmama Durumu Tablo Yapısı</TEXT>
+      </O2PAGPARS>
+      <O2PAGPARS>
+       <APPLNAME>ZEM_BSP_004_EXT</APPLNAME>
+       <PAGEKEY>A007.HTM</PAGEKEY>
+       <COMPNAME>T_FIELDS</COMPNAME>
+       <VERSION>A</VERSION>
+       <PARDECLTYP>1</PARDECLTYP>
+       <TYPTYPE>1</TYPTYPE>
+       <TYPE>TIHTTPNVP</TYPE>
+       <ALIASNAME>t_fields</ALIASNAME>
+       <TEXT>HTTP Framework (iHTTP) Table Name/Value Pairs</TEXT>
+      </O2PAGPARS>
+     </PARAMETERS>
+    </item>
+   </PAGES>
+  </asx:values>
+ </asx:abap>
+</abapGit>

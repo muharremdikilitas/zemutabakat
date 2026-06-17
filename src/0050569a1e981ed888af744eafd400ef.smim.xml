@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_SMIM" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <URL>/SAP/BC/BSP/SAP/zem_bsp_004_ext/images/gruparrow.png</URL>
+   <CLASS>M_APP_L</CLASS>
+   <EXTRA>
+    <FILE_NAME>gruparrow.png</FILE_NAME>
+    <MIMETYPE>image/png</MIMETYPE>
+    <PARENT_FOLDER_ID>0050569A1E981ED888AF737EAAEC80EF</PARENT_FOLDER_ID>
+   </EXTRA>
+  </asx:values>
+ </asx:abap>
+</abapGit>

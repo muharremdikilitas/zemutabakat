@@ -1,0 +1,219 @@
+.user-settings-label {
+	font-weight: bold;
+	padding-top: 7px;
+}
+.grafik-accordion{
+	    background-color: #fafafa;
+    border-top: 3px solid #dfdfdf;
+}
+.grafik-accordion-oran{
+	background-color:#fafafa;
+	border-top: 1px solid #dfdfdf;
+}
+.grafik-accordion-oran:hover{
+	background-color:#ffa726;
+}
+.grafik-accordion-rakam{
+	background-color:#fafafa;
+
+}
+.grafik-accordion-rakam:hover{
+	background-color:#ffa726;
+}
+.grafik-accordion-detay{
+	background-color:#fafafa;
+
+}
+.grafik-accordion-detay:hover{
+	background-color:#ffa726;
+}
+.grafik-accordion-coklu{
+	background-color:#fafafa;
+	border-bottom:2px solid #DFDFDF;
+}
+.grafik-accordion-coklu:hover{
+	background-color:#ffa726;
+}
+.bm-bs {
+	background-color: #fafafa;
+}
+.bm-bs:hover {
+	background-color: #ffa726;
+}
+.bm-ba {
+	background-color: #fafafa;
+	border-top: 1px solid #dfdfdf;
+}
+.bm-ba:hover {
+	background-color: #ffa726;
+}
+.bm-ba-rs {
+	background-color: #fafafa;
+
+}
+.bm-ba-rs:hover {
+	background-color: #ffa726;
+}
+
+.bm-bs-rs {
+	background-color: #fafafa;
+	border-bottom: 3px solid #DFDFDF;
+}
+.bm-bs-rs:hover {
+	background-color: #ffa726;
+}
+.bm-bs-rp {
+	background-color: #fafafa;
+	border-bottom: 3px solid #DFDFDF;
+}
+.bm-bs-rp:hover {
+	background-color: #ffa726;
+}
+
+.bm-ba-rp {
+	background-color: #fafafa;
+	border-top: 1px solid #dfdfdf;
+}
+.bm-ba-rp:hover {
+	background-color: #ffa726;
+}
+.bm-bs-br {
+	background-color: #fafafa;
+	border-bottom: 3px solid #DFDFDF;
+}
+
+.bm-bs-br:hover {
+	background-color: #ffa726;
+}
+.bm-ba-br {
+	background-color: #fafafa;
+	border-top: 1px solid #dfdfdf;
+}
+.bm-ba-br:hover {
+	background-color: #ffa726;
+}
+.bm-cg-sc {
+	background-color: #fafafa;
+	border-bottom: 3px solid #DFDFDF;
+}
+.bm-cg-sc:hover {
+	background-color: #ffa726;
+}
+.bm-cg-ik {
+	background-color: #fafafa;
+	border-top: 1px solid #dfdfdf;
+}
+.bm-cg-ik:hover {
+	background-color: #ffa726;
+}
+
+.bm-cari-k {
+	background-color: #fafafa;
+	border-bottom: 3px solid #DFDFDF;
+}
+
+.bm-cari-k:hover {
+	background-color: #ffa726;
+}
+
+.bm-cari-d {
+	background-color: #fafafa;
+	border-top: 1px solid #dfdfdf;
+}
+.bm-cari-d:hover {
+	background-color: #ffa726;
+}
+.bm-cari-k-rp {
+	background-color: #fafafa;
+	border-bottom: 3px solid #DFDFDF;
+}
+.bm-cari-k-rp:hover {
+	background-color: #ffa726;
+}
+.bm-cari-d-rp {
+	background-color: #fafafa;
+	border-top: 1px solid #dfdfdf;
+}
+
+.bm-cari-d-rp:hover {
+	background-color: #ffa726;
+}
+.bm-cari-k-ex {
+	background-color: #fafafa;
+	border-bottom: 3px solid #DFDFDF;
+}
+.bm-cari-k-ex:hover {
+	background-color: #ffa726;
+}
+.bm-cari-d-ex {
+	background-color: #fafafa;
+	border-top: 1px solid #dfdfdf;
+}
+.bm-cari-d-ex:hover {
+	background-color: #ffa726;
+}
+
+.grafik-oran {
+	background-color: #fafafa;
+	border-top: 1px solid #dfdfdf;
+}
+.grafik-oran:hover {
+	background-color: #ffa726;
+}
+.denetim-d {
+	background-color: #fafafa;
+	border-top: 1px solid #dfdfdf;
+}
+.denetim-d:hover {
+	background-color: #ffa726;
+}
+.denetim-k {
+	background-color: #fafafa;
+	border-bottom: 3px solid #DFDFDF;
+}
+.denetim-k:hover {
+	background-color: #ffa726;
+}
+.denetim-d-rp {
+	background-color: #fafafa;
+	border-top: 1px solid #dfdfdf;
+}
+
+.denetim-d-rp:hover {
+	background-color: #ffa726;
+}
+.denetim-k-rp {
+	background-color: #fafafa;
+	border-bottom: 3px solid #DFDFDF;
+}
+.denetim-k-rp:hover {
+	background-color: #ffa726;
+}
+.grafik-rakam {
+	background-color: #fafafa;
+	border-top: 1px solid #dfdfdf;
+}
+.grafik-rakam:hover {
+	background-color: #ffa726;
+}
+.main-babs-accordion {
+	background-color: #fafafa;
+	border-top: 3px solid #dfdfdf;
+}
+.yillik-cust{
+	background-color:#fafafa;
+	border-top:1px solid #dfdfdf;
+}
+
+.yillik-cust:hover{
+	background-color:#ffa726;
+}
+
+.yillik-vend{
+	background-color:#fafafa;
+	border-top:1px solid #dfdfdf;
+}
+
+.yillik-vend:hover{
+	background-color:#ffa726;
+}

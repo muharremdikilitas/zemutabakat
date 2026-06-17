@@ -1,0 +1,315 @@
+
+.col55{ width: 55px !important;   max-width: 55px !important;  min-width: 55px !important;  height: auto; }
+.col70{ width: 70px !important;   max-width: 70px !important;  min-width: 70px !important;  height: auto; }
+.col60{ width: 60px !important;   max-width: 60px !important;  min-width: 60px !important;  height: auto; }
+.col120{ width: 120px !important; max-width: 120px !important; min-width: 120px !important; height: auto; }
+.col140{ width: 140px !important; max-width: 140px !important; min-width: 140px !important; height: auto; }
+.col170{ width: 170px !important; max-width: 170px !important; min-width: 170px !important; height: auto; }
+.col270{ width: 270px !important; max-width: 270px !important; min-width: 270px !important; height: auto; }
+.col200{ width: 200px !important; max-width: 200px !important; min-width: 200px !important; height: auto; }
+.col100{ width: 100px !important; max-width: 100px !important; min-width: 100px !important; height: auto; }
+.full-cari-report-table-container {
+    height: auto;
+    max-height: 550px;
+    overflow: auto;
+    width: auto;
+    margin: 0 auto;
+    padding: 0 auto;
+}
+.table-responsive {
+	overflow-x: hidden;
+}
+
+.cari-response-detail-table tbody tr {
+    max-height: 40px;
+}
+
+.table-hover>tbody>tr:hover>td, .table-hover>tbody>tr:hover>th {
+	background-color: #FFA726 !important;
+}
+
+
+
+
+
+.cari-response-detail-table {
+    margin: 0 auto;
+    padding: 0 auto;
+    float: left;
+    width: auto;
+}
+
+.cari-response-detail-table thead {
+    display: block;
+}
+
+.cari-response-detail-table tbody {
+    display: block;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    height: auto;
+}
+
+.cari-response-detail-table th:nth-child(1) {
+    height: auto;
+    min-width: 75px !important;
+    width: 75px !important;
+    max-width: 75px !important;
+}
+
+.cari-response-detail-table td:nth-child(1) {
+    height: auto;
+    min-width: 75px !important;
+    width: 75px !important;
+    max-width: 75px !important;
+}
+
+.cari-response-detail-table th:nth-child(2) {
+    height: auto;
+    width: 110px !important;
+    min-width: 110px !important;
+    max-width: 110px !important;
+}
+
+.cari-response-detail-table td:nth-child(2) {
+    height: auto;
+    width: 110px !important;
+    min-width: 110px !important;
+    max-width: 110px !important;
+}
+
+.cari-response-detail-table th:nth-child(3) {
+    height: auto;
+    width: 100px !important;
+    min-width: 100px !important;
+    max-width: 100px !important;
+}
+
+.cari-response-detail-table td:nth-child(3) {
+    height: auto;
+    width: 100px !important;
+    min-width: 100px !important;
+    max-width: 100px !important;
+}
+
+.cari-response-detail-table th:nth-child(4) {
+    height: auto;
+    width: 65px !important;
+    min-width: 65px !important;
+    max-width: 65px !important;
+}
+
+.cari-response-detail-table td:nth-child(4) {
+    height: auto;
+    width: 65px !important;
+    min-width: 65px !important;
+    max-width: 65px !important;
+}
+
+.cari-response-detail-table th:nth-child(5) {
+    height: auto;
+    width: 100px !important;
+    min-width: 100px !important;
+    max-width: 100px !important;
+}
+
+.cari-response-detail-table td:nth-child(5) {
+    height: auto;
+    width: 100px !important;
+    min-width: 100px !important;
+    max-width: 100px !important;
+}
+
+.cari-response-detail-table th:nth-child(6) {
+    height: auto;
+    width: 75px !important;
+    min-width: 75px !important;
+    max-width: 75px !important;
+}
+
+.cari-response-detail-table td:nth-child(6) {
+    height: auto;
+    width: 75px !important;
+    min-width: 75px !important;
+    max-width: 75px !important;
+}
+
+.cari-response-detail-table th:nth-child(7) {
+    height: auto;
+    width: 100px !important;
+    min-width: 100px !important;
+    max-width: 100px !important;
+}
+
+.cari-response-detail-table td:nth-child(7) {
+    height: auto;
+    width: 100px !important;
+    min-width: 100px !important;
+    max-width: 100px !important;
+}
+
+.cari-response-detail-table th:nth-child(8) {
+    height: auto;
+    width: 100px !important;
+    min-width: 100px !important;
+    max-width: 100px !important;
+}
+
+.cari-response-detail-table td:nth-child(8) {
+    height: auto;
+    width: 100px !important;
+    min-width: 100px !important;
+    max-width: 100px !important;
+}
+
+.cari-response-detail-table th:nth-child(9) {
+    height: auto;
+    width: 160px !important;
+    min-width: 160px !important;
+    max-width: 160px !important;
+}
+
+.cari-response-detail-table td:nth-child(9) {
+    height: auto;
+    width: 160px !important;
+    min-width: 160px !important;
+    max-width: 160px !important;
+}
+
+.cari-response-detail-table th:nth-child(10) {
+    height: auto;
+    width: 80px !important;
+    min-width: 80px !important;
+    max-width: 80px !important;
+}
+
+.cari-response-detail-table td:nth-child(10) {
+    height: auto;
+    width: 80px !important;
+    min-width: 80px !important;
+    max-width: 80px !important;
+}
+
+.cari-response-detail-table th:nth-child(11) {
+    height: auto;
+    width: 120px !important;
+    min-width: 120px !important;
+    max-width: 120px !important;
+}
+
+.cari-response-detail-table td:nth-child(11) {
+    height: auto;
+    width: 120px !important;
+    min-width: 120px !important;
+    max-width: 120px !important;
+}
+
+.cari-response-detail-table th:nth-child(12) {
+    height: auto;
+    width: 60px !important;
+    min-width: 60px !important;
+    max-width: 60px !important;
+}
+
+.cari-response-detail-table td:nth-child(12) {
+    height: auto;
+    width: 60px !important;
+    min-width: 60px !important;
+    max-width: 60px !important;
+}
+
+.big-cari-detail-table-container {
+    height: auto;
+    max-height: 550px;
+    overflow-y: auto;
+    width: 1200px;
+    margin: 0 auto;
+    padding: 0 auto;
+    overflow: hidden;
+}
+
+.cari-detail-review-process {
+    width: 1200px;
+    margin: 0 auto;
+    padding: 0 auto;
+    margin-bottom: 10px;
+}
+
+.response-detail-toolbar {
+    padding: 5px;
+    height: 49px;
+    width: 1300px;
+    line-height: 30px;
+    background-color: #fafafa;
+    border: 2px solid #ddd;
+    -webkit-border-radius: 3px !important;
+    -moz-border-radius: 3px !important;
+    border-radius: 3px !important*/
+}
+
+.babs-report-process {
+    width: 1475px;
+    margin: 0 auto;
+    padding: 0 auto;
+    margin-bottom: 10px;
+}
+
+.full-report-table-container {
+    height: auto;
+    max-height: 550px;
+    overflow-y: auto;
+    width: 1475px;
+    margin: 0 auto;
+    padding: 0 auto;
+}
+
+.cari-extre-process {
+    width: 2255px;
+    margin: 0 auto;
+    padding: 0 auto;
+    margin-bottom: 10px;
+}
+
+.dropdown-forCScreenYears {
+    width: 160px !important;
+    height: 84px;
+    left: -85px;
+}
+
+.muskod-toolbar {
+    margin: 10px 0;
+    padding: 5px;
+    height: 49px;
+    width: 564px;
+    line-height: 30px;
+    background-color: #fafafa;
+    border: 2px solid #ddd;
+    -webkit-border-radius: 3px !important;
+    -moz-border-radius: 3px !important;
+    border-radius: 3px !important*/;
+}
+
+.yillik-report-table-container{
+	height:auto;
+	max-height:550px;
+	overflow-y:auto;
+	width:1750px;
+	margin:0 auto;
+	padding:0 auto;
+}
+
+.yillik-report-toolbar{
+	width:1750px;
+	margin:0 auto;
+	padding:0 auto;
+	margin-bottom:10px;
+}
+
+.yillik-report-table-container{
+	height:auto;
+	max-height:550px;
+	overflow-y:auto;
+	width:1750px;
+	margin:0 auto;
+	padding:0 auto;
+}

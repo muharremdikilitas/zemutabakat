@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_SMIM" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <URL>/SAP/BC/BSP/SAP/zem_bsp_003/css/custom5.css</URL>
+   <CLASS>M_TEXT_L</CLASS>
+   <EXTRA>
+    <FILE_NAME>custom5.css</FILE_NAME>
+    <MIMETYPE>text/css</MIMETYPE>
+    <PARENT_FOLDER_ID>E57655CB64B017F1A8EEFC00E3C8D1BC</PARENT_FOLDER_ID>
+   </EXTRA>
+  </asx:values>
+ </asx:abap>
+</abapGit>

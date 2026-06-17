@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_SMIM" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <URL>/SAP/BC/BSP/SAP/zem_bsp_004_ext/fonts/ubuntu/Wu5Iuha-XnKDBvqRwQzAG_esZW2xOQ-xsNqO47m5</URL>
+   <CLASS>M_APP_L</CLASS>
+   <EXTRA>
+    <FILE_NAME>Wu5Iuha-XnKDBvqRwQzAG_esZW2xOQ-xsNqO47m5</FILE_NAME>
+    <MIMETYPE>application/octet-stream</MIMETYPE>
+    <DESCRIPTION>Wu5Iuha-XnKDBvqRwQzAG_esZW2xOQ-xsNqO47m5</DESCRIPTION>
+    <PARENT_FOLDER_ID>0050569A1E981ED888AF737EAAE6C0EF</PARENT_FOLDER_ID>
+   </EXTRA>
+  </asx:values>
+ </asx:abap>
+</abapGit>
