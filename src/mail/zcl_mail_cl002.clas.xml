@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_CLAS" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <VSEOCLASS>
+    <CLSNAME>ZCL_MAIL_CL002</CLSNAME>
+    <LANGU>T</LANGU>
+    <DESCRIPT>Emutabakat Mail Gönderim Class</DESCRIPT>
+    <STATE>1</STATE>
+    <CLSCCINCL>X</CLSCCINCL>
+    <FIXPT>X</FIXPT>
+    <UNICODE>X</UNICODE>
+   </VSEOCLASS>
+   <DESCRIPTIONS>
+    <SEOCOMPOTX>
+     <CMPNAME>ADD_NEW_MAIL</CMPNAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>Yeni Mail Talebi</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>CONTROL_MAILS</CMPNAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>Talep Edilen Maillerin Kontrolü</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>SEND_MAILS</CMPNAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>Kontrol Edilen Mailleri Gönder</DESCRIPT>
+    </SEOCOMPOTX>
+   </DESCRIPTIONS>
+   <DESCRIPTIONS_SUB>
+    <SEOSUBCOTX>
+     <CMPNAME>ADD_NEW_MAIL</CMPNAME>
+     <SCONAME>EV_SUBRC</SCONAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>ABAP System Field: Return Code of ABAP Statements</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>ADD_NEW_MAIL</CMPNAME>
+     <SCONAME>IS_DOCUMENT_DATA</SCONAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>Bir nesne tarafından değiştirilebilen nesneler</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>ADD_NEW_MAIL</CMPNAME>
+     <SCONAME>IS_MAIL_HEADER</SCONAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>Emutabakat Mail Gönderim Yapısı</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>ADD_NEW_MAIL</CMPNAME>
+     <SCONAME>IT_CONTENTS_TXT</SCONAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>Table of SOLISTI1</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>ADD_NEW_MAIL</CMPNAME>
+     <SCONAME>IT_PACKING_LIST</SCONAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>Table of SOPCKLSTI1</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>ADD_NEW_MAIL</CMPNAME>
+     <SCONAME>IT_RECEIVERS</SCONAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>Table of BCS receivers</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CONTROL_MAILS</CMPNAME>
+     <SCONAME>ET_CHECK</SCONAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>Mail kontrol yapisi için tablo tipi</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CONTROL_MAILS</CMPNAME>
+     <SCONAME>IT_CHECK</SCONAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>Mail kontrol yapisi için tablo tipi</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CONTROL_MAILS</CMPNAME>
+     <SCONAME>IV_WAIT</SCONAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>Mailler arasi bekleme süresi</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>SEND_MAILS</CMPNAME>
+     <SCONAME>ET_MAILS</SCONAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>Mail kontrol yapisi için tablo tipi</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>SEND_MAILS</CMPNAME>
+     <SCONAME>IT_MAILS</SCONAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>Mail kontrol yapisi için tablo tipi</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>SEND_MAILS</CMPNAME>
+     <SCONAME>IV_WAIT</SCONAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>Mailler arasi bekleme süresi</DESCRIPT>
+    </SEOSUBCOTX>
+   </DESCRIPTIONS_SUB>
+  </asx:values>
+ </asx:abap>
+</abapGit>
