@@ -18,8 +18,8 @@ function zem_f001_38.
 **
   data : begin of ls_c ,
            count type i,
-           netwr like bseg-wrbtr,
-           waers like bkpf-waers,
+           netwr type p length 12 decimals 2,
+           waers like waers,
          end of ls_c ,
          lt_line      type table of bapi3007_2 with header line,
          ls_t005      type zem_t005,

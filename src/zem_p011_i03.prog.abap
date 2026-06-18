@@ -21,9 +21,9 @@ CLASS lcl_main DEFINITION.
             END OF ty_param.
 
     TYPES : BEGIN OF ty_ekstre_hash,
-              bldat   TYPE bkpf-bldat,
-              xblnr   TYPE bkpf-xblnr,
-              waers   TYPE bkpf-waers,
+              bldat   TYPE datum,
+              xblnr   TYPE xblnr1,
+              waers   TYPE waers,
               debit   TYPE netwr,
               credt   TYPE netwr,
               belnr   TYPE belnr_d,
@@ -299,9 +299,15 @@ CLASS lcl_main IMPLEMENTATION.
 
     CASE mv_koart.
       WHEN 'D'.
-        SELECT SINGLE name1 FROM kna1 INTO ms_param-name1 WHERE kunnr = ms_param-kunnr.
+        select single customername
+          from i_customer
+          where customer = @ms_param-kunnr
+          into @ms_param-name1.
       WHEN 'K'.
-        SELECT SINGLE name1 FROM lfa1 INTO ms_param-name1 WHERE lifnr = ms_param-lifnr.
+        select single suppliername
+          from i_supplier
+          where supplier = @ms_param-lifnr
+          into @ms_param-name1.
     ENDCASE.
 
   ENDMETHOD.

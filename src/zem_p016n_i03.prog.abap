@@ -17,41 +17,41 @@ class lcl_report definition.
     constants co_x value 'X' .
 
     types : begin of ty_customer,
-              kunnr  type kna1-kunnr,
-              lifnr  type lfa1-lifnr,
-              name1  type kna1-name1,
-              land1  type kna1-land1,
-              loevm  type kna1-loevm,
-              sperr  type kna1-sperr,
-              bloevm type knb1-loevm,
-              bsperr type knb1-sperr,
+              kunnr  type kunnr,
+              lifnr  type lifnr,
+              name1  type c length 35,
+              land1  type land1,
+              loevm  type c length 1,
+              sperr  type c length 1,
+              bloevm type c length 1,
+              bsperr type c length 1,
             end of ty_customer .
 
     types : begin of ty_list ,
-              icon   type icon-id,
-              kunnr  type kna1-kunnr,
-              lifnr  type kna1-lifnr,
-              name1  type kna1-name1,
-              land1  type kna1-land1,
+              icon   type c length 4,
+              kunnr  type kunnr,
+              lifnr  type lifnr,
+              name1  type c length 35,
+              land1  type land1,
               cstxt  type txt50     , " Müşteri Cari Durumu
-              cicon  type icon-id,
+              cicon  type c length 4,
               dstxt  type txt50     , " Silme Göstergesi
-              dicon  type icon-id,
+              dicon  type c length 4,
               pstxt  type txt50     , " Hareket Durumu
-              picon  type icon-id,
+              picon  type c length 4,
               ostxt  type txt50     , " ÖDK durumu
-              oicon  type icon-id,
+              oicon  type c length 4,
               mstxt  type txt50     , " Mail durumu
-              micon  type icon-id,
-              umskz  type bseg-umskz,
-              wrbtr  type bseg-wrbtr,
-              waers  type bkpf-waers,
-              dmbtr  type bseg-dmbtr,
-              waerd  type bkpf-waers,
-              loevm  type kna1-loevm,
-              sperr  type kna1-sperr,
-              bloevm type knb1-loevm,
-              bsperr type knb1-sperr,
+              micon  type c length 4,
+              umskz  type umskz,
+              wrbtr  type p length 12 decimals 2,
+              waers  type waers,
+              dmbtr  type p length 12 decimals 2,
+              waerd  type waers,
+              loevm  type c length 1,
+              sperr  type c length 1,
+              bloevm type c length 1,
+              bsperr type c length 1,
               btype  type pa0001-ename,
             end of ty_list .
 
@@ -98,7 +98,7 @@ class lcl_report definition.
 "           mo_agg       type ref to cl_salv_aggregations,
          "  mo_exp_msg   type ref to cx_salv_msg.
 
-    data : ms_key   type salv_s_layout_key.
+    data : ms_key   type ty_salv_layout_key.
 "           ms_color type lvc_s_colo.
 
   private section.
@@ -143,7 +143,7 @@ return.
   method at_selection_screen.
 *-
     if p_loevm ne 'X' .
-      data(ls_loevm) = value plmt_audit_char1_ranges_wa(
+      data(ls_loevm) = value ty_char1_range(
         sign     = 'I'
         option   = 'NE'
         low      = 'X' ).
@@ -163,19 +163,26 @@ return.
     progress_indicator( text-p01 ).
 
 *-
-    select ka~customer as kunnr ka~supplier as lifnr ka~customername as name1 ka~country as land1
-           ka~deletionindicator as loevm ka~postingisblocked as sperr
-           kb~deletionindicator as bloevm kb~postingisblocked as bsperr
-       from i_customer as ka inner join i_customercompany as kb on kb~customer eq ka~customer
-      into table lt_customer
-      where ka~customer in s_kunnr
-      and   ka~deletionindicator in gr_loevm
-      and   ka~postingisblocked in gr_sperr
-      and   kb~deletionindicator in gr_bloevm
-      and   kb~postingisblocked in gr_bsperr
-      and   kb~companycode eq p_bukrs
-      and   kb~reconciliationaccount in s_akont
-      and   ka~customeraccountgroup in s_ktokd .
+    select ka~customer           as kunnr,
+           ka~supplier           as lifnr,
+           ka~customername       as name1,
+           ka~country            as land1,
+           ka~deletionindicator  as loevm,
+           ka~postingisblocked   as sperr,
+           kb~deletionindicator  as bloevm,
+           kb~physicalinventoryblockind   as bsperr
+      from i_customer as ka
+      inner join i_customercompany as kb
+        on kb~customer eq ka~customer
+      where ka~customer in @s_kunnr
+        and ka~deletionindicator in @gr_loevm
+        and ka~postingisblocked in @gr_sperr
+        and kb~deletionindicator in @gr_bloevm
+        and kb~physicalinventoryblockind in @gr_bsperr
+        and kb~companycode eq @p_bukrs
+        and kb~reconciliationaccount in @s_akont
+        and ka~customeraccountgroup in @s_ktokd
+      into table @lt_customer.
 
     loop at lt_customer into data(ls_customer) .
       append initial line to mt_list assigning field-symbol(<fs_customer>) .
@@ -278,7 +285,7 @@ return.
   endmethod .
   method no_send_umskz.
 *-
-    data lr_umskz type range of bseg-umskz .
+    data lr_umskz type range of umskz .
     data ls_umskz like line of lr_umskz .
     DATA lt_t029 TYPE TABLE OF zem_t029.
 
@@ -625,8 +632,11 @@ endif.
     data lt_t024e     type standard table of zem_t024.
     data ls_t024      type zem_t024.
     data lt_t024      type standard table of zem_t024.
-    data ls_t074t     type t074t.
-    data lt_t074t     type standard table of t074t.
+    data: begin of ls_t074t,
+            shbkz type umskz,
+            ltext type c length 50,
+          end of ls_t074t,
+          lt_t074t like standard table of ls_t074t.
 "    data ls_t074te    type t074t.
    " data lt_t074te    type standard table of t074t.
     data lv_gtxttr    type string.
@@ -683,8 +693,11 @@ endif.
       select * from zem_t024 into table lt_t024 "#EC CI_ALL_FIELDS_NEEDED
         where btype = 'D'
         order by primary key.
-      select * from t074t into table lt_t074t "#EC CI_ALL_FIELDS_NEEDED
-        where koart = 'D' order by primary key.
+      select umskz as shbkz,
+             umtxt as ltext
+        from zem_t024
+        where btype = 'D'
+        into corresponding fields of table @lt_t074t.
 
       "lv_tabix = sy-tabix.
       replace all occurrences of cl_abap_char_utilities=>horizontal_tab in ls_list_tmp-name1 with ''.

@@ -377,30 +377,22 @@ WAERS
 
 
           if lv_spras_out_first is initial.
-            select ddtext into ls_rstat-mtext from dd07t up to 1 rows
-                                                         where domname    eq 'ZEM_DE_002'
-                                                         and   domvalue_l eq ls_rstat-mtype
-                                                         and   ddlanguage eq 'E' order by primary key.
+            select text into ls_rstat-mtext from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DE_002' ) up to 1 rows where value_low eq @ls_rstat-mtype
+                                                         and   language eq 'E' order by primary key.
             endselect.
           else.
-            select ddtext into ls_rstat-mtext from dd07t up to 1 rows
-                                             where domname    eq 'ZEM_DE_002'
-                                             and   domvalue_l eq ls_rstat-mtype
-                                             and   ddlanguage eq lv_spras_out_first order by primary key.
+            select text into ls_rstat-mtext from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DE_002' ) up to 1 rows where value_low eq @ls_rstat-mtype
+                                             and   language eq @lv_spras_out_first order by primary key.
             endselect.
           endif.
 
           if lv_spras_out_first is initial.
-            select ddtext into ls_rstat-mstxt from dd07t up to 1 rows
-                                              where domname eq 'ZEM_DE_006'
-                                              and   domvalue_l eq ls_rstat-mstat
-                                              and   ddlanguage eq 'T' order by primary key.
+            select text into ls_rstat-mstxt from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DE_006' ) up to 1 rows where value_low eq @ls_rstat-mstat
+                                              and   language eq 'T' order by primary key.
             endselect.
           else.
-            select ddtext into ls_rstat-mstxt from dd07t up to 1 rows
-                                                     where domname eq 'ZEM_DE_006'
-                                                     and   domvalue_l eq ls_rstat-mstat
-                                                     and   ddlanguage eq lv_spras_out_first order by primary key.
+            select text into ls_rstat-mstxt from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DE_006' ) up to 1 rows where value_low eq @ls_rstat-mstat
+                                                     and   language eq @lv_spras_out_first order by primary key.
             endselect.
           endif.
 
@@ -515,22 +507,34 @@ URESN
 
           if ls_rstat-mtype eq '01' or ls_rstat-mtype eq '08' and ls_rstat-name1 is initial.
             lv_btype = 'D'.
-            select single name1  from kna1 into ls_rstat-name1 where kunnr eq zem_t010-accno.
+            select single customername
+              from i_customer
+              where customer eq @zem_t010-accno
+              into @ls_rstat-name1.
 
             if ls_rstat-name1 is initial.
-              select single name1  from kna1 into ls_rstat-name1 where      kunnr eq zem_t010-accno
-                                                                        and stcd2 eq zem_t010-stcd2.
+              select single customername
+                from i_customer
+                where customer eq @zem_t010-accno
+                  and taxnumber2 eq @zem_t010-stcd2
+                into @ls_rstat-name1.
             endif.
 
           endif.
 
           if ls_rstat-mtype eq '02' or ls_rstat-mtype eq '08' and ls_rstat-name1 is initial.
             lv_btype = 'K'.
-            select single name1  from lfa1 into ls_rstat-name1 where lifnr eq zem_t010-accno .
+            select single suppliername
+              from i_supplier
+              where supplier eq @zem_t010-accno
+              into @ls_rstat-name1.
 
             if ls_rstat-name1 is initial.
-              select single name1  from lfa1 into ls_rstat-name1 where stcd2 eq zem_t010-stcd2
-                                                                      and lifnr eq zem_t010-LIFNR.
+              select single suppliername
+                from i_supplier
+                where taxnumber2 eq @zem_t010-stcd2
+                  and supplier eq @zem_t010-lifnr
+                into @ls_rstat-name1.
             endif.
           endif.
 
@@ -570,3 +574,4 @@ URESN
   endloop.
 
 endfunction.
+

@@ -7,10 +7,10 @@ ENHANCEMENT 0 ZEM_USEREXIT.
   data lv_datum type sy-datum .
   data ls_fields  type ihttpnvp.
   data lt_t003 type table of zem_t003 with header line .
-  data lv_stcd2  type kna1-stcd2 .
+  data lv_stcd2  type c length 11 .
   data lv_kunnr type kunnr .
   data lt_titems type table of bapi3007_2 with header line .
-  data lv_ktokd type kna1-ktokd .
+  data lv_ktokd type ktokd .
   data : lv_sitems , lv_odk , lv_satitems , lv_subitem .
   data : lt_header type  zem_tt052,
          ls_header type  zem_s056 .
@@ -25,8 +25,11 @@ ENHANCEMENT 0 ZEM_USEREXIT.
            waers type waers ,
          end of ls_subtotal .
   data : lt_subtotal like table of ls_subtotal .
-  data : lv_subitems type standard table of dd07v,
-         ls_subitems type                   dd07v.
+  data : begin of ls_subitems,
+           domvalue_l type c length 10,
+           ddtext     type c length 60,
+         end of ls_subitems,
+         lv_subitems like standard table of ls_subitems.
   data  : lv_tabix_sub(2) type c,
           lv_sub_string   type string,
           lv_type         type char2,
@@ -64,14 +67,16 @@ ENHANCEMENT 0 ZEM_USEREXIT.
     if sy-subrc eq 0 . lv_sitems = 'X' . endif .
 
     loop at lt_t003 .
-      select single stcd2 from kna1 into lv_stcd2
-        where kunnr eq lt_t003-accno .
+      select single taxnumber2 from i_customer where customer = @lt_t003-accno  into @lv_stcd2.
       exit .
     endloop .
   endif .
 
   if lv_subitem eq 'X' .
-    select * from dd07v into table lv_subitems where domname = 'ZEM_DO_115' and ddlanguage = 'TR'.
+    select value_low as domvalue_l,
+           text as ddtext
+      from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DO_115' ) where language   = 'T'
+      into corresponding fields of table @lv_subitems.
 
     loop at  lv_subitems into ls_subitems.
       lv_tabix_sub = sy-tabix.
@@ -97,8 +102,10 @@ ENHANCEMENT 0 ZEM_USEREXIT.
 *
   if lv_sitems eq 'X' or lv_odk eq 'X' .
 
-    select single stcd2 ktokd from kna1 into (lv_stcd2, lv_ktokd)
-      where kunnr eq p_kunnr .
+    select single taxnumber2, customeraccountgroup
+      from i_customer
+      where customer eq @p_kunnr
+      into (@lv_stcd2, @lv_ktokd).
 
 *    if sy-subrc ne 0 . " or lv_ktokd eq 'ZISU' . " numara fi numarası değilse ..
 
@@ -119,8 +126,10 @@ ENHANCEMENT 0 ZEM_USEREXIT.
 *- Tüm fi verisini sıfırlayıp ÖDK dahil yeniden hesaplanıyor ..
         clear t_bitems[] .
 
-        select single kunnr from kna1 into lv_kunnr
-          where stcd2 eq lv_stcd2 .
+        select single customer
+          from i_customer
+          where taxnumber2 eq @lv_stcd2
+          into @lv_kunnr.
 
         call function 'BAPI_AR_ACC_GETSTATEMENT'
           exporting

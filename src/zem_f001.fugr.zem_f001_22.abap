@@ -12,7 +12,6 @@ FUNCTION ZEM_F001_22.
 *"----------------------------------------------------------------------
 
 "DATA: ls_sender TYPE bapi_sender.
-DATA: ls_kna1 TYPE kna1.
 DATA: lh_kunnr TYPE kunnr.
 DATA: lt_knvk TYPE STANDARD TABLE OF fknvk.
 DATA: ls_knvk TYPE fknvk.
@@ -32,19 +31,16 @@ DATA: lv_objid_cust LIKE bapi4002_1-objkey.
 "DATA: lv_addr_no TYPE bapi4003_1-addr_no.
 "DATA: lv_pers_no TYPE bapi4003_1-pers_no.
 
-lh_kunnr = '1041050'.             "example customer code
+lh_kunnr = i_kunnr.
 CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
   EXPORTING
     input  = lh_kunnr
   IMPORTING
     output = lh_kunnr.
 
-SELECT SINGLE * FROM kna1
-INTO ls_kna1
-WHERE kunnr EQ lh_kunnr.
 ls_knvk-kunnr = lh_kunnr.
-ls_knvk-name1 = 'oguzhan'.         "lastname
-ls_knvk-namev = 'celikkaya'.        "firstname
+ls_knvk-name1 = i_name1.
+ls_knvk-namev = i_namev.
 ls_knvk-ernam = sy-uname.
 ls_knvk-erdat = sy-datum.
 APPEND ls_knvk TO lt_knvk.
@@ -52,7 +48,6 @@ APPEND ls_knvk TO lt_knvk.
 
 CALL FUNCTION 'SD_CUSTOMER_MAINTAIN_ALL'
   EXPORTING
-    i_kna1                     = ls_kna1
     i_maintain_address_by_kna1 = ' '
     pi_postflag                = 'X'
   TABLES

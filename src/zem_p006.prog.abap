@@ -32,7 +32,7 @@ data :  gv_file          type string,
         gr_recipient    type ref to if_recipient_bcs,
         gr_gv_sender       type ref to if_sender_bcs,
         gt_contents     type soli_tab,
-        gv_attach_name  type sood-objdes,
+        gv_attach_name  type c length 50,
         gv_subject       type so_obj_des,
         gr_document      type ref to cl_document_bcs,
         gr_send_request      type ref to cl_bcs,
@@ -50,7 +50,7 @@ data :  gv_file          type string,
 
 data : begin of gt_recvr occurs 2,
 
-        gv_mail type adr6-smtp_addr,
+        gv_mail type c length 241,
 
       end of gt_recvr.
 
@@ -525,7 +525,7 @@ endform.                             "form add_gv_attch_to_doc
 ***
 
 form split_file_name using    iv_full_name type string
-                     changing cv_file_name type sood-objdes.
+                     changing cv_file_name type c length 50.
 
 
   data :  lv_index  type i,

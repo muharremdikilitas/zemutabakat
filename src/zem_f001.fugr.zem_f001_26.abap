@@ -25,7 +25,7 @@ function zem_f001_26.
 *"----------------------------------------------------------------------
 
 
-  data : "lv_mtext      type dd07t-ddtext,
+  data : "lv_mtext      type c length 60,
          lv_nettr      type char20,
          lv_netwr      type char20,
          lv_valtr      type char20,
@@ -120,7 +120,7 @@ function zem_f001_26.
   gv_mail_sender = i_accdata-mtype.
   if i_accdata-mtype eq '01' or i_accdata-mtype eq '06' .
 
-    select single land1 from kna1 into lv_land1  where kunnr eq i_accdata-accno.
+    select single country from i_customer where customer eq @i_accdata-accno into @lv_land1.
 
     lv_seqnr = 144.
     if i_accdata-mtype eq '06'.
@@ -129,7 +129,7 @@ function zem_f001_26.
 
   elseif i_accdata-mtype eq '02' or i_accdata-mtype eq '07'.
 
-    select single land1 from lfa1 into lv_land1 where lifnr eq i_accdata-accno.
+    select single country from i_supplier where supplier eq @i_accdata-accno into @lv_land1.
 
     lv_seqnr = 143.
     if i_accdata-mtype eq '07'.
@@ -140,16 +140,20 @@ function zem_f001_26.
     lv_seqnr = 330.
 
     if i_accdata-accno is not initial.
-      select single land1 from kna1 into lv_land1 where kunnr eq i_accdata-accno.
+      select single country from i_customer where customer eq @i_accdata-accno into @lv_land1.
       if sy-subrc ne 0.
-        select single land1 from lfa1 into lv_land1 where lifnr eq i_accdata-accno.
+        select single country from i_supplier where supplier eq @i_accdata-accno into @lv_land1.
       endif.
     else.
-      select  land1 from kna1 into lv_land1 UP TO 1 rows where stcd2 eq i_accdata-stcd2 ORDER BY PRIMARY KEY .
-        ENDSELECT.
+      select single country
+        from i_customer
+        where taxnumber2 eq @i_accdata-stcd2
+        into @lv_land1.
       if sy-subrc ne 0.
-        select  land1 from lfa1 into lv_land1 up to 1 rows  where stcd2 eq i_accdata-stcd2 ORDER BY PRIMARY KEY.
-          ENDSELECT.
+        select single country
+          from i_supplier
+          where taxnumber2 eq @i_accdata-stcd2
+          into @lv_land1.
       endif.
     endif.
 
@@ -614,8 +618,10 @@ ENDSELECT.
   select single name1 from zem_t005 into lv_msubject where bukrs eq i_accdata-bukrs.
 
   if lv_msubject is initial.
-    select single butxt from t001 into lv_msubject
-                       where bukrs eq i_accdata-bukrs.
+    select single companycodename
+      from i_companycode
+      where companycode eq @i_accdata-bukrs
+      into @lv_msubject.
   endif.
 
   read table lt_t001 into ls_t001 with key spras = lv_gmlang seqnr = lv_seqnr binary search.

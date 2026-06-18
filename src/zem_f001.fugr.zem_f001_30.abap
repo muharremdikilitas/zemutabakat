@@ -46,7 +46,7 @@ function zem_f001_30.
          lv_kunnr             type kunnr,
          lv_lpix             type sy-tabix,
 "         lv_lifnr            type lifnr,
-         lv_tcode            type bkpf-tcode,
+         lv_tcode            type sytcode,
          ls_fields           type ihttpnvp,
          lv_subitem          type c,
          lv_vkncol           type c,
@@ -60,32 +60,39 @@ function zem_f001_30.
          lt_t023             type table of zem_t023 ,
          ls_t023             type zem_t023 ,
          lt_umskz            type standard table of zem_t024,
-         lt_t074t            type standard table of t074t,
-         lv_belnr type bkpf-belnr,
+         lv_belnr type belnr_d,
 
 
          begin of lt_paytab occurs 0 ,
-           bukrs type bkpf-bukrs,
-           belnr type bkpf-belnr,
-           gjahr type bkpf-gjahr,
-           buzei type bseg-buzei,
+           bukrs type bukrs,
+           belnr type belnr_d,
+           gjahr type gjahr,
+           buzei type buzei,
            vadat type datum,
          end of lt_paytab,
 
          begin of lt_kna1 occurs 0 ,
-           kunnr type kna1-kunnr,
+           kunnr type kunnr,
          end of lt_kna1 ,
 
          begin of lt_lfa1 occurs 0 ,
-           lifnr type lfa1-lifnr,
+           lifnr type lifnr,
          end of lt_lfa1 ,
 
         " ls_t005  type zem_t005,
 
          lt_t049  type standard table of zem_t049,
          ls_t049  type zem_t049,
-         lt_t003  type t003t occurs 0 with header line,
+         begin of lt_t003 occurs 0,
+           blart type blart,
+           ltext type c length 50,
+         end of lt_t003,
          lt_t003k type tfk003t occurs 0 with header line.
+
+  data: begin of lt_t074t occurs 0,
+          shbkz type umskz,
+          ltext type c length 50,
+        end of lt_t074t.
 
 
  " select single * into ls_t005 from zem_t005 where bukrs eq i_bukrs. "#EC CI_ALL_FIELDS_NEEDED
@@ -95,8 +102,8 @@ BTYPE
 BLART  into table  lt_t049 from zem_t049 where bukrs eq i_bukrs and btype = 'D'. "#EC CI_ALL_FIELDS_NEEDED
 
 
-  ranges: lr_umskz for bseg-umskz     ,
-          lr_waers for bkpf-waers     ,
+  ranges: lr_umskz for umskz     ,
+          lr_waers for waers     ,
           lr_t023  for zem_t023-blart .
 
 
@@ -165,38 +172,63 @@ if lv_subitem = abap_true.
     importing
       output = lv_kunnr.
 
-  select  * from kna1 "#EC CI_ALL_FIELDS_NEEDED
-                  into corresponding fields of e_detail  up to 1 rows
-                  where kunnr eq lv_kunnr..
-  endselect.
-
 
   if lv_kunnr is not initial .
-    select  * from kna1 into corresponding fields of e_detail  up to 1 rows
-                    where kunnr eq lv_kunnr.             "#EC CI_NOORDER
-    endselect.
+    select single customer as kunnr,
+                  customername as name1,
+                  taxnumber1 as stcd1,
+                  taxnumber2 as stcd2,
+                  country as land1,
+                  language as spras
+      from i_customer
+      where customer eq @lv_kunnr
+      into corresponding fields of @e_detail.
   else .
-    select  * from kna1 into corresponding fields of e_detail  up to 1 rows
-                    where stcd2 eq lv_tcknvkn.          "#EC CI_NOORDER
-    endselect.
+    select single customer as kunnr,
+                  customername as name1,
+                  taxnumber1 as stcd1,
+                  taxnumber2 as stcd2,
+                  country as land1,
+                  language as spras
+      from i_customer
+      where taxnumber2 eq @lv_tcknvkn
+      into corresponding fields of @e_detail.
 
   endif .
 
-  select * from kna1 into corresponding fields of table lt_kna1 where kunnr eq lv_kunnr . "#EC CI_ALL_FIELDS_NEEDED
+  select customer as kunnr
+    from i_customer
+    where customer eq @lv_kunnr
+    into corresponding fields of table @lt_kna1.
 
   if lv_tcknvkn is not initial . " VKN girilmişse ..
-    select * from kna1 into corresponding fields of table lt_kna1 where stcd2 eq lv_tcknvkn . "#EC CI_ALL_FIELDS_NEEDED
+    select customer as kunnr
+      from i_customer
+      where taxnumber2 eq @lv_tcknvkn
+      into corresponding fields of table @lt_kna1.
     if i_satitems eq 'X'. " VKN de satıcı kalemleride istenmişse ..
-      select * from lfa1 into corresponding fields of table lt_lfa1 where stcd2 eq lv_tcknvkn . "#EC CI_ALL_FIELDS_NEEDED
+      select supplier as lifnr
+        from i_supplier
+        where taxnumber2 eq @lv_tcknvkn
+        into corresponding fields of table @lt_lfa1.
     endif .
   endif .
 
   if lv_vkncol eq 'X' . " Ortak VKN girilmişse ..
-    select  stcd2 from kna1 into lv_tcknvkn  up to 1 rows  where kunnr eq lv_kunnr .endselect.
+    select single taxnumber2
+      from i_customer
+      where customer eq @lv_kunnr
+      into @lv_tcknvkn.
 
-    select * from kna1 into corresponding fields of table lt_kna1 where stcd2 eq lv_tcknvkn . "#EC CI_ALL_FIELDS_NEEDED
+    select customer as kunnr
+      from i_customer
+      where taxnumber2 eq @lv_tcknvkn
+      into corresponding fields of table @lt_kna1.
     if i_satitems eq 'X'. " VKN de satıcı kalemleride istenmişse ..
-      select * from lfa1 into corresponding fields of table lt_lfa1 where stcd2 eq lv_tcknvkn . "#EC CI_ALL_FIELDS_NEEDED
+      select supplier as lifnr
+        from i_supplier
+        where taxnumber2 eq @lv_tcknvkn
+        into corresponding fields of table @lt_lfa1.
     endif .
   endif .
 
@@ -216,7 +248,10 @@ if lv_subitem = abap_true.
 
 
     if i_satitems eq 'X'.
-      select lifnr from kna1 into corresponding fields of table lt_lfa1 where kunnr eq lv_kunnr .
+      select supplier as lifnr
+        from i_customer
+        where customer eq @lv_kunnr
+        into corresponding fields of table @lt_lfa1.
     endif .
   endif .
 
@@ -227,7 +262,13 @@ UMSKZ
 SPRAS
 UMTXT
  from zem_t024 into table lt_umskz.
-  select * from t074t    into table lt_t074t where koart eq 'D' and spras eq 'T' order by primary key. "#EC CI_ALL_FIELDS_NEEDED
+  select umskz as shbkz,
+         umtxt as ltext
+    from zem_t024
+    into corresponding fields of table lt_t074t
+    where btype = 'D'
+      and spras = 'T'
+    order by primary key.
 
 
   if i_waers is not initial.
@@ -242,7 +283,12 @@ UMTXT
   lv_now = lv_now - 1.
   move lv_now to lv_datefrom.
 
-  select * from t003t into table lt_t003 where spras eq e_detail-spras    order by primary key. "#EC CI_ALL_FIELDS_NEEDED
+  select accountingdocumenttype     as blart,
+         AccountingDocumentTypeName as ltext
+    from i_accountingdocumenttypetext
+    where language eq @e_detail-spras
+    order by primary key
+    into corresponding fields of table @lt_t003.
   select * from tfk003t into table lt_t003k where spras eq e_detail-spras order by primary key . "#EC CI_ALL_FIELDS_NEEDED
 
 
@@ -417,14 +463,14 @@ CLEAR lt_satitms_main[].
      into gs_t004 up to 1 rows.                         "#EC CI_NOORDER
   endselect.
   types : begin of ty_tzbseg,
-            kunnr type bseg-kunnr,
-            belnr type bseg-belnr,
-            gjahr type bseg-gjahr,
-            umskz type bseg-umskz,
-            hkont type bseg-hkont,
-            zterm type bseg-zterm,
-            koart type bseg-koart,
-            dmbe2 type bseg-dmbe2,
+            kunnr type kunnr,
+            belnr type belnr_d,
+            gjahr type gjahr,
+            umskz type umskz,
+            hkont type saknr,
+            zterm type dzterm,
+            koart type c length 1,
+            dmbe2 type p length 12 decimals 2,
           end of ty_tzbseg.
 
   data : lt_tzbseg type standard table of ty_tzbseg,
@@ -432,22 +478,22 @@ CLEAR lt_satitms_main[].
          lv_del   type char1.
 
   data : begin of lt_c occurs 0 ,
-           waers type bkpf-waers,
-           wrbtr type bseg-wrbtr,
-           lwaer type bkpf-waers,
-           dmbtr type bseg-dmbtr,
+           waers type waers,
+           wrbtr type p length 12 decimals 2,
+           lwaer type waers,
+           dmbtr type p length 12 decimals 2,
          end of lt_c .
 
   describe table i_umskz lines lv_umscn.
 
   sort lt_bitems by pstng_date ascending.
   types : begin of ty_beleg,
-            bukrs type bkpf-bukrs,
-            belnr type bkpf-belnr,
-            gjahr type bkpf-gjahr,
-            tcode type bkpf-tcode,
-            bktxt type bkpf-bktxt,
-            kursf type bkpf-kursf,
+            bukrs type bukrs,
+            belnr type belnr_d,
+            gjahr type gjahr,
+            tcode type sytcode,
+            bktxt type c length 25,
+            kursf type p length 9 decimals 5,
           end of ty_beleg.
 
   data : lt_beleg type sorted table of ty_beleg with unique key bukrs belnr gjahr bktxt .
@@ -618,10 +664,17 @@ CLEAR lt_satitms_main[].
       if lt_belnr_buffer[] is initial.
         exit.
       endif.
-      select bukrs belnr gjahr tcode bktxt kursf from bkpf appending table lt_beleg "#EC CI_FAE_LINES_ENSURED
-          where bukrs in lt_bitems_bukrs
-            and belnr in lt_bitems_belnr
-            and gjahr in lt_bitems_gjahr.
+      select companycode                  as bukrs,
+             accountingdocument           as belnr,
+             fiscalyear                   as gjahr,
+             transactioncode              as tcode,
+             accountingdocumentheadertext as bktxt,
+             exchangerate                 as kursf
+        from i_journalentry
+        appending table @lt_beleg
+        where companycode        in @lt_bitems_bukrs
+          and accountingdocument in @lt_bitems_belnr
+          and fiscalyear         in @lt_bitems_gjahr.
       delete lt_bitems_belnr from 1 to 3000.
     enddo.
     do.
@@ -630,13 +683,21 @@ CLEAR lt_satitms_main[].
       if lt_items_belnr_buffer[] is initial.
         exit.
       endif.
-      select kunnr belnr gjahr umskz hkont zterm koart dmbe2 from bseg "#EC CI_NOORDER
-        appending corresponding fields of table lt_tzbseg "#EC CI_DB_OPERATION_OK[2431747]
-         where  bukrs eq i_bukrs
-            and belnr in lt_items_belnr_buffer
-            and gjahr in lt_items_fisc_year
-            and umskz in lt_items_umskz
-            and ( kunnr in lt_items_kunnr or koart eq 'D' or koart eq 'K' )."order by PRIMARY KEY . "#EC CI_DB_OPERATION_OK[2431747]
+      select customer                    as kunnr,
+             accountingdocument          as belnr,
+             fiscalyear                  as gjahr,
+             specialglcode               as umskz,
+             glaccount                   as hkont,
+             paymentterms                as zterm,
+             financialaccounttype        as koart,
+             amountinsecondlocalcurrency as dmbe2
+        from i_operationalacctgdocitem
+        appending corresponding fields of table @lt_tzbseg
+        where companycode        eq @i_bukrs
+          and accountingdocument in @lt_items_belnr_buffer
+          and fiscalyear         in @lt_items_fisc_year
+          and specialglcode      in @lt_items_umskz
+          and ( customer in @lt_items_kunnr or financialaccounttype eq 'D' or financialaccounttype eq 'K' ).
       delete lt_bitems_belnr_bs from 1 to 3000.
     enddo.
   endif.
@@ -1581,7 +1642,7 @@ CLEAR lt_satitms_main[].
 
   select  tplmx into lv_tplmx from zem_t005  up to 1 rows where bukrs eq i_bukrs .endselect.
 
-  data lv_upb   type t001-waers.
+  data lv_upb   type waers.
   if lv_tplmx eq 'X' and i_toplam = 'X' .
     perform subtotal tables t_items lt_keyblnc i_umskz
                      using  i_oitms lv_upb .
@@ -1613,3 +1674,4 @@ CLEAR lt_satitms_main[].
                                            changing e_detail-name1 .
 
 endfunction.
+

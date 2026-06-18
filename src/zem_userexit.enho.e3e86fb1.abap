@@ -8,7 +8,7 @@ ENHANCEMENT 0 ZEM_USEREXIT.
          et_return type  bapiret2.
 
   data :lv_gpart type dfkkbptaxnum-partner,
-        lv_stcd2 type kna1-stcd2,
+        lv_stcd2 type c length 11,
         ls_gpart type line of zem_tt038,
         lt_gpart type fkk_rt_gpart .
 
@@ -17,7 +17,15 @@ ENHANCEMENT 0 ZEM_USEREXIT.
   data : lt_stcd2 type table of stcd2 .
   data : lv_v type i .
 
-  data ls_kna1 type kna1 .
+  data: begin of ls_kna1,
+          kunnr type kunnr,
+          stcd1 type c length 16,
+          stcd2 type c length 11,
+          name1 type c length 100,
+          telf1 type c length 31,
+          telfx type c length 31,
+          land1 type land1,
+        end of ls_kna1.
   data lt_keybalance type table of bapi3007_3 with header line .
   data : ls_kacc        type zem_s017,
          ls_kacc2       type zem_s017,
@@ -26,15 +34,14 @@ ENHANCEMENT 0 ZEM_USEREXIT.
 
   data lv_dest type zem_t005-rdest .
   data lv_formn type zem_t003-formn .
-  data gs_kunnr type kna1 .
+  data gs_kunnr like ls_kna1.
   data lv_seqno type seqno .
   data zem_t003 type zem_t003 .
   data zem_t015 type zem_t015 .
 
   loop at p_gpart into ls_gpart.
     if ls_gpart-option eq 'EQ' .
-      select single stcd2 from kna1 into lv_stcd2
-        where kunnr eq ls_gpart-low .
+      select single taxnumber2 from i_customer where customer = @ls_gpart-low  into @lv_stcd2.
       if sy-subrc eq 0 and lv_stcd2 is not initial . " Girilen numara FI müşteri numarası VKN ara ..
         append lv_stcd2 to lt_stcd2 .
       elseif sy-subrc eq 0 and lv_stcd2 is initial . " Girilen numara FI olabilir ama vknsi boş ..
@@ -51,8 +58,7 @@ ENHANCEMENT 0 ZEM_USEREXIT.
         clear ls_gpart-high .
         ls_gpart-option = 'EQ' .
         unpack lv_gpart to lv_gpart .
-        select single stcd2 from kna1 into lv_stcd2
-          where kunnr eq lv_gpart .
+        select single taxnumber2 from i_customer where customer = @lv_gpart  into @lv_stcd2.
         if sy-subrc eq 0 and lv_stcd2 is not initial . " Girilen numara FI müşteri numarası VKN ara ..
           append lv_stcd2 to lt_stcd2 .
         elseif sy-subrc eq 0 and lv_stcd2 is initial . " Girilen numara FI olabilir ama vknsi boş ..
@@ -93,8 +99,14 @@ ENHANCEMENT 0 ZEM_USEREXIT.
 
       clear : lt_keybalance[] , ls_kna1 , ls_kacc .
 
-      select single * from kna1 into ls_kna1
-        where stcd2 eq lv_stcd2 .
+      select single customer     as kunnr,
+                    taxnumber1   as stcd1,
+                    taxnumber2   as stcd2,
+                    customername as name1,
+                    country      as land1
+        from i_customer
+        where taxnumber2 eq @lv_stcd2
+        into corresponding fields of @ls_kna1.
 
       if sy-subrc eq 0 .
         call function 'BAPI_AR_ACC_GETKEYDATEBALANCE'
@@ -233,7 +245,14 @@ ENHANCEMENT 0 ZEM_USEREXIT.
 
   loop at ct_kacc into ls_kacc where accnm is initial.
 
-    select single * from kna1 into corresponding fields of gs_kunnr where kunnr eq ls_kacc-accno .
+    select single customer     as kunnr,
+                  taxnumber1   as stcd1,
+                  taxnumber2   as stcd2,
+                  customername as name1,
+                  country      as land1
+      from i_customer
+      where customer eq @ls_kacc-accno
+      into corresponding fields of @gs_kunnr.
 
 
     select single max( formn ) from zem_t003 into lv_formn
@@ -266,8 +285,10 @@ ENHANCEMENT 0 ZEM_USEREXIT.
     move gs_kunnr-land1 to ls_kacc-land1.
     move gs_kunnr-stcd2 to ls_kacc-stcd2.
 
-    select single stcd1 telf1 telfx into (ls_kacc-stcd1,ls_kacc-telno,ls_kacc-faxno) from kna1
-       where kunnr eq ls_kacc-accno .
+    select single taxnumber1
+      from i_customer
+      where customer eq @ls_kacc-accno
+      into @ls_kacc-stcd1.
 
     modify ct_kacc from ls_kacc.
     clear: ls_kacc, zem_t003, gs_kunnr.

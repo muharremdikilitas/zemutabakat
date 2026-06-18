@@ -11,12 +11,53 @@ tables : zem_t003 ,
          zem_t015 ,
          zem_t015_eimza,
          zem_t017 ,
-         zem_t010 ,
-         kna1     ,
-         lfa1     .
+         zem_t010 .
 "         adr6     ,
         " knb1     .
 "         lfb1     .
+
+types: begin of ty_knb1_key,
+         kunnr type kunnr,
+       end of ty_knb1_key,
+       begin of ty_lfb1_key,
+         lifnr type lifnr,
+       end of ty_lfb1_key.
+
+types: begin of ty_soli,
+         line type c length 255,
+       end of ty_soli.
+
+types: begin of ty_tline,
+         tdformat type c length 2,
+         tdline   type c length 132,
+       end of ty_tline.
+
+types: begin of ty_sodocchgi1,
+         obj_name  type c length 12,
+         obj_descr type c length 50,
+         doc_size  type i,
+       end of ty_sodocchgi1.
+
+types: begin of ty_sopcklsti1,
+         transf_bin type c length 1,
+         head_start type i,
+         head_num   type i,
+         body_start type i,
+         body_num   type i,
+         doc_type   type c length 3,
+         obj_name   type c length 12,
+         obj_descr  type c length 50,
+         doc_size   type i,
+       end of ty_sopcklsti1.
+
+types: begin of ty_somlreci1,
+         receiver   type c length 241,
+         rec_type   type c length 1,
+         com_type   type c length 3,
+         express    type c length 1,
+         copy       type c length 1,
+         blind_copy type c length 1,
+       end of ty_somlreci1.
 
 
 types: begin of tt_bf15_eimza_sel,
@@ -49,15 +90,15 @@ data : gt_t015           type zem_t015 occurs 0 with header line,
        gt_bf15_eimza     type table of  tT_BF15_EIMZA_SEL ,
        gs_bf15_eimza      type tT_BF15_EIMZA_SEL,
 "       gt_lfbk           type lfbk     occurs 0 with header line,
-       gt_knb1           type knb1     occurs 0 with header line,
-       gt_lfb1           type lfb1     occurs 0 with header line,
+       gt_knb1           type ty_knb1_key occurs 0 with header line,
+       gt_lfb1           type ty_lfb1_key occurs 0 with header line,
        go_serializer    type ref to ZCL_CL_JSON_SERIALIZER,
       " go_send_request   type ref to cl_bcs,
        "go_sender         type ref to cl_cam_address_bcs,
-       gv_sender         type        soextreci1-receiver,
+       gv_sender         type        c length 241,
        gv_url(500)       type c,
        gv_url_2(500)     type c,
-       gv_guid           like  sysuuid-c,
+       gv_guid           type c length 32,
        gv_gsber          type gsber,
        gv_accno          type zem_de_005,
            gs_t004           type zem_t004,
@@ -73,23 +114,23 @@ ranges gr_suser_opt for zem_t003-ernam.
 
 
 * Send Mail
-data: gs_docdata type sodocchgi1,
-      gs_mail_objtxt  type solisti1,
-      gs_objpack type sopcklsti1,
-      gs_reclist type somlreci1,
+data: gs_docdata type ty_sodocchgi1,
+      gs_mail_objtxt  type ty_soli,
+      gs_objpack type ty_sopcklsti1,
+      gs_reclist type ty_somlreci1,
       gv_lines   type i,
-      gt_objtxt  type table of solisti1,
-      gt_objpack type table of sopcklsti1,
-      gt_reclist type table of somlreci1,
-      gt_lines  type tlinetab with header line,
-      gs_objtxt type solisti1.
+      gt_objtxt  type table of ty_soli,
+      gt_objpack type table of ty_sopcklsti1,
+      gt_reclist type table of ty_somlreci1,
+      gt_lines  type ty_tline occurs 0 with header line,
+      gs_objtxt type ty_soli.
 
 
 
 types : begin of ty_receipt,
           accno type zem_de_005,
-          parnr like adr6-persnumber,
-          email type ad_smtpadr,
+          parnr type c length 10,
+          email type c length 241,
         end of ty_receipt .
 
 

@@ -38,8 +38,8 @@ function zem_f001_45.
          end of tt_satir_sel.
 
   types: begin of tt_dd07v_sel,
-           valpos type dd07v-valpos,
-           ddtext type dd07v-ddtext,
+           domainvalueposition type n length 4,
+           domainvaluetext type c length 60,
          end of tt_dd07v_sel.
 *
 
@@ -109,9 +109,9 @@ function zem_f001_45.
                                                                                 or spras eq lv_user_spras_first.
 
 
-  select valpos ddtext from dd07v into corresponding fields of table lt_dd07v where domname = 'ZEM_DE_006' and ddlanguage = lv_spras_out_first.
+  select value_position as domainvalueposition, text as domainvaluetext from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DE_006' ) into corresponding fields of table lt_dd07v where language = @lv_spras_out_first.
   if  lt_dd07v is initial.
-    select valpos ddtext from dd07v into corresponding fields of table lt_dd07v where domname = 'ZEM_DE_006' and ddlanguage = 'E'.
+    select value_position as domainvalueposition, text as domainvaluetext from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DE_006' ) into corresponding fields of table lt_dd07v where language = 'E'.
   endif.
 
 
@@ -177,15 +177,15 @@ function zem_f001_45.
       append ls_satir to lt_satir.
     endloop.
 
-    sort lt_dd07v by valpos.
+    sort lt_dd07v by domainvalueposition.
     sort lt_t101 by seqnr.
 
-    data lv_valpos like dd07v-valpos.
+    data lv_valpos type n length 4.
     lv_valpos = ls_satir-statu.
     loop at lt_satir into ls_satir.
 
-      read table lt_dd07v into ls_dd07v with key valpos = lv_valpos binary search.
-      ls_satir-desc = ls_dd07v-ddtext.
+      read table lt_dd07v into ls_dd07v with key domainvalueposition = lv_valpos binary search.
+      ls_satir-desc = ls_dd07v-domainvaluetext.
 
 
       data : lv_tarih type char10,
@@ -425,3 +425,4 @@ function zem_f001_45.
   endif.
 
 endfunction.
+

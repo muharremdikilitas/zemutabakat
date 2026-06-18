@@ -15,13 +15,13 @@ function zem_f001_05 .
 *
 
   data : begin of lt_kunnr occurs 0 ,
-           kunnr like kna1-kunnr,
-           name1 like kna1-name1,
+           kunnr type kunnr,
+           name1 type c length 35,
          end of lt_kunnr            .
 *
   data : begin of lt_lifnr occurs 0 ,
-           lifnr like lfa1-lifnr,
-           name1 like lfa1-name1,
+           lifnr type lifnr,
+           name1 type c length 35,
          end of lt_lifnr            .
 
   data : lv_dntam(20) type c,
@@ -80,13 +80,19 @@ function zem_f001_05 .
   endif .
 
   if lt_itab[] is not initial.
-    select supplier as lifnr suppliername as name1 from i_supplier into corresponding fields of table lt_lifnr
-      for all entries in lt_itab
-      where supplier = lt_itab-accno.
+    select supplier     as lifnr,
+           suppliername as name1
+      from i_supplier
+      for all entries in @lt_itab
+      where supplier = @lt_itab-accno
+      into corresponding fields of table @lt_lifnr.
 
-    select customer as kunnr customername as name1 from i_customer into corresponding fields of table lt_kunnr
-      for all entries in lt_itab
-      where customer = lt_itab-accno.
+    select customer     as kunnr,
+           customername as name1
+      from i_customer
+      for all entries in @lt_itab
+      where customer = @lt_itab-accno
+      into corresponding fields of table @lt_kunnr.
   endif.
 
 *

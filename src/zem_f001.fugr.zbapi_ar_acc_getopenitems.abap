@@ -7,7 +7,7 @@ function zbapi_ar_acc_getopenitems.
 *"     VALUE(KEYDATE) LIKE  BAPI3007-KEY_DATE
 *"     VALUE(NOTEDITEMS) LIKE  BAPI3007-NTDITMS_RQ DEFAULT SPACE
 *"     VALUE(SECINDEX) LIKE  BAPI3007-SINDEX_RQ DEFAULT SPACE
-*"     VALUE(STCD2) LIKE  KNA1-STCD2 OPTIONAL
+*"     VALUE(STCD2) LIKE  c length 11 OPTIONAL
 *"  EXPORTING
 *"     VALUE(RETURN) LIKE  BAPIRETURN STRUCTURE  BAPIRETURN
 *"  TABLES
@@ -15,13 +15,16 @@ function zbapi_ar_acc_getopenitems.
 *"----------------------------------------------------------------------
 *-
   types: BEGIN OF tt_kna1_sel,
-    kunnr type kna1-kunnr,
+    kunnr type kunnr,
     END OF tt_kna1_sel.
   data lt_kna1 type table of tt_kna1_sel .
   data ls_kna1 type tt_kna1_sel.
   data lineitems_tmp type table of bapi3007_2 .
 
-  select kunnr from kna1 into table lt_kna1 where stcd2 eq stcd2 .
+  select customer as kunnr
+    from i_customer
+    where taxnumber2 eq @stcd2
+    into table @lt_kna1.
 
 *-
   loop at lt_kna1 into ls_kna1  .

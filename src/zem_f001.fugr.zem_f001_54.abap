@@ -91,23 +91,23 @@ function zem_f001_54.
 *                 ls_itab type ttltt_itab.
 *
 *  data : begin of lt_stdc occurs 0   ,
-*           stcd2 type kna1-stcd2,
-*           dntam type bseg-dmbtr,
-*           dnetm type bseg-dmbtr,
-*           dbsta type bseg-dmbtr,
-*           dbstm type bseg-dmbtr,
+*           stcd2 type c length 11,
+*           dntam type p length 12 decimals 2,
+*           dnetm type p length 12 decimals 2,
+*           dbsta type p length 12 decimals 2,
+*           dbstm type p length 12 decimals 2,
 *           invcn type i,
 *           invbs type i,
 *         end of lt_stdc.
 *  data : lt_itab_temp type table of tt_itab_temp_Sel ,
 *        ls_itab_temp type tt_itab_temp_Sel.
 *     data : begin of lt_kunnr occurs 0 ,
-*           kunnr like kna1-kunnr,
-*           name1 like kna1-name1,
+*           kunnr type kunnr,
+*           name1 type c length 35,
 *         end of lt_kunnr .
 *  data : begin of lt_lifnr occurs 0 ,
-*           lifnr like lfa1-lifnr,
-*           name1 like lfa1-name1,
+*           lifnr type lifnr,
+*           name1 type c length 35,
 *         end of lt_lifnr .
 *  data : begin of lt_t017 occurs 0  ,
 *           accno type zem_de_005,

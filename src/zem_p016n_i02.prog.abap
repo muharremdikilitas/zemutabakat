@@ -5,13 +5,13 @@
 selection-screen begin of block blk1 with frame title text-001.
 
 parameters      : p_bukrs type bukrs obligatory.
-select-options  : s_kunnr for  kna1-kunnr .
-select-options  : s_ktokd for  kna1-ktokd no intervals  .
-parameters      : p_datum type bkpf-bldat obligatory .
-select-options  : s_akont for  knb1-akont .
+select-options  : s_kunnr for  p_dummy_kunnr .
+select-options  : s_ktokd for  p_dummy_ktokd no intervals  .
+parameters      : p_datum type datum obligatory .
+select-options  : s_akont for  p_dummy_akont .
 selection-screen skip  .
 parameters      : p_umskz as checkbox .
-select-options  : s_umskz for  bseg-umskz .
+select-options  : s_umskz for  p_dummy_umskz .
 selection-screen skip  .
 parameters      : p_vendb as checkbox .
 selection-screen end of block blk1.
@@ -55,7 +55,7 @@ selection-screen end of block blk2.
 
 selection-screen begin of block blk3 with frame title text-003.
 
-select-options s_monat for bkpf-monat .
+select-options s_monat for p_dummy_monat .
 selection-screen skip  .
 parameters : p_yearc as checkbox .
 selection-screen skip  .

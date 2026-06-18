@@ -27,8 +27,8 @@ function zem_f001_41.
           end of ty_receipt .
 
   types : begin of ty_cari ,
-            kunnr type kna1-kunnr,
-            lifnr type lfa1-lifnr,
+            kunnr type kunnr,
+            lifnr type lifnr,
           end of ty_cari .
 
   types: begin of ty_t050_sel,
@@ -180,12 +180,18 @@ function zem_f001_41.
       if  i_dork = 'D' and i_satitems = 'X'. "ty_cari tipini diğeri seçildiyse eşledim ve hem satıcı hem musteri numarlaını aldım
 
         clear:lv_lifnr.
-        select lifnr from kna1 up to 1 rows into lv_lifnr where kunnr =  lv_kunnr.endselect.
+        select single supplier
+          from i_customer
+          where customer = @lv_kunnr
+          into @lv_lifnr.
 
       elseif  i_dork = 'K' and i_musitems = 'X'.
 
         clear:lv_kunnr.
-        select kunnr from lfa1 up to 1 rows into lv_kunnr where lifnr =  lv_lifnr.endselect.
+        select single customer
+          from i_supplier
+          where supplier = @lv_lifnr
+          into @lv_kunnr.
 
       endif.
 
@@ -195,9 +201,17 @@ function zem_f001_41.
       if  lv_kunnr is not initial.
 
         if i_oitms = 'X' .
-          select kunnr lifnr from kna1 into table lt_ty_cari where stcd2 = ( select stcd2 from kna1 where kunnr = lv_kunnr ).
+          select customer as kunnr,
+                 supplier as lifnr
+            from i_customer
+            where taxnumber2 = ( select taxnumber2 from i_customer where customer = @lv_kunnr )
+            into table @lt_ty_cari.
         else.
-          select kunnr lifnr from kna1 into table lt_ty_cari where kunnr = lv_kunnr.
+          select customer as kunnr,
+                 supplier as lifnr
+            from i_customer
+            where customer = @lv_kunnr
+            into table @lt_ty_cari.
         endif.
 
 
@@ -220,9 +234,17 @@ function zem_f001_41.
       elseif lv_lifnr is not initial.
 
         if i_oitms = 'X' .
-          select kunnr lifnr from lfa1 into table lt_ty_cari where stcd2 = ( select stcd2 from lfa1 where lifnr = lv_lifnr ).
+          select customer as kunnr,
+                 supplier as lifnr
+            from i_supplier
+            where taxnumber2 = ( select taxnumber2 from i_supplier where supplier = @lv_lifnr )
+            into table @lt_ty_cari.
         else.
-          select kunnr lifnr from lfa1 into table lt_ty_cari where lifnr = lv_lifnr.
+          select customer as kunnr,
+                 supplier as lifnr
+            from i_supplier
+            where supplier = @lv_lifnr
+            into table @lt_ty_cari.
         endif.
 
         loop at lt_ty_cari into ls_ty_cari.

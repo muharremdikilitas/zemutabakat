@@ -94,10 +94,10 @@ e_users = lt_users .
 
 
 
-  select ddtext into e_usrsettings-autnm1 from dd07t up to 1 rows  where domname eq 'ZEM_DE_029'
-                                                                  and ( ddlanguage = e_usrsettings-spras or ddlanguage = lv_spras )
-                                                                  and domvalue_l eq e_usrsettings-autyp order by primary key.
+  select text into e_usrsettings-autnm1 from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DE_029' ) up to 1 rows where ( language = @e_usrsettings-spras or language = @lv_spras )
+                                                                  and value_low eq @e_usrsettings-autyp order by primary key.
   endselect.
 
 
 endfunction.
+

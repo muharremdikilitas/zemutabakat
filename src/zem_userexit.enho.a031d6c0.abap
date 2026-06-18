@@ -2,13 +2,13 @@
 ENHANCEMENT 0 ZEM_USEREXIT.
 *
 *
-  ranges lr_bldat for bkpf-bldat .
-  ranges lr_budat for bkpf-budat .
-  ranges gr_bukrs for bkpf-bukrs .
-  ranges lr_gjahr for bkpf-gjahr .
-  ranges lr_mwskz for bseg-mwskz .
-  ranges lr_ktokk for lfa1-ktokk .
-  ranges lr_blart for bkpf-blart .
+  ranges lr_bldat for datum .
+  ranges lr_budat for datum .
+  ranges gr_bukrs for bukrs .
+  ranges lr_gjahr for gjahr .
+  ranges lr_mwskz for mwskz .
+  ranges lr_ktokk for ktokk .
+  ranges lr_blart for blart .
   ranges lr_ktosl for zem_t019-ktosl .
 *
   data itabbsd  type /saptr/ty_vatbbsd with header line .

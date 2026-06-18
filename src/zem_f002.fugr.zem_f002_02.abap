@@ -52,13 +52,13 @@ function zem_f002_02 .
 *"     VALUE(E_CARITUTAR) TYPE  CHAR1
 *"     VALUE(FILES) TYPE  ZEM_TT050
 *"     VALUE(E_IMZA) TYPE  CHAR1
-*"     VALUE(E_UPB) TYPE  T001-WAERS
+*"     VALUE(E_UPB) TYPE  waers
 *"     VALUE(E_FORMAT) TYPE  ZEM_DE_201
 *"     VALUE(RECDT4) TYPE  ZEM_TT018
 *"----------------------------------------------------------------------
 
   data : "ls_t001         type zem_t001,
-    lv_spras        type langu value 'T',
+    lv_spras        type c length 2 value 'TR',
     lv_accno        type zem_de_005,
     " ls_attachcount     type i,
     ls_satir        type zem_s047,
@@ -79,7 +79,15 @@ function zem_f002_02 .
     "         lv_responsejson    type string,
     lv_bukrs        type bukrs,
     lv_adrnr        type adrnr,
-    ls_adrc         type adrc,
+    begin of ls_adrc,
+      city1      type c length 40,
+      city2      type c length 40,
+      name1      type c length 40,
+      name2      type c length 40,
+      name3      type c length 40,
+      name4      type c length 40,
+      post_code1 type c length 10,
+    end of ls_adrc,
     "         ls_adr2         type adr2,
     "         ls_adr3         type adr3,
     "         lv_wblnk        type zem_de_024,
@@ -314,18 +322,11 @@ statu
     move ls_info-accno to accno.
     move ls_info-bukrs to lv_bukrs.
 
-    select adrnr             from t001     up to 1 rows into lv_adrnr where bukrs eq lv_bukrs.             endselect.
+    clear lv_adrnr.
     select wblnk extrx extrc from zem_t005 up to 1 rows into (website,extrx,extrc) where bukrs eq lv_bukrs.endselect.
 
 
-    select city1
-city2
-name1
-name2
-name3
-name4
-post_code1 from adrc up to 1 rows into corresponding fields of ls_adrc where addrnumber eq lv_adrnr.
-    endselect.
+    clear ls_adrc.
 *    select * from adr2 up to 1 rows into corresponding fields of ls_adr2 where addrnumber eq lv_adrnr.  endselect. "#EC CI_ALL_FIELDS_NEEDED
 *    select * from adr3 up to 1 rows into corresponding fields of ls_adr3 where addrnumber eq lv_adrnr.  endselect. "#EC CI_ALL_FIELDS_NEEDED
     concatenate ls_adrc-name1 ls_adrc-name2 into name1  separated by space.
@@ -335,18 +336,38 @@ post_code1 from adrc up to 1 rows into corresponding fields of ls_adrc where add
 
     clear : stcd1,lv_land1.
     if ls_info-mtype = '01' or ls_info-mtype = '06'.
-      select  stcd1 land1 from kna1 up to 1 rows into (stcd1 , lv_land1 ) where kunnr eq lv_accno.endselect.
+      select single taxnumber1,
+                    country
+        from i_customer
+        where customer eq @lv_accno
+        into (@stcd1, @lv_land1).
     elseif ls_info-mtype = '02'  or ls_info-mtype = '07'.
-      select  stcd1 land1 from lfa1 up to 1 rows into (stcd1 , lv_land1 ) where lifnr eq lv_accno.endselect.
+      select single taxnumber1,
+                    country
+        from i_supplier
+        where supplier eq @lv_accno
+        into (@stcd1, @lv_land1).
     else.
-      select  stcd1 from kna1 up to 1 rows into stcd1 where kunnr eq lv_accno.endselect.
+      select single taxnumber1
+        from i_customer
+        where customer eq @lv_accno
+        into @stcd1.
       if stcd1 is initial.
-        select stcd1 from lfa1 up to 1 rows into stcd1 where lifnr eq lv_accno.endselect.
+        select single taxnumber1
+          from i_supplier
+          where supplier eq @lv_accno
+          into @stcd1.
       endif.
 
-      select  land1 from kna1 up to 1 rows into lv_land1 where kunnr eq lv_accno.endselect.
+      select single country
+        from i_customer
+        where customer eq @lv_accno
+        into @lv_land1.
       if lv_land1 is initial.
-        select  land1 from lfa1 up to 1 rows into lv_land1 where lifnr eq lv_accno.endselect.
+        select single country
+          from i_supplier
+          where supplier eq @lv_accno
+          into @lv_land1.
       endif.
     endif.
 
@@ -439,7 +460,10 @@ post_code1 from adrc up to 1 rows into corresponding fields of ls_adrc where add
     if ls_t005-dpref is not initial.
 
 *      ONYAZI
-      data lt_lines  type tlinetab with header line.
+      data: begin of lt_lines occurs 0,
+              tdformat type c length 2,
+              tdline   type c length 132,
+            end of lt_lines.
       call function 'READ_TEXT'
         exporting
           id       = 'ST'

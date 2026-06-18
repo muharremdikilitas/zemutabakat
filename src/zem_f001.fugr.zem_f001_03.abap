@@ -14,21 +14,21 @@ function zem_f001_03 .
 
   data : begin of lt_acccol occurs 0 ,
            btype type zem_t050-btype,
-           stcd2 type kna1-stcd2,
+           stcd2 type c length 11,
            accno type zem_t050-accno,
-           dntam type bseg-dmbtr,
+           dntam type p length 12 decimals 2,
            invcn type i,
          end of lt_acccol            .
 
 *
   data : begin of lt_kunnr occurs 0 ,
-           kunnr like kna1-kunnr,
-           name1 like kna1-name1,
+           kunnr type kunnr,
+           name1 type c length 35,
          end of lt_kunnr            .
 *
   data : begin of lt_lifnr occurs 0 ,
-           lifnr like lfa1-lifnr,
-           name1 like lfa1-name1,
+           lifnr type lifnr,
+           name1 type c length 35,
          end of lt_lifnr            .
 
   data lt_itab type zem_t050 occurs 0 with header line .
@@ -61,13 +61,19 @@ function zem_f001_03 .
   endcase .
 
   if lt_itab[] is not initial.
-    select supplier as lifnr suppliername as name1 from i_supplier into corresponding fields of table lt_lifnr
-      for all entries in lt_itab
-      where supplier = lt_itab-accno.
+    select supplier     as lifnr,
+           suppliername as name1
+      from i_supplier
+      for all entries in @lt_itab
+      where supplier = @lt_itab-accno
+      into corresponding fields of table @lt_lifnr.
 
-    select customer as kunnr customername as name1 from i_customer into corresponding fields of table lt_kunnr
-      for all entries in lt_itab
-      where customer = lt_itab-accno.
+    select customer     as kunnr,
+           customername as name1
+      from i_customer
+      for all entries in @lt_itab
+      where customer = @lt_itab-accno
+      into corresponding fields of table @lt_kunnr.
   endif.
 
 

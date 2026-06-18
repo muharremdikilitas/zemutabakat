@@ -2,6 +2,11 @@
 *&  Include           ZEM_P012_I03
 *&---------------------------------------------------------------------*
 
+types: begin of ty_salv_layout_key,
+         report type syrepid,
+         handle type c length 4,
+       end of ty_salv_layout_key.
+
 class lcl_report definition.
 
   public section.
@@ -38,7 +43,7 @@ class lcl_report definition.
            mo_agg       type ref to cl_salv_aggregations,
            mo_exp_msg   type ref to cx_salv_msg.
 
-    data : ms_key   type salv_s_layout_key,
+    data : ms_key   type ty_salv_layout_key,
            ms_color type lvc_s_colo.
 
   private section.
@@ -96,9 +101,14 @@ class lcl_report implementation.
   method get_data.
     data ls_list   like line of mt_list.
     data lv_user   type zem_t003-ernam.
-    data lt_dotext type standard table of dd07v.
-    data ls_dotext like line of lt_dotext.
-    data lv_tmtyp  type dd07t-ddtext.
+    data: begin of ls_dotext,
+            domname             type c length 30,
+            domainvalue         type c length 10,
+            domainvaluetext     type c length 60,
+            domainvalueposition type n length 4,
+          end of ls_dotext.
+    data lt_dotext like standard table of ls_dotext.
+    data lv_tmtyp  type c length 60.
 
     rv_subrc = 0.
 
@@ -139,15 +149,13 @@ class lcl_report implementation.
 
 
 "hana deleted begin meozdemir 12.06.2018.
-*    select single ddtext from dd07t into lv_tmtyp
-*                                    where domname = 'ZEM_DE_002' and
-*                                          domvalue_l = ls_list-mtype.
+*    select single text from ddcds_customer_domain_value_t into lv_tmtyp
+*                                    where domainname = 'ZEM_DE_002' and
+*                                          domainvalue = ls_list-mtype.
 "hana deleted end meozdemir 12.06.2018.
 
 "hana added begin meozdemir 12.06.2018.
-      select ddtext into lv_tmtyp from dd07t up to 1 rows
-                                  where domname = 'ZEM_DE_002' and
-                                          domvalue_l = ls_list-mtype
+      select text into lv_tmtyp from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DE_002' ) up to 1 rows where value_low = @ls_list-mtype
              order by primary key.
       endselect.
 
@@ -717,3 +725,4 @@ class lcl_report implementation.
   endmethod.
 
 endclass.
+

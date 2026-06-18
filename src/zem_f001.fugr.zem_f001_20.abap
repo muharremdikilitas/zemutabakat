@@ -119,9 +119,7 @@ PAFKT       type zem_t015-pafkt,
 
       lv_tabix = sy-tabix.
 
-      select ddtext into lv_text from dd07t up to 1 rows
-                                 where domname eq 'ZEM_DO_040'
-                                 and   domvalue_l eq ls_t015-pafkt order by primary key.
+      select text into lv_text from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DO_040' ) up to 1 rows where value_low eq @ls_t015-pafkt order by primary key.
       endselect.
 
       if lv_count ne lv_tabix.
@@ -208,9 +206,7 @@ PAFKT       type zem_t015-pafkt,
         lv_eimza = 'X'.
       endif.
 
-      select ddtext into lv_text from dd07t up to 1 rows
-                                 where domname eq 'ZEM_DO_040'
-                              and   domvalue_l eq ls_t015-pafkt order by primary key.
+      select text into lv_text from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DO_040' ) up to 1 rows where value_low eq @ls_t015-pafkt order by primary key.
       endselect.
 
 
@@ -297,9 +293,7 @@ PAFKT       type zem_t015-pafkt,
         lv_eimza = 'X'.
       endif.
 
-      select ddtext into lv_text from dd07t up to 1 rows
-                                 where domname eq 'ZEM_DO_040'
-                                 and   domvalue_l eq ls_t015-pafkt
+      select text into lv_text from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DO_040' ) up to 1 rows where value_low eq @ls_t015-pafkt
                    order by primary key.
       endselect.
 
@@ -381,9 +375,7 @@ CARES
 
       lv_tabix = sy-tabix.
 
-      select ddtext into lv_text from dd07t up to 1 rows
-                                 where domname eq 'ZEM_DO_040'
-                                 and   domvalue_l eq ls_t015-pafkt
+      select text into lv_text from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DO_040' ) up to 1 rows where value_low eq @ls_t015-pafkt
                     order by primary key.
       endselect.
 
@@ -413,3 +405,4 @@ CARES
   concatenate  '[' lv_str1 ']' into prsjs.
 
 endfunction.
+

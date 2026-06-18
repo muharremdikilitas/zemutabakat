@@ -60,13 +60,13 @@ function zem_f001_25.
 *"----------------------------------------------------------------------
 
   types :begin of ty_temp_kan1 ,
-           kunnr    type kna1-kunnr,
-           stcd2    type kna1-stcd2,
-           stcd3    type kna1-stcd3,
-           a1_sperr type kna1-sperr,
-           a1_loevm type kna1-loevm,
-           b1_sperr type knb1-sperr,
-           b1_loevm type knb1-loevm,
+           kunnr    type kunnr,
+           stcd2    type c length 11,
+           stcd3    type c length 18,
+           a1_sperr type c length 1,
+           a1_loevm type c length 1,
+           b1_sperr type c length 1,
+           b1_loevm type c length 1,
          end of ty_temp_kan1.
 
   types : begin of ty_t015_bpid,
@@ -74,14 +74,14 @@ function zem_f001_25.
             email type zem_t015-email,
           end of ty_t015_bpid.
 
-  ranges: lr_umskz for bseg-umskz,
-          lr_brsch for kna1-brsch.
-"          lr_kunnr for kna1-kunnr.
-"          lr_blart for bkpf-blart.
+  ranges: lr_umskz for umskz,
+          lr_brsch for brsch.
+"          lr_kunnr for kunnr.
+"          lr_blart for blart.
 
   types:BEGIN OF tt_kunnr_sel,
     accno type zem_t017-ACCNO,
-    kunnr type kna1-kunnr,
+    kunnr type kunnr,
     end of tt_kunnr_sel.
 
 
@@ -89,7 +89,7 @@ function zem_f001_25.
          ls_ty_temp_kan1    type ty_temp_kan1,
          lt_accno        type standard table of ty_temp_kan1,
          ls_accno        type ty_temp_kan1,
-         lv_upb_typ      type t001-waers,
+         lv_upb_typ      type waers,
          lv_addyear      type c,
          lv_addzero      type c,
          lv_addzero_proc type c,
@@ -120,13 +120,13 @@ function zem_f001_25.
          "lv_cnums        type i,
 "         lv_loop         type xfeld,
          lv_budat(10)    type c,
-         lv_stcd2        type kna1-stcd2,
-"         lv_stcd3        type kna1-stcd3,
+         lv_stcd2        type c length 11,
+"         lv_stcd3        type c length 18,
          lv_kdate(8)     type c,
          lv_ocount       type i,
          lv_tcount       type i,
          ls_fields       type ihttpnvp,
-         lv_lifnr2       type kna1-lifnr,
+         lv_lifnr2       type lifnr,
          lt_kunnr        type  table of tt_kunnr_sel,
         " ls_kunnr         type LT_KUNNR_SEL,
          lt_split        type table of string,
@@ -139,8 +139,11 @@ function zem_f001_25.
          lv_subitem      type c,
          lt_tcvknt       type zem_tt037,
         " lv_tcvkn        type zem_se044,
-         lv_subitems     type standard table of dd07v,
-         ls_subitems     type dd07v,
+         begin of ls_subitems,
+           domvalue_l type c length 10,
+           ddtext     type c length 60,
+         end of ls_subitems,
+         lv_subitems like standard table of ls_subitems,
          lv_ty_tabix_sub(2) type c,
          lv_sub_string   type string,
          lt_gpart        type zem_tt038,
@@ -148,20 +151,20 @@ function zem_f001_25.
          ls_gpart        type line of zem_tt038.
 
   data : begin of lty_kunnr occurs 0,
-           stcd2        like kna1-stcd2,
-           accno        like kna1-kunnr,
+           stcd2        type c length 11,
+           accno        type kunnr,
            name1        type text100,
            lt_t015_bpid type zem_t015,
-           land1        like kna1-land1,
+           land1        like land1,
          end   of lty_kunnr             .
 
 
 
   data : begin of lt_kunnrbuf occurs 0 ,
-           stcd2 like kna1-stcd2,
-           kunnr like kna1-kunnr,
+           stcd2 type c length 11,
+           kunnr type kunnr,
            name1 type text100,
-           land1 like kna1-land1,
+           land1 like land1,
          end   of lt_kunnrbuf          .
 
 *  data : begin of lt_umskz occurs 0 ,
@@ -310,8 +313,8 @@ function zem_f001_25.
                                                               on a1~customer eq b1~accno
                                                            where b1~cares eq sy-uname
                                                              and b1~btype eq 'D'
-                                                             and a1~industry in lr_brsch
-                                                             and b1~bukrs eq i_bukrs.
+                                                             and a1~industry in @lr_brsch
+                                                             and b1~companycode eq @i_bukrs.
 
   endif.
 
@@ -370,11 +373,11 @@ function zem_f001_25.
                        a1~taxnumber3 as stcd3
                        a1~postingisblocked as a1_sperr
                        a1~deletionindicator as a1_loevm
-                       b1~postingisblocked as b1_sperr
+                       b1~physicalinventoryblockind as b1_sperr
                        b1~deletionindicator as b1_loevm   into corresponding fields of table lt_ty_temp_kan1  from i_customer  as a1
                                                                                             inner join i_customercompany as b1 on b1~customer = a1~customer
-                                                                                                               where a1~taxnumber2 = lv_stcd2
-                                                                                                                    and industry in lr_brsch and b1~companycode eq i_bukrs.
+                                                                                                               where a1~taxnumber2 = @lv_stcd2
+                                                                                                                    and a1~industry in @lr_brsch and b1~companycode eq @i_bukrs.
 
               endif.
 
@@ -389,11 +392,11 @@ function zem_f001_25.
                    a1~taxnumber3 as stcd3
                    a1~postingisblocked as a1_sperr
                    a1~deletionindicator as a1_loevm
-                   b1~postingisblocked as b1_sperr
+                   b1~physicalinventoryblockind as b1_sperr
                    b1~deletionindicator as b1_loevm   into corresponding fields of table lt_ty_temp_kan1  from i_customer  as a1
                                                                     inner join i_customercompany as b1 on b1~customer = a1~customer
-                                                                                       where a1~customer = lv_accno
-                                                                                            and industry in lr_brsch and b1~companycode eq i_bukrs.
+                                                                                       where a1~customer = @lv_accno
+                                                                                            and a1~industry in @lr_brsch and b1~companycode eq @i_bukrs.
 
           endif.
 
@@ -547,7 +550,7 @@ function zem_f001_25.
           importing
             output = lv_accno.
 
-*        select * into ls_knaa1 up to 1 rows  from kna1 where kunnr = lv_accno and brsch in lr_brsch. endselect.
+*        select * into ls_knaa1 up to 1 rows  from kna1 where kunnr = lv_accno and a1~industry in @lr_brsch. endselect.
 
 
         if lv_clvkn = 'X'.
@@ -566,11 +569,11 @@ function zem_f001_25.
                      a1~taxnumber3 as stcd3
                      a1~postingisblocked as a1_sperr
                      a1~deletionindicator as a1_loevm
-                     b1~postingisblocked as b1_sperr
+                     b1~physicalinventoryblockind as b1_sperr
                      b1~deletionindicator as b1_loevm   into corresponding fields of table lt_ty_temp_kan1  from i_customer  as a1
                                                                                           inner join i_customercompany as b1 on b1~customer = a1~customer
-                                                                                                             where a1~taxnumber2 = lv_stcd2
-                                                                                                                  and industry in lr_brsch and b1~companycode eq i_bukrs.
+                                                                                                             where a1~taxnumber2 = @lv_stcd2
+                                                                                                                  and a1~industry in @lr_brsch and b1~companycode eq @i_bukrs.
 
             endif.
 
@@ -579,16 +582,20 @@ function zem_f001_25.
 
         else.
 
-          select a1~kunnr
-                 a1~stcd2
-                 a1~stcd3
-                 a1~sperr as a1_sperr
-                 a1~loevm as a1_loevm
-                 b1~sperr as b1_sperr
-                 b1~loevm as b1_loevm   into corresponding fields of table lt_ty_temp_kan1  from kna1  as a1
-                                                                  inner join knb1 as b1 on b1~kunnr = a1~kunnr
-                                                                                     where a1~kunnr = lv_accno
-                                                                                          and brsch in lr_brsch and b1~bukrs eq i_bukrs.
+          select a1~customer           as kunnr,
+                 a1~taxnumber2         as stcd2,
+                 a1~taxnumber3         as stcd3,
+                 a1~postingisblocked   as a1_sperr,
+                 a1~deletionindicator  as a1_loevm,
+                 b1~physicalinventoryblockind   as b1_sperr,
+                 b1~deletionindicator  as b1_loevm
+            from i_customer as a1
+            inner join i_customercompany as b1
+              on b1~customer = a1~customer
+            where a1~customer = @lv_accno
+              and a1~industry in @lr_brsch
+              and b1~companycode eq @i_bukrs
+            into corresponding fields of table @lt_ty_temp_kan1.
 
         endif.
 
@@ -672,7 +679,10 @@ function zem_f001_25.
 
 
 
-                select lifnr  up to 1 rows into lv_lifnr2   from kna1 where kunnr = ls_ty_temp_kan1-kunnr.endselect.
+                select single supplier
+                  from i_customer
+                  where customer = @ls_ty_temp_kan1-kunnr
+                  into @lv_lifnr2.
                 call function 'BAPI_AP_ACC_GETOPENITEMS'
                   exporting
                     companycode = i_bukrs
@@ -764,7 +774,10 @@ ENDLOOP.
 
                 endloop.
 
-                select * from dd07v into table lv_subitems where domname = 'ZEM_DO_115' and ddlanguage = 'T'. "#EC CI_ALL_FIELDS_NEEDED
+                select value_low as domvalue_l,
+                       text as ddtext
+                  from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DO_115' ) where language   = 'T'
+                  into corresponding fields of table @lv_subitems.
 
                 loop at  lv_subitems into ls_subitems.
 
@@ -846,7 +859,10 @@ ENDLOOP.
 
 
 
-                select lifnr stcd2 up to 1 rows into (lv_lifnr2 , lv_stcd2 ) from kna1 where kunnr = ls_ty_temp_kan1-kunnr .endselect.
+                select single supplier, taxnumber2
+                  from i_customer
+                  where customer = @ls_ty_temp_kan1-kunnr
+                  into (@lv_lifnr2, @lv_stcd2).
                 call function 'BAPI_AP_ACC_GETSTATEMENT'
                   exporting
                     companycode = i_bukrs
@@ -936,7 +952,10 @@ endif.
 
                 endloop.
 
-                select * from dd07v into table lv_subitems where domname = 'ZEM_DO_115' and ddlanguage = 'T'. "#EC CI_ALL_FIELDS_NEEDED
+                select value_low as domvalue_l,
+                       text as ddtext
+                  from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DO_115' ) where language   = 'T'
+                  into corresponding fields of table @lv_subitems.
 
                 loop at  lv_subitems into ls_subitems.
 
@@ -1065,10 +1084,13 @@ endif.
     if i_alldoc eq 'X'.
 
 *      select * from kna1 into corresponding fields of table lt_kunnr.
-      select * into corresponding fields of table gt_knb1  from knb1 as b1 "#EC CI_ALL_FIELDS_NEEDED
-                                                     inner join kna1 as a1 on a1~kunnr = b1~kunnr
-                                                          where b1~bukrs eq i_bukrs
-                                                            and a1~brsch in lr_brsch.
+      select b1~customer as kunnr
+        from i_customercompany as b1
+        inner join i_customer as a1
+          on a1~customer = b1~customer
+        where b1~companycode eq @i_bukrs
+          and a1~industry in @lr_brsch
+        into corresponding fields of table @gt_knb1.
 
 
 
@@ -1086,19 +1108,19 @@ endif.
           if sy-subrc ne 0.
 
             clear:lv_stcd2.
-            select single stcd2 from kna1 into lv_stcd2 where  kunnr = gt_knb1-kunnr.
+            select single taxnumber2 from i_customer where customer = @gt_knb1-kunnr into @lv_stcd2.
 
             if sy-subrc eq 0 and lv_stcd2 is not initial.
-              select a1~kunnr
-                     a1~stcd2
-                     a1~stcd3
-                     a1~sperr as a1_sperr
-                     a1~loevm as a1_loevm
-                     b1~sperr as b1_sperr
-                     b1~loevm as b1_loevm   into corresponding fields of table lt_ty_temp_kan1  from   kna1  as a1
-                                                                                          inner join knb1 as b1 on b1~kunnr = a1~kunnr
-                                                                                            where a1~stcd2 = lv_stcd2
-                                                                                                and brsch in lr_brsch and b1~bukrs eq i_bukrs.
+              select a1~customer          as kunnr
+                     a1~taxnumber2        as stcd2
+                     a1~taxnumber3        as stcd3
+                     a1~postingisblocked as a1_sperr
+                     a1~deletionindicator as a1_loevm
+                     b1~physicalinventoryblockind as b1_sperr
+                     b1~deletionindicator as b1_loevm   into corresponding fields of table lt_ty_temp_kan1  from i_customer as a1
+                                                                                          inner join i_customercompany as b1 on b1~customer eq a1~customer
+                                                                                            where a1~taxnumber2 = @lv_stcd2
+                                                                                                and a1~industry in @lr_brsch and b1~companycode eq @i_bukrs.
 
             endif.
 
@@ -1106,17 +1128,16 @@ endif.
 
 
         else.
-
-          select a1~kunnr
-                 a1~stcd2
-                 a1~stcd3
-                 a1~sperr as a1_sperr
-                 a1~loevm as a1_loevm
-                 b1~sperr as b1_sperr
-                 b1~loevm as b1_loevm   into corresponding fields of table lt_ty_temp_kan1  from kna1  as a1
-                                                                  inner join knb1 as b1 on b1~kunnr = a1~kunnr
-                                                                                     where a1~kunnr = gt_knb1-kunnr
-                                                                                          and brsch in lr_brsch and b1~bukrs eq i_bukrs.
+              select a1~customer          as kunnr
+                     a1~taxnumber2        as stcd2
+                     a1~taxnumber3        as stcd3
+                 a1~postingisblocked as a1_sperr
+                 a1~deletionindicator as a1_loevm
+                 b1~physicalinventoryblockind as b1_sperr
+                 b1~deletionindicator as b1_loevm   into corresponding fields of table lt_ty_temp_kan1  from i_customer as a1
+                                                                  inner join i_customercompany as b1 on b1~customer eq a1~customer
+                                                                                     where a1~customer = @gt_knb1-kunnr
+                                                                                          and a1~industry in @lr_brsch and b1~companycode eq @i_bukrs.
 
         endif.
 
@@ -1199,7 +1220,10 @@ endif.
 
           if i_alldoc eq 'X' and i_satitems  eq 'X' and i_detail eq 'X'.
 
-            select lifnr up to 1 rows into lv_lifnr2 from kna1 where kunnr = lv_accno.endselect.
+            select single supplier
+              from i_customer
+              where customer = @lv_accno
+              into @lv_lifnr2.
             call function 'BAPI_AP_ACC_GETSTATEMENT'
               exporting
                 companycode = i_bukrs
@@ -1274,13 +1298,13 @@ ENDLOOP.
 
     else.
 
-      select * into corresponding fields of table lt_kunnr from kna1 as a1 "#EC CI_ALL_FIELDS_NEEDED
+      select * into corresponding fields of table lt_kunnr from i_customer as a1 "#EC CI_ALL_FIELDS_NEEDED
                                                         inner join zem_t017 as b1
-                                                                on a1~kunnr eq b1~accno
+                                                                on a1~customer eq b1~accno
                                                              where b1~cares eq sy-uname
                                                                and b1~btype eq 'D'
-                                                               and a1~brsch in lr_brsch
-                                                               and b1~bukrs eq i_bukrs.
+                                                               and a1~industry in @lr_brsch
+                                                               and b1~companycode eq @i_bukrs.
 
       sort lt_accno by kunnr.
       loop at lty_kunnr.
@@ -1293,19 +1317,19 @@ ENDLOOP.
           if sy-subrc ne 0.
 
             clear:lv_stcd2.
-            select single stcd2 from kna1 into lv_stcd2 where  kunnr = lty_kunnr-accno.
+            select single taxnumber2 from i_customer where customer = @lty_kunnr-accno into @lv_stcd2.
 
             if sy-subrc eq 0 and lv_stcd2 is not initial.
-              select a1~kunnr
-                     a1~stcd2
-                     a1~stcd3
-                     a1~sperr as a1_sperr
-                     a1~loevm as a1_loevm
-                     b1~sperr as b1_sperr
-                     b1~loevm as b1_loevm   into corresponding fields of table lt_ty_temp_kan1  from kna1  as a1
-                                                                                          inner join knb1 as b1 on b1~kunnr = a1~kunnr
-                                                                                                             where a1~stcd2 = lv_stcd2
-                                                                                                                  and brsch in lr_brsch and b1~bukrs eq i_bukrs.
+              select a1~customer          as kunnr
+                     a1~taxnumber2        as stcd2
+                     a1~taxnumber3        as stcd3
+                     a1~postingisblocked as a1_sperr
+                     a1~deletionindicator as a1_loevm
+                     b1~physicalinventoryblockind as b1_sperr
+                     b1~deletionindicator as b1_loevm   into corresponding fields of table lt_ty_temp_kan1  from i_customer as a1
+                                                                                          inner join i_customercompany as b1 on b1~customer eq a1~customer
+                                                                                                             where a1~taxnumber2 = @lv_stcd2
+                                                                                                                  and a1~industry in @lr_brsch and b1~companycode eq @i_bukrs.
 
             endif.
           endif.
@@ -1318,11 +1342,11 @@ ENDLOOP.
                  a1~taxnumber3 as stcd3
                  a1~postingisblocked as a1_sperr
                  a1~deletionindicator as a1_loevm
-                 b1~postingisblocked as b1_sperr
+                 b1~physicalinventoryblockind as b1_sperr
                  b1~deletionindicator as b1_loevm   into corresponding fields of table lt_ty_temp_kan1  from i_customer  as a1
                                                                   inner join i_customercompany as b1 on b1~customer = a1~customer
-                                                                                     where a1~customer =  lty_kunnr-accno
-                                                                                          and industry in lr_brsch and b1~companycode eq i_bukrs.
+                                                                                     where a1~customer = @lty_kunnr-accno
+                                                                                          and a1~industry in @lr_brsch and b1~companycode eq @i_bukrs.
 
         endif.
 
@@ -1409,7 +1433,10 @@ ENDLOOP.
 
           if i_alldoc eq 'X' and i_satitems  eq 'X' and i_detail eq 'X'.
 
-            select lifnr up to 1 rows into lv_lifnr2 from kna1 where kunnr = lv_accno .endselect.
+            select single supplier
+              from i_customer
+              where customer = @lv_accno
+              into @lv_lifnr2.
             call function 'BAPI_AP_ACC_GETSTATEMENT'
               exporting
                 companycode = i_bukrs
@@ -1541,7 +1568,7 @@ ENDLOOP.
 
           do.
 
-            data lv_cust_num type kna1-kunnr.
+            data lv_cust_num type kunnr.
             lv_cust_num = lv_min.
 
             call function 'CONVERSION_EXIT_ALPHA_INPUT'
@@ -1640,7 +1667,10 @@ ENDLOOP.
 
 
                 clear:lv_lifnr2.
-                select lifnr  up to 1 rows into lv_lifnr2   from kna1 where kunnr = ls_ty_temp_kan1-kunnr.endselect.
+                select single supplier
+                  from i_customer
+                  where customer = @ls_ty_temp_kan1-kunnr
+                  into @lv_lifnr2.
                 if  lv_lifnr2 is initial.
                   delete lt_items where customer eq ls_all_kunnr-accno .  "#EC CI_STDSEQ
                 else.
@@ -1685,7 +1715,7 @@ ENDLOOP.
     if lv_addmounth is not initial and lv_addmounth lt 0 and lv_addmounth le 12 .
 
 * ... ay onceki tarih
-      data : lv_date3  type p0001-begda,
+      data : lv_date3  type datum,
              lv_mounth type t5a4a-dlymo.
 
       lv_mounth = lv_addmounth.
@@ -2044,23 +2074,23 @@ ENDLOOP.
 *      select kunnr stcd2 from kna1 into corresponding fields of table lt_kunnrbuf where stcd2 in i_bpidvkn.
 
       select t015~accno  t015~email from zem_t015 as t015
-             inner join kna1 as a1 on t015~accno eq a1~kunnr  into table lt_t015_bpid
+             inner join kna1 as a1 on t015~accno eq a1~customer  into table lt_t015_bpid
               where t015~bukrs eq i_bukrs
                 and t015~btype in ('B','D','K')
-                and a1~stcd2   in i_bpidvkn
+                and a1~taxnumber2   in i_bpidvkn
                 and t015~pafkt in lr_pafkt.
 
     endif.
 
 
     types : begin of ty_kna1_acc,
-              kunnr type kna1-kunnr,
-              name1 type kna1-name1,
-              land1 type kna1-land1,
-              stcd2 type kna1-stcd2,
-              stcd1 type kna1-stcd1,
-              telf1 type kna1-telf1,
-              telfx type kna1-telfx,
+              kunnr type kunnr,
+              name1 type c length 35,
+              land1 type land1,
+              stcd2 type c length 11,
+              stcd1 type c length 16,
+              telf1 type c length 30,
+              telfx type c length 31,
             end of ty_kna1_acc.
 
     data ls_kna1_acc type ty_kna1_acc.
@@ -2068,8 +2098,16 @@ ENDLOOP.
     loop at t_kdacc into ls_acc.
 
       clear:lv_formn,lv_seqno,zem_t003,ls_kna1_acc.
-      select single * from kna1 into corresponding fields of ls_kna1_acc where kunnr eq ls_acc-accno "#EC CI_ALL_FIELDS_NEEDED
-                                                                           and brsch in lr_brsch.
+      select single customer     as kunnr,
+                    supplier     as lifnr,
+                    taxnumber1   as stcd1,
+                    taxnumber2   as stcd2,
+                    customername as name1,
+                    country      as land1
+        from i_customer
+        where customer eq @ls_acc-accno
+          and industry in @lr_brsch
+        into corresponding fields of @ls_kna1_acc.
 
 
       move ls_kna1_acc-land1 to ls_acc-land1.
@@ -2080,13 +2118,13 @@ ENDLOOP.
       move ls_kna1_acc-telfx to ls_acc-faxno.
 
 *      select single * from kna1 into corresponding fields of ltys_kunnr where kunnr eq ls_acc-accno
-*                                                                        and brsch in lr_brsch.
+*                                                                        and a1~industry in @lr_brsch.
 
       perform user_exit_account_name(zem_p000) using 'D' ls_acc-accno changing ls_acc-accnm .   "#EC PF_NUM_ARG
 
 
 *
-*      select single stcd1 telf1 telfx into (ls_acc-stcd1,ls_acc-telno,ls_acc-faxno) from kna1 where kunnr eq ls_acc-accno and brsch in lr_brsch.
+*      select single stcd1 telf1 telfx into (ls_acc-stcd1,ls_acc-telno,ls_acc-faxno) from kna1 where kunnr eq ls_acc-accno and a1~industry in @lr_brsch.
 
       if i_bpidvkn is not initial.
 
@@ -2361,3 +2399,6 @@ MTYPE from zem_t018 into table lt_t018 where bukrs eq i_bukrs and   mtype eq lv_
 lv_parnr4 = lv_parnr2 .
 lv_parnr2 = lv_parnr4 .
 endfunction.
+
+
+

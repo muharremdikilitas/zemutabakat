@@ -43,9 +43,12 @@ function zem_f001_58.
          ls_grafik           type zem_s052,
          ls_cost             type webtr,
          lt_grafik           type zem_tt046,
-         lt_dd07t            type standard table of dd07t,
+         begin of ls_dd07t,
+           domainvalueposition type n length 4,
+           domainvaluetext     type c length 60,
+         end of ls_dd07t,
+         lt_dd07t like standard table of ls_dd07t,
          lv_carp             type i,
-         ls_dd07t            type dd07t,
          lt_grafik_detay_list type zem_tt046,
          lt_grafik_list       type zem_tt046,
          lv_tabix            type sy-tabix,
@@ -58,8 +61,8 @@ function zem_f001_58.
 
 
 
-  select  * from dd07t into table lt_dd07t where domname = 'ZEM_DE_006' and ddlanguage = 'T'.
-  sort lt_dd07t by valpos.
+  select value_position as domainvalueposition, text as domainvaluetext, value_low as domainvalue from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DE_006' ) into table lt_dd07t where language = 'T'.
+  sort lt_dd07t by domainvalueposition.
 
 *  select formn        "#ec needed
 *         seqno
@@ -124,10 +127,10 @@ select accno budat dcoun ernam formn gjahr mstat mtype netwr perio seqno shkzg w
 
     if sy-subrc ne 0.
       ls_grafik_detay-mstat = ls_t003-mstat.
-      data lv_valpos like ls_dd07t-VALPOS.
+      data lv_valpos like ls_dd07t-domainvalueposition.
       lv_valpos = ls_t003-mstat.
-      read table lt_dd07t into ls_dd07t with  key valpos = lv_valpos binary search.
-      ls_grafik_detay-mtext = ls_dd07t-ddtext.
+      read table lt_dd07t into ls_dd07t with  key domainvalueposition = lv_valpos binary search.
+      ls_grafik_detay-mtext = ls_dd07t-domainvaluetext.
       ls_grafik_detay-adet = 1.
       ls_grafik_detay-waers = ls_t003-waers.
     else.
@@ -389,3 +392,4 @@ select accno budat dcoun ernam formn gjahr mstat mtype netwr perio seqno shkzg w
 
 
 endfunction.
+

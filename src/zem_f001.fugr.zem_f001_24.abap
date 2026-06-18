@@ -60,20 +60,20 @@ function zem_f001_24.
 *"----------------------------------------------------------------------
 
   types :begin of ty_temp_lfa1 ,
-           lifnr    type lfa1-lifnr,
-           stcd2    type lfa1-stcd2,
-           stcd3    type lfa1-stcd3,
-           a1_sperr type lfa1-sperr,
-           a1_loevm type lfa1-loevm,
-           b1_sperr type lfb1-sperr,
-           b1_loevm type lfb1-loevm,
+           lifnr    type lifnr,
+           stcd2    type c length 11,
+           stcd3    type c length 18,
+           a1_sperr type c length 1,
+           a1_loevm type c length 1,
+           b1_sperr type c length 1,
+           b1_loevm type c length 1,
          end of ty_temp_lfa1.
 
   data : lt_temp_lfa1    type standard table of ty_temp_lfa1,
          ls_temp_lfa1    type ty_temp_lfa1,
          lt_accno        type standard table of ty_temp_lfa1,
          ls_accno        type ty_temp_lfa1,
-         lv_upb_typ      type t001-waers,
+         lv_upb_typ      type waers,
          lv_addyear      type c,
          lt_split        type table of string,
          ls_split        type string,
@@ -93,7 +93,7 @@ function zem_f001_24.
          lv_lhigh        type i,
          lv_llow         type i,
          lv_count        type i,
-         lv_stcd2        type lfa1-stcd2,
+         lv_stcd2        type c length 11,
          ls_acc          type zem_s017,
          lt_acc2         type standard table of zem_s017,
 
@@ -134,24 +134,24 @@ function zem_f001_24.
 
 
   data : begin of ly_lifnr occurs 0         ,
-           stcd2 like lfa1-stcd2,
-           accno like lfa1-lifnr,
+           stcd2 type c length 11,
+           accno type lifnr,
            name1 type text100,
-           land1 like lfa1-land1,
+           land1 like land1,
          end   of ly_lifnr                  .
 
   data : begin of ls_ty_lifnr                  ,
-           stcd2 like lfa1-stcd2,
-           accno like lfa1-lifnr,
+           stcd2 type c length 11,
+           accno type lifnr,
            name1 type text100,
-           land1 like lfa1-land1,
+           land1 like land1,
          end   of ls_ty_lifnr                  .
 
   types : begin of tt_lifnr_Sel      ,
-           stcd2 like lfa1-stcd2,
-           lifnr like lfa1-lifnr,
+           stcd2 type c length 11,
+           lifnr type lifnr,
            name1 type text100,
-           land1 like lfa1-land1,
+           land1 like land1,
          end   of tt_lifnr_Sel               .
 *
 
@@ -166,7 +166,7 @@ function zem_f001_24.
 *           umskz type umskz,
 *         end of lt_t074u                    .
 
-  ranges: lr_brsch for kna1-brsch.
+  ranges: lr_brsch for brsch.
 
 *  select single * into ls_t005 from zem_t005 where bukrs = i_bukrs. "#EC CI_ALL_FIELDS_NEEDED
 *  select waers from t001 into lv_upb_typ up to 1 rows where bukrs = i_bukrs.
@@ -191,7 +191,7 @@ RFCDEST
       from zem_t058 into table lt_t058
     where bukrs eq i_bukrs .
 
-  ranges lr_umskz for bseg-umskz.
+  ranges lr_umskz for umskz.
 
   sort t_fields by name.
 
@@ -254,13 +254,18 @@ RFCDEST
 
   if i_alldoc ne 'X'.
 
-    select stcd2 lifnr name1 land1 into corresponding fields of table lt_lifnrbuf from lfa1 as a1 "#EC CI_ALL_FIELDS_NEEDED
-                                                           inner join zem_t017 as b1
-                                                                   on a1~lifnr eq b1~accno
-                                                                where b1~cares eq sy-uname
-                                                                  and b1~btype eq 'K'
-                                                                  and a1~brsch in lr_brsch
-                                                                  and b1~bukrs eq i_bukrs.
+    select a1~taxnumber2   as stcd2,
+           a1~supplier     as lifnr,
+           a1~suppliername as name1,
+           a1~country      as land1
+      from i_supplier as a1
+      inner join zem_t017 as b1
+        on a1~supplier eq b1~accno
+      where b1~cares eq @sy-uname
+        and b1~btype eq 'K'
+        and a1~industry in @lr_brsch
+        and b1~companycode eq @i_bukrs
+      into corresponding fields of table @lt_lifnrbuf.
   endif.
 
   sort lt_lifnrbuf by lifnr.
@@ -321,20 +326,23 @@ RFCDEST
             read table lt_accno into ls_accno with key lifnr = lv_lifnr binary search.
 
             if sy-subrc ne 0.
-              select single stcd2 from lfa1 into lv_stcd2 where  lifnr = lv_lifnr.
+              select single taxnumber2 from i_supplier where supplier = @lv_lifnr into @lv_stcd2.
 
               if sy-subrc eq 0 and lv_stcd2 is not initial.
-                select a1~lifnr
-                        a1~stcd2
-                        a1~stcd3
-                        a1~sperr as a1_sperr
-                        a1~loevm as a1_loevm
-                        b1~sperr as b1_sperr
-                        b1~loevm as b1_loevm  into corresponding fields of table lt_temp_lfa1  from lfa1 as a1
-                                                                                         inner join lfb1 as b1 on b1~lifnr eq a1~lifnr
-                                                                                                            where a1~stcd2 eq lv_stcd2
-                                                                                                              and a1~brsch in lr_brsch
-                                                                                                              and b1~bukrs eq i_bukrs.
+                select a1~supplier           as lifnr,
+                       a1~taxnumber2         as stcd2,
+                       a1~taxnumber3         as stcd3,
+                       a1~postingisblocked   as a1_sperr,
+                       a1~deletionindicator  as a1_loevm,
+                       b1~supplierisblockedforposting   as b1_sperr,
+                       b1~deletionindicator  as b1_loevm
+                  from i_supplier as a1
+                  inner join i_suppliercompany as b1
+                    on b1~supplier eq a1~supplier
+                  where a1~taxnumber2 eq @lv_stcd2
+                    and a1~industry in @lr_brsch
+                    and b1~companycode eq @i_bukrs
+                  into corresponding fields of table @lt_temp_lfa1.
 
               endif.
 
@@ -343,17 +351,20 @@ RFCDEST
 
           else.
 
-            select a1~lifnr
-                   a1~stcd2
-                   a1~stcd3
-                   a1~sperr as a1_sperr
-                   a1~loevm as a1_loevm
-                   b1~sperr as b1_sperr
-                   b1~loevm as b1_loevm   into corresponding fields of table lt_temp_lfa1  from lfa1 as a1
-                                                                                     inner join lfb1 as b1  on b1~lifnr eq a1~lifnr
-                                                                                                         where a1~lifnr eq lv_lifnr
-                                                                                                           and a1~brsch in lr_brsch
-                                                                                                           and b1~bukrs eq i_bukrs.
+          select a1~supplier           as lifnr,
+                 a1~taxnumber2         as stcd2,
+                 a1~taxnumber3         as stcd3,
+                 a1~postingisblocked   as a1_sperr,
+                 a1~deletionindicator  as a1_loevm,
+                 b1~supplierisblockedforposting   as b1_sperr,
+                 b1~deletionindicator  as b1_loevm
+            from i_supplier as a1
+            inner join i_suppliercompany as b1
+              on b1~supplier eq a1~supplier
+            where a1~supplier eq @lv_lifnr
+              and a1~industry in @lr_brsch
+              and b1~companycode eq @i_bukrs
+            into corresponding fields of table @lt_temp_lfa1.
 
           endif.
 
@@ -499,20 +510,20 @@ RFCDEST
 
           if sy-subrc ne 0.
 
-            select single stcd2 from lfa1 into lv_stcd2 where  lifnr = lv_lifnr.
+            select single taxnumber2 from i_supplier where supplier = @lv_lifnr into @lv_stcd2.
 
             if sy-subrc eq 0 and lv_stcd2 is not initial.
-              select a1~lifnr
-                      a1~stcd2
-                      a1~stcd3
-                      a1~sperr as a1_sperr
-                      a1~loevm as a1_loevm
-                      b1~sperr as b1_sperr
-                      b1~loevm as b1_loevm   into corresponding fields of table lt_temp_lfa1  from lfa1  as a1
-                                                                                          inner join lfb1 as b1 on b1~lifnr eq a1~lifnr
-                                                                                                             where a1~stcd2 eq lv_stcd2
-                                                                                                               and a1~brsch in lr_brsch
-                                                                                                              and  b1~bukrs eq i_bukrs.
+              select a1~supplier
+                      a1~taxnumber2
+                      a1~taxnumber3
+                      a1~postingisblocked as a1_sperr
+                      a1~deletionindicator as a1_loevm
+                      b1~supplierisblockedforposting as b1_sperr
+                      b1~deletionindicator as b1_loevm   into corresponding fields of table lt_temp_lfa1  from i_supplier as a1
+                                                                                          inner join i_suppliercompany as b1 on b1~supplier eq a1~supplier
+                                                                                                             where a1~taxnumber2 eq @lv_stcd2
+                                                                                                               and a1~industry in @lr_brsch
+                                                                                                              and  b1~companycode eq @i_bukrs.
 
             endif.
             .
@@ -522,17 +533,17 @@ RFCDEST
 
         else.
 
-          select a1~lifnr
-                               a1~stcd2
-                               a1~stcd3
-                               a1~sperr as a1_sperr
-                               a1~loevm as a1_loevm
-                               b1~sperr as b1_sperr
-                               b1~loevm as b1_loevm   into corresponding fields of table lt_temp_lfa1  from lfa1  as a1
-                                                                                inner join lfb1 as b1 on b1~lifnr eq a1~lifnr
-                                                                                                   where a1~lifnr eq lv_lifnr
-                                                                                                     and a1~brsch in lr_brsch
-                                                                                                     and b1~bukrs eq i_bukrs.
+          select a1~supplier
+                               a1~taxnumber2
+                               a1~taxnumber3
+                               a1~postingisblocked as a1_sperr
+                               a1~deletionindicator as a1_loevm
+                               b1~supplierisblockedforposting as b1_sperr
+                               b1~deletionindicator as b1_loevm   into corresponding fields of table lt_temp_lfa1  from i_supplier as a1
+                                                                                inner join i_suppliercompany as b1 on b1~supplier eq a1~supplier
+                                                                                                   where a1~supplier eq @lv_lifnr
+                                                                                                     and a1~industry in @lr_brsch
+                                                                                                     and b1~companycode eq @i_bukrs.
 
         endif.
 
@@ -673,7 +684,10 @@ RFCDEST
 
               clear: llty_litems .
 
-              select kunnr  up to 1 rows into lv_kunnr from lfa1 where lifnr = lv_lifnr.endselect.
+              select single customer
+                from i_supplier
+                where supplier = @lv_lifnr
+                into @lv_kunnr.
 
               call function 'BAPI_AR_ACC_GETOPENITEMS'
                 exporting
@@ -776,20 +790,20 @@ ENDLOOP.
 
           if sy-subrc ne 0.
 
-            select single stcd2 from lfa1 into lv_stcd2 where  lifnr = gt_lfb1-lifnr..
+            select single taxnumber2 from i_supplier where supplier = @gt_lfb1-lifnr into @lv_stcd2..
 
             if sy-subrc eq 0 and lv_stcd2 is not initial.
-              select a1~lifnr
-                      a1~stcd2
-                      a1~stcd3
-                      a1~sperr as a1_sperr
-                      a1~loevm as a1_loevm
-                      b1~sperr as b1_sperr
-                      b1~loevm as b1_loevm   into corresponding fields of table lt_temp_lfa1  from lfa1  as a1
-                                                                                          inner join lfb1 as b1 on b1~lifnr eq a1~lifnr
-                                                                                                             where a1~stcd2 eq lv_stcd2
-                                                                                                               and a1~brsch in lr_brsch
-                                                                                                               and b1~bukrs eq i_bukrs.
+              select a1~supplier
+                      a1~taxnumber2
+                      a1~taxnumber3
+                      a1~postingisblocked as a1_sperr
+                      a1~deletionindicator as a1_loevm
+                      b1~supplierisblockedforposting as b1_sperr
+                      b1~deletionindicator as b1_loevm   into corresponding fields of table lt_temp_lfa1  from i_supplier as a1
+                                                                                          inner join i_suppliercompany as b1 on b1~supplier eq a1~supplier
+                                                                                                             where a1~taxnumber2 eq @lv_stcd2
+                                                                                                               and a1~industry in @lr_brsch
+                                                                                                               and b1~companycode eq @i_bukrs.
 
             endif.
 
@@ -797,17 +811,17 @@ ENDLOOP.
 
         else.
 
-          select a1~lifnr
-                               a1~stcd2
-                               a1~stcd3
-                               a1~sperr as a1_sperr
-                               a1~loevm as a1_loevm
-                               b1~sperr as b1_sperr
-                               b1~loevm as b1_loevm   into corresponding fields of table lt_temp_lfa1  from lfa1  as a1
-                                                                                inner join lfb1 as b1 on b1~lifnr eq a1~lifnr
-                                                                                                   where a1~lifnr eq gt_lfb1-lifnr
-                                                                                                     and a1~brsch in lr_brsch
-                                                                                                     and b1~bukrs eq i_bukrs.
+          select a1~supplier
+                               a1~taxnumber2
+                               a1~taxnumber3
+                               a1~postingisblocked as a1_sperr
+                               a1~deletionindicator as a1_loevm
+                               b1~supplierisblockedforposting as b1_sperr
+                               b1~deletionindicator as b1_loevm   into corresponding fields of table lt_temp_lfa1  from i_supplier as a1
+                                                                                inner join i_suppliercompany as b1 on b1~supplier eq a1~supplier
+                                                                                                   where a1~supplier eq @gt_lfb1-lifnr
+                                                                                                     and a1~industry in @lr_brsch
+                                                                                                     and b1~companycode eq @i_bukrs.
 
         endif.
         if lv_loevm ne 'X'.
@@ -929,15 +943,15 @@ ENDLOOP.
     else.
 
 *      select  stcd2  name1 land1    into corresponding fields of table lt_lifnr
-*                                          from lfa1 as a1
+*                                          from i_supplier as a1
 *                                                       "inner join zem_t017 as b1
-*                                                      "        on a1~lifnr eq b1~accno
+*                                                      "        on a1~supplier eq b1~accno
 *                                                          where "b1~cares eq sy-uname
 **                                                            and b1~btype eq 'K'
 **                                                            and b1~btype eq 'K'
-**                                                            and a1~brsch in lr_brsch
-*                                                            a1~brsch in lr_brsch .
-**                                                            and b1~bukrs eq i_bukrs.
+**                                                            and a1~industry in @lr_brsch
+*                                                            a1~industry in @lr_brsch .
+**                                                            and b1~companycode eq @i_bukrs.
       lt_lifnr[] = lt_lifnrbuf[] .
       sort lt_accno by lifnr.
       loop at ly_lifnr.
@@ -947,37 +961,37 @@ ENDLOOP.
           read table lt_accno into ls_accno with key lifnr = ly_lifnr-accno binary search.
 
           if sy-subrc ne 0.
-            select single stcd2 from lfa1 into lv_stcd2 where  lifnr = ly_lifnr-accno..
+            select single taxnumber2 from i_supplier where supplier = @ly_lifnr-accno into @lv_stcd2..
 
             if sy-subrc eq 0 and lv_stcd2 is not initial.
-              select a1~lifnr
-                      a1~stcd2
-                      a1~stcd3
-                      a1~sperr as a1_sperr
-                      a1~loevm as a1_loevm
-                      b1~sperr as b1_sperr
-                      b1~loevm as b1_loevm   into corresponding fields of table lt_temp_lfa1  from lfa1  as a1
-                                                                                          inner join lfb1 as b1 on b1~lifnr eq a1~lifnr
-                                                                                                             where a1~stcd2 eq lv_stcd2
-                                                                                                               and a1~brsch in lr_brsch
-                                                                                                               and b1~bukrs eq i_bukrs.
+              select a1~supplier
+                      a1~taxnumber2
+                      a1~taxnumber3
+                      a1~postingisblocked as a1_sperr
+                      a1~deletionindicator as a1_loevm
+                      b1~supplierisblockedforposting as b1_sperr
+                      b1~deletionindicator as b1_loevm   into corresponding fields of table lt_temp_lfa1  from i_supplier as a1
+                                                                                          inner join i_suppliercompany as b1 on b1~supplier eq a1~supplier
+                                                                                                             where a1~taxnumber2 eq @lv_stcd2
+                                                                                                               and a1~industry in @lr_brsch
+                                                                                                               and b1~companycode eq @i_bukrs.
             endif.
 
           endif.
 
         else.
 
-          select a1~lifnr
-                 a1~stcd2
-                 a1~stcd3
-                 a1~sperr as a1_sperr
-                 a1~loevm as a1_loevm
-                 b1~sperr as b1_sperr
-                 b1~loevm as b1_loevm   into corresponding fields of table lt_temp_lfa1  from lfa1  as a1
-                                                                                inner join lfb1 as b1 on b1~lifnr eq a1~lifnr
-                                                                                                   where a1~lifnr eq ly_lifnr-accno
-                                                                                                     and a1~brsch in lr_brsch
-                                                                                                     and b1~bukrs eq i_bukrs.
+          select a1~supplier
+                 a1~taxnumber2
+                 a1~taxnumber3
+                 a1~postingisblocked as a1_sperr
+                 a1~deletionindicator as a1_loevm
+                 b1~supplierisblockedforposting as b1_sperr
+                 b1~deletionindicator as b1_loevm   into corresponding fields of table lt_temp_lfa1  from i_supplier as a1
+                                                                                inner join i_suppliercompany as b1 on b1~supplier eq a1~supplier
+                                                                                                   where a1~supplier eq ly_lifnr-accno
+                                                                                                     and a1~industry in @lr_brsch
+                                                                                                     and b1~companycode eq @i_bukrs.
         endif.
         if lv_loevm ne 'X'.
           delete lt_temp_lfa1 where b1_loevm = 'X' or a1_loevm = 'X'. "#EC CI_STDSEQ
@@ -1141,7 +1155,7 @@ ENDLOOP.
           lv_max = ls_lifnr-high.
           do.
 
-            data lv_vend_num type lfa1-lifnr.
+            data lv_vend_num type lifnr.
             lv_vend_num = lv_min.
 
             call function 'CONVERSION_EXIT_ALPHA_INPUT'
@@ -1237,7 +1251,10 @@ ENDLOOP.
 
 
                 clear:lv_kunnr.
-                select kunnr  up to 1 rows into lv_kunnr from lfa1 where lifnr = lv_lifnr.endselect.
+                select single customer
+                  from i_supplier
+                  where supplier = @lv_lifnr
+                  into @lv_kunnr.
                 if  lv_kunnr is initial.
                   delete lt_items where vendor eq ls_all_lifnr-accno .  "#EC CI_STDSEQ
                 else.
@@ -1282,7 +1299,7 @@ ENDLOOP.
     if lv_addmounth is not initial and lv_addmounth gt 0 and lv_addmounth le 12 .
 
 * ... ay onceki tarih
-      data : lv_date3  type p0001-begda,
+      data : lv_date3  type datum,
              lv_mounth type t5a4a-dlymo.
 
       lv_mounth = lv_addmounth.
@@ -1626,7 +1643,13 @@ ENDLOOP.
     endif.
 
     if i_bpidvkn is not initial.
-      select  stcd2 lifnr name1 land1 from lfa1 into corresponding fields of table lt_lifnrbuf where stcd2 in i_bpidvkn.
+      select taxnumber2   as stcd2,
+             supplier     as lifnr,
+             suppliername as name1,
+             country      as land1
+        from i_supplier
+        where taxnumber2 in @i_bpidvkn
+        into corresponding fields of table @lt_lifnrbuf.
       select * from zem_t015  into table lt_t015_bpid where bukrs eq i_bukrs    and "#EC CI_ALL_FIELDS_NEEDED
                                                             btype eq 'B'        and
                                                             pafkt in lr_pafkt.
@@ -1636,13 +1659,22 @@ ENDLOOP.
     loop at t_kdacc into ls_acc.
 
       clear:lv_formn,lv_seqno,zem_t003,ls_lifnr.
-      select single * from lfa1 into corresponding fields of ls_ty_lifnr where lifnr eq ls_acc-accno. "#EC CI_ALL_FIELDS_NEEDED
+      select single taxnumber2   as stcd2,
+                    supplier     as lifnr,
+                    suppliername as name1,
+                    country      as land1
+        from i_supplier
+        where supplier eq @ls_acc-accno
+        into corresponding fields of @ls_ty_lifnr.
 
       move ls_ty_lifnr-name1 to ls_acc-accnm.
       move ls_ty_lifnr-land1 to ls_acc-land1.
       move ls_ty_lifnr-stcd2 to ls_acc-stcd2.
 
-      select single stcd1 telf1 telfx into (ls_acc-stcd1,ls_acc-telno,ls_acc-faxno) from lfa1 where lifnr eq ls_acc-accno.
+      select single taxnumber1
+        from i_supplier
+        where supplier eq @ls_acc-accno
+        into @ls_acc-stcd1.
 
 
       if i_bpidvkn is not initial.
@@ -1928,3 +1960,5 @@ MTYPE
 lv_parnr4 = lv_parnr2 .
  lv_parnr2 = lv_parnr4.
 endfunction.
+
+

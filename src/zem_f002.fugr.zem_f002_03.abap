@@ -45,11 +45,16 @@ function zem_f002_03.
          end of ty_bpid_cari.
 
   types  : begin of t_c ,
-             waers type bkpf-waers,
-             wrbtr type bseg-wrbtr,
-             lwaer type bkpf-waers,
-             dmbtr type bseg-dmbtr,
+             waers type waers,
+             wrbtr type p length 12 decimals 2,
+             lwaer type waers,
+             dmbtr type p length 12 decimals 2,
            end of t_c .
+
+  types: begin of ty_tline,
+           tdformat type c length 2,
+           tdline   type c length 132,
+         end of ty_tline.
 
   types :begin of ty_bpid_accno,
            accno type kunnr,
@@ -123,8 +128,11 @@ function zem_f002_03.
          ls_titems          type zem_s026,
          lt_titems          type zem_tt025,
          ls_exdtl           type zem_s027,
-         lt_t003t           type table of t003t,
-         ls_t003t           type t003t,
+         begin of ls_t003t,
+           blart type blart,
+           ltext type c length 50,
+         end of ls_t003t,
+         lt_t003t like standard table of ls_t003t,
          ls_t003            type zem_t003,
          ls_t010            type zem_t010,
          lv_accno           type zem_de_020,
@@ -171,8 +179,8 @@ function zem_f002_03.
          lv_senet           type string,
 "         lv_begda           type begda,
 "         lv_endda           type endda,
-         lt_toplam          type standard table of tline,
-         lt_toplam_bpid     type standard table of tline,
+         lt_toplam          type standard table of ty_tline,
+         lt_toplam_bpid     type standard table of ty_tline,
          lt_keyblnc         type zem_tt047,
          lt_keyblnc_bpid    type zem_tt047,
          ls_exdtl_bpid      type zem_s027,
@@ -207,9 +215,9 @@ function zem_f002_03.
 
 
   if lv_accno is not initial.
-    select  land1 from kna1 into lv_land1  up to 1 rows where kunnr eq lv_accno.endselect.
+    select single country from i_customer where customer eq @lv_accno into @lv_land1.
     if lv_land1 is initial.
-      select  land1 from lfa1 into lv_land1 up to 1 rows where lifnr eq lv_accno.endselect.
+      select single country from i_supplier where supplier eq @lv_accno into @lv_land1.
     endif.
     if lv_land1 is not initial.
       if lv_land1 eq 'TR'.
@@ -585,9 +593,13 @@ function zem_f002_03.
 
     e_t003 = ls_t003.
 
-    select kunnr from kna1 into lv_accno
-    where stcd2 eq ls_t003-stcd2.
+    select customer as accno
+      from i_customer
+      where taxnumber2 eq @ls_t003-stcd2
+      into table @data(lt_accno).
 
+    loop at lt_accno into data(ls_accno).
+      lv_accno = ls_accno-accno.
       if lv_accno is not initial.
 
         call function 'ZEM_F001_05'
@@ -608,14 +620,18 @@ function zem_f002_03.
       clear : invdtlbf[],
               lv_accno.
 
-    endselect.
+    endloop.
 
-    if sy-subrc ne 0 .
+    if lt_accno is initial.
 
-      select kunnr from kna1 into lv_accno
-      where stcd1 eq ls_t003-stcd2
-      and   stcd2 eq space .
+      select customer as accno
+        from i_customer
+        where taxnumber1 eq @ls_t003-stcd2
+          and taxnumber2 eq @space
+        into table @lt_accno.
 
+      loop at lt_accno into ls_accno.
+        lv_accno = ls_accno-accno.
         if lv_accno is not initial.
 
           call function 'ZEM_F001_05'
@@ -636,13 +652,18 @@ function zem_f002_03.
         clear : invdtlbf[],
                 lv_accno.
 
-      endselect.
+      endloop.
 
     endif .
 
-    select lifnr from lfa1 into lv_accno
-    where stcd2 eq ls_t003-stcd2.
+    clear lt_accno.
+    select supplier as accno
+      from i_supplier
+      where taxnumber2 eq @ls_t003-stcd2
+      into table @lt_accno.
 
+    loop at lt_accno into ls_accno.
+      lv_accno = ls_accno-accno.
       if lv_accno is not initial.
 
         call function 'ZEM_F001_05'
@@ -662,14 +683,18 @@ function zem_f002_03.
 
       clear: invdtlbf[], lv_accno.
 
-    endselect.
+    endloop.
 
-    if sy-subrc ne 0 .
+    if lt_accno is initial.
 
-      select lifnr from lfa1 into lv_accno
-      where stcd1 eq ls_t003-stcd2
-      and   stcd2 eq space .
+      select supplier as accno
+        from i_supplier
+        where taxnumber1 eq @ls_t003-stcd2
+          and taxnumber2 eq @space
+        into table @lt_accno.
 
+      loop at lt_accno into ls_accno.
+        lv_accno = ls_accno-accno.
         if lv_accno is not initial.
 
           call function 'ZEM_F001_05'
@@ -690,7 +715,7 @@ function zem_f002_03.
         clear : invdtlbf[],
                 lv_accno.
 
-      endselect.
+      endloop.
 
     endif .
 
@@ -917,7 +942,7 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
     if s_accdtl-mtype eq '01'."or s_accdtl-mtype eq '08' .
 
       sirkod = s_accdtl-bukrs.
-      select  spras from kna1 into lv_spras up to 1 rows where kunnr eq s_accdtl-accno.endselect.
+      select single language from i_customer where customer eq @s_accdtl-accno into @lv_spras.
 
       call function 'ZEM_F001_30'
         exporting
@@ -968,7 +993,7 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
 
     if s_accdtl-mtype eq '02'.
 
-      select  spras from lfa1 into lv_spras up to 1 rows where lifnr eq s_accdtl-accno.endselect.
+      select single supplierLanguage from i_supplier where supplier eq @s_accdtl-accno into @lv_spras.
 
       call function 'ZEM_F001_29'
         exporting
@@ -1021,11 +1046,33 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
 
 
       if s_accdtl-accno is  initial .
-        select kunnr lifnr stcd2 from kna1  appending corresponding fields of table lt_kunnr  where stcd2 eq s_accdtl-stcd2.
-        select kunnr lifnr stcd2 from lfa1  appending corresponding fields of table lt_lifnr  where stcd2 eq s_accdtl-stcd2.
+        select customer   as kunnr,
+               supplier   as lifnr,
+               taxnumber2 as stcd2
+          from i_customer
+          where taxnumber2 eq @s_accdtl-stcd2
+          appending corresponding fields of table @lt_kunnr.
+
+        select supplier   as lifnr,
+               customer   as kunnr,
+               taxnumber2 as stcd2
+          from i_supplier
+          where taxnumber2 eq @s_accdtl-stcd2
+          appending corresponding fields of table @lt_lifnr.
       else.
-        select kunnr lifnr stcd2 from kna1  appending corresponding fields of table lt_kunnr  where kunnr eq s_accdtl-accno.
-        select kunnr lifnr stcd2 from lfa1  appending corresponding fields of table lt_lifnr  where lifnr eq s_accdtl-accno.
+        select customer   as kunnr,
+               supplier   as lifnr,
+               taxnumber2 as stcd2
+          from i_customer
+          where customer eq @s_accdtl-accno
+          appending corresponding fields of table @lt_kunnr.
+
+        select supplier   as lifnr,
+               customer   as kunnr,
+               taxnumber2 as stcd2
+          from i_supplier
+          where supplier eq @s_accdtl-accno
+          appending corresponding fields of table @lt_lifnr.
       endif.
 
       sort lt_kunnr ascending by kunnr.
@@ -1277,7 +1324,10 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
       endloop.
 
 
-      data ls_tline type tline.
+      data: begin of ls_tline,
+              tdformat type c length 2,
+              tdline   type c length 132,
+            end of ls_tline.
       loop at lt_toplam_bpid into ls_tline.
         append ls_tline to lt_toplam.
       endloop.
@@ -1388,7 +1438,12 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
     lcl_serializer->serialize( ).
     lv_senet = lcl_serializer->get_data( ) .
 
-    select * from t003t into table lt_t003t where spras eq lv_spras order by primary key. "#EC CI_ALL_FIELDS_NEEDED
+    select accountingdocumenttype     as blart,
+           AccountingDocumentTypeName as ltext
+      from i_accountingdocumenttypetext
+      where language = @lv_spras
+      order by primary key
+      into corresponding fields of table @lt_t003t.
 
     describe table lt_titems lines lv_count.
     clear:lv_tabix.

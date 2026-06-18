@@ -109,13 +109,13 @@ data   : gt_mdata     type table of  TT_MDATA_SEL,
          gt_t005   type table of ty_t005_compat,
          gs_t005   type ty_t005_compat,
          gv_mod    type i,
-"         gv_years  type p0347-scryy,
-"         gv_months type p0347-scrmm,
-         gv_days   type p0347-scrdd,
+"         gv_years  type p length 8 decimals 6,
+"         gv_months type p length 8 decimals 6,
+         gv_days   type p length 8 decimals 6,
          gs_t003   type ty_t003_sel,
          gt_t003   type table of ty_t003_sel,
-         gv_day1   type p0001-begda,
-         gv_day2   type p0001-begda,
+         gv_day1   type datum,
+         gv_day2   type datum,
          gs_acdta  type zem_s018,
           gt_recdt type table of TT_RECDT_SEL,
          gt_rcdt2  type zem_tt018,
@@ -246,13 +246,17 @@ and   gs_t005-jcldt is not initial.
 
     case gs_acdta-mtype.
       when '01'.
-        select single name1 land1 from kna1
-                                  into corresponding fields of gs_acdta
-                                 where kunnr eq gs_t003-accno.
+        select single customername as name1,
+                      country      as land1
+          from i_customer
+          where customer eq @gs_t003-accno
+          into corresponding fields of @gs_acdta.
       when '02'.
-        select single name1 land1 from lfa1
-                                  into corresponding fields of gs_acdta
-                                 where lifnr eq gs_t003-accno.
+        select single suppliername as name1,
+                      country      as land1
+          from i_supplier
+          where supplier eq @gs_t003-accno
+          into corresponding fields of @gs_acdta.
     endcase.
 
     clear: gt_rcdt2[], gs_rcdt2, gt_recdt[], gs_recdt.

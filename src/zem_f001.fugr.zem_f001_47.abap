@@ -13,13 +13,18 @@ function zem_f001_47.
             mail type string,
           end of ty_mail.
 
+  types: begin of ty_tline,
+           tdformat type c length 2,
+           tdline   type c length 132,
+         end of ty_tline.
+
 
 *toplam.
   types  : begin of t_c ,
-             lv_waers type bkpf-waers,
-             wrbtr type bseg-wrbtr,
-             lwaer type bkpf-waers,
-             dmbtr type bseg-dmbtr,
+             lv_waers type waers,
+             wrbtr type p length 12 decimals 2,
+             lwaer type waers,
+             dmbtr type p length 12 decimals 2,
            end of t_c .
 
   data ls_t_c type t_c.
@@ -36,9 +41,9 @@ function zem_f001_47.
         end of ls_mumskz,
 
         begin of lt_paytab occurs 0 ,
-          bukrs type bkpf-bukrs,
-          belnr type bkpf-belnr,
-          gjahr type bkpf-gjahr,
+          bukrs type bukrs,
+          belnr type belnr_d,
+          gjahr type gjahr,
           vadat type datum,
         end of lt_paytab ,
 
@@ -102,9 +107,9 @@ function zem_f001_47.
         lt_senet_bpid      type standard table of zem_s031,
         ls_check           type zem_s031,
         lt_senet           type standard table of zem_s031,
-        lt_toplam_bpid     type standard table of tline,
+        lt_toplam_bpid     type standard table of ty_tline,
         ls_senet           type zem_s031,
-        lt_toplam          type standard table of tline,
+        lt_toplam          type standard table of ty_tline,
 "        lt_titems_bpid     type zem_tt025,
         lv_parnr              type zem_t015-parnr,
 "        lv_check           type string,
@@ -124,7 +129,7 @@ function zem_f001_47.
         lv_i_toplam        type char1,
         ls_bpidkod            type kunnr,
         lt_fields          type tihttpnvp,
-        lv_upb_typ         type t001-waers,
+        lv_upb_typ         type waers,
         ls_exdtl_bpid      type zem_s027,
       "  ls_s001            type zem_s001,
         lv_lpix            type sy-tabix,
@@ -153,8 +158,8 @@ function zem_f001_47.
          lt_bpid_accno type standard table of ty_bpid_accno,
          ls_bpid_accno type ty_bpid_accno..
 
-  ranges: "lr_umskz for bseg-umskz     ,
-         " lr_lv_waers for bkpf-waers     ,
+  ranges: "lr_umskz for umskz     ,
+         " lr_lv_waers for waers     ,
           lr_t023  for zem_t023-blart .
 
   select mandt blart from zem_t023 into table lt_t023
@@ -479,7 +484,7 @@ endselect.
           importing
             output = ls_accdtl-accno.
 
-        select  spras from kna1 into lv_spras  up to 1 rows where kunnr eq ls_accdtl-accno.endselect.
+        select single language from i_customer where customer eq @ls_accdtl-accno into @lv_spras.
 
       elseif ls_accdtl-mtype eq '02'.
 
@@ -526,16 +531,36 @@ endselect.
           importing
             output = ls_accdtl-accno.
 
-        select  spras from lfa1 into lv_spras  up to 1 rows where lifnr eq ls_accdtl-accno.endselect.
+        select single supplierLanguage from i_supplier where supplier eq @ls_accdtl-accno into @lv_spras.
 
       elseif  ls_accdtl-mtype eq '08'.
 
         if ls_accdtl-accno is  initial .
-          select kunnr lifnr stcd2 from kna1  appending corresponding fields of table lt_kunnr  where stcd2 eq ls_accdtl-stcd2.
-          select kunnr lifnr stcd2 from lfa1  appending corresponding fields of table lt_lifnr  where stcd2 eq ls_accdtl-stcd2.
+          select customer as kunnr,
+                 supplier as lifnr,
+                 taxnumber2 as stcd2
+            from i_customer
+            appending corresponding fields of table @lt_kunnr
+            where taxnumber2 eq @ls_accdtl-stcd2.
+          select customer as kunnr,
+                 supplier as lifnr,
+                 taxnumber2 as stcd2
+            from i_supplier
+            appending corresponding fields of table @lt_lifnr
+            where taxnumber2 eq @ls_accdtl-stcd2.
         else.
-          select kunnr lifnr stcd2 from kna1  appending corresponding fields of table lt_kunnr  where kunnr eq ls_accdtl-accno.
-          select kunnr lifnr stcd2 from lfa1  appending corresponding fields of table lt_lifnr  where lifnr eq ls_accdtl-accno.
+          select customer as kunnr,
+                 supplier as lifnr,
+                 taxnumber2 as stcd2
+            from i_customer
+            appending corresponding fields of table @lt_kunnr
+            where customer eq @ls_accdtl-accno.
+          select customer as kunnr,
+                 supplier as lifnr,
+                 taxnumber2 as stcd2
+            from i_supplier
+            appending corresponding fields of table @lt_lifnr
+            where supplier eq @ls_accdtl-accno.
         endif.
 
         sort lt_kunnr ascending by kunnr.
@@ -785,7 +810,10 @@ endselect.
         endloop.
 
 
-        data ls_tline type tline.
+        data: begin of ls_tline,
+                tdformat type c length 2,
+                tdline   type c length 132,
+              end of ls_tline.
         loop at lt_toplam_bpid into ls_tline.
           append ls_tline to lt_toplam.
         endloop.
@@ -973,7 +1001,7 @@ endselect.
           importing
             output = ls_muskod.
 
-        select single spras from kna1 into lv_spras where kunnr eq ls_muskod .
+        select single language from i_customer where customer eq @ls_muskod  into @lv_spras.
       endif.
 
 
@@ -1045,7 +1073,7 @@ endselect.
           importing
             output = ls_satkod.
 
-        select single spras from lfa1 into lv_spras where lifnr eq ls_satkod.
+        select single supplierLanguage from i_supplier where supplier eq @ls_satkod into @lv_spras.
 
 
         if lv_bpid = 1.
@@ -1235,7 +1263,7 @@ endselect.
       if lr_t023[] is not initial .
         sort lt_paytab by bukrs belnr gjahr.
 
-        data lv_belnr like bkpf-belnr.
+        data lv_belnr like belnr_d.
 
         loop at lt_titems into ls_titems where blart in lr_t023 . "#EC CI_STDSEQ
           lv_belnr = ls_titems-belnr.
@@ -1832,7 +1860,10 @@ endselect.
       if i_process is initial.
         loop at ltty_maillist into lsty_maillist.
 *  Mail işlemleri
-          data: lv_docdata    type  sodocchgi1,
+          data: begin of lv_docdata,
+                  obj_name  type c length 12,
+                  obj_descr type c length 50,
+                end of lv_docdata,
                 lgt_ls_objtxt    type  table of solisti1   with header line. " Message
                 "lgt_ls_objpack   type  table of sopcklsti1 with header line. " Packing
                " lgt_ls_reclist   type  table of somlreci1  with header line, " Receipient
@@ -1920,7 +1951,7 @@ endselect.
              " translate lv_type to upper case.
 
 
-              data : lv_dosya_name type  sood-objdes.
+              data : lv_dosya_name type  c length 50.
                   "   lv_filename2  type string.
 "                     lv_text_line  type soli.
 
@@ -1956,7 +1987,7 @@ endselect.
                   ls_sf_table  type zem_s048_2.
                  " lv_count_sf  type i value is initial.
 
-            data: lt_lines    type table of tline,
+            data: lt_lines    type table of ty_tline,
                   lt_otf      like table of itcoo,
                   "lt_doctab   like table of docs,
                   lv_bin_file type xstring.
@@ -1974,7 +2005,7 @@ endselect.
                   lv_s9sum   type n length 15,
                   lv_numtemp type n length 15.
 
-            data: lv_filename type sood-objdes,
+            data: lv_filename type c length 50,
                   lt_bin_pdf  like solix occurs 0 with header line.
 
             if ls_muskod is not initial and ls_satkod is initial.
@@ -2151,7 +2182,7 @@ endselect.
 
             try.
 
-            data lv_sender type adr6-smtp_addr .
+            data lv_sender type c length 241 .
             lo_send_request->set_document( lo_document ).
             data: lo_sender type ref to if_sender_bcs value is initial.
 
@@ -2160,7 +2191,7 @@ endselect.
             lo_send_request->set_sender(  exporting  i_sender = lo_sender ).
 
             data: lo_recipient type ref to if_recipient_bcs value is initial.
-            data lv_rescty_mail type adr6-smtp_addr.
+            data lv_rescty_mail type c length 241.
             lv_rescty_mail = lsty_maillist-mail.
             lo_recipient = cl_cam_address_bcs=>create_internet_address( lv_rescty_mail ).
             lo_send_request->add_recipient(  exporting    i_recipient = lo_recipient   i_express = 'X'           ).
