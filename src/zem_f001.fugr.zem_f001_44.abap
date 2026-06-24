@@ -56,12 +56,11 @@ function zem_f001_44.
 
 
 
-  call function 'GUID_CREATE'
-    importing
-      ev_guid_16 = ld_ev_guid_16
-
-    exceptions
-      others     = 1.  "  GUID_CREATE
+  try.
+      ld_ev_guid_16 = cl_system_uuid=>create_uuid_x16_static( ).
+    catch cx_uuid_error.
+      clear ld_ev_guid_16.
+  endtry.
 
 
 

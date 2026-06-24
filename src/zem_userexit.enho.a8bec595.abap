@@ -55,7 +55,7 @@ ENHANCEMENT 0 ZEM_USEREXIT.
   if sy-subrc ne 0 and p_formn is not initial and p_seqno is not initial .
     select * from zem_t003 into table lt_t003
         where formn eq p_formn
-        and   seqno eq p_seqno .
+        and   seqno eq p_seqno .  "#EC CI_NOORDER
 
     read table lt_t003 with key ctype = '3' .
     if sy-subrc eq 0 . lv_subitem = 'X' . endif .
@@ -76,7 +76,7 @@ ENHANCEMENT 0 ZEM_USEREXIT.
     select value_low as domvalue_l,
            text as ddtext
       from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DO_115' ) where language   = 'T'
-      into corresponding fields of table @lv_subitems.
+      into corresponding fields of table @lv_subitems.  "#EC CI_NOORDER
 
     loop at  lv_subitems into ls_subitems.
       lv_tabix_sub = sy-tabix.
@@ -111,13 +111,13 @@ ENHANCEMENT 0 ZEM_USEREXIT.
 
       select taxnum into lv_stcd2 from dfkkbptaxnum up to 1 rows
         where taxtype eq 'TR2' and
-              partner eq p_kunnr.
+              partner eq p_kunnr.  "#EC CI_NOORDER
       endselect .
 
       if sy-subrc ne 0 .
         select idnumber  into lv_stcd2 from but0id up to 1 rows
           where ( type     eq 'ZTIN' or type eq 'ZTAXN' )
-          and     partner  eq p_kunnr.
+          and     partner  eq p_kunnr.  "#EC CI_NOORDER
         endselect .
       endif .
 
@@ -237,7 +237,7 @@ ENHANCEMENT 0 ZEM_USEREXIT.
 
     if lt_t003[] is not initial .
       loop at lt_titems .
-        loop at lt_t003 where seqtr+0(12) eq lt_titems-ref_key_2 .
+        loop at lt_t003 where seqtr+0(12) eq lt_titems-ref_key_2 .  "#EC CI_NESTED
           exit .
         endloop .
         if sy-subrc ne 0 . delete lt_titems . endif .

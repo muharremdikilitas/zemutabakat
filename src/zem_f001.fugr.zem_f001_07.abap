@@ -2,50 +2,26 @@ function zem_f001_07.
 *"----------------------------------------------------------------------
 *"*"Local Interface:
 *"  IMPORTING
-*"     VALUE(I_FORMN) TYPE  ZEM_DE_001 OPTIONAL
-*"     VALUE(I_GUUID) TYPE  SYSUUID_C OPTIONAL
-*"     VALUE(I_PARNR) TYPE  PARNR OPTIONAL
-*"     VALUE(I_SEQNO) TYPE  SEQNO OPTIONAL
-*"     VALUE(I_SPRAS) TYPE  LANGU OPTIONAL
+*"     REFERENCE(I_FORMN) TYPE  ZEM_DE_001
+*"     REFERENCE(I_GUUID) TYPE  SYSUUID_C
+*"     REFERENCE(I_PARNR) TYPE  PARNR
+*"     REFERENCE(I_SEQNO) TYPE  SEQNO
+*"     REFERENCE(I_SPRAS) TYPE  LANGU
 *"     VALUE(I_BUKRS) TYPE  BUKRS OPTIONAL
-*"     VALUE(I_UPB) TYPE  waers OPTIONAL
+*"     VALUE(I_UPB) TYPE  T001-WAERS OPTIONAL
 *"     VALUE(I_FORM_PDF) TYPE  CHAR1 OPTIONAL
 *"  EXPORTING
-*"     VALUE(E_SUBRC) TYPE  SY-SUBRC
-*"     VALUE(E_SENDERINFO) TYPE  ZEM_S008
-*"     VALUE(E_RECEIVERINFO) TYPE  ZEM_S009
-*"     VALUE(E_MINFO) TYPE  ZEM_S010
-*"     VALUE(E_RECDT) TYPE  ZEM_TT018
+*"     REFERENCE(E_SUBRC) TYPE  SY-SUBRC
+*"     REFERENCE(E_SENDERINFO) TYPE  ZEM_S008
+*"     REFERENCE(E_RECEIVERINFO) TYPE  ZEM_S009
+*"     REFERENCE(E_MINFO) TYPE  ZEM_S010
+*"     REFERENCE(E_RECDT) TYPE  ZEM_TT018
 *"     VALUE(E_RECDT2) TYPE  ZEM_TT018
 *"     VALUE(E_RECDT3) TYPE  ZEM_TT018
-*"     VALUE(E_RECDT4) TYPE  ZEM_TT018
 *"----------------------------------------------------------------------
 
-
-
-  types: BEGIN OF ty_t003_compat,
-        accno  type zem_t003-accno,
-        budat  type zem_t003-budat,
-        dcoun  type zem_t003-dcoun,
-        odktp  type zem_t003-odktp,
-        ernam  type zem_t003-ernam,
-        formn  type zem_t003-formn,
-        gjahr  type zem_t003-gjahr,
-        mstat  type zem_t003-mstat,
-        mtype  type zem_t003-mtype,
-        netwr  type zem_t003-netwr,
-        perio  type zem_t003-perio,
-        seqtr  type zem_t003-seqtr,
-        seqen  type zem_t003-seqen,
-        seqno  type zem_t003-seqno,
-        shkzg  type zem_t003-shkzg,
-        shkzt  type zem_t003-shkzt,
-        waers  type zem_t003-waers,
-       END OF ty_t003_compat.
-
-
+*
   data : ls_recdt             type zem_s019,
-          ls_recdt_denetim     type zem_s019,
          ls_toplam            type zem_s019,
          ls_toplam_odk        type zem_s019,
          ls_toplam_genel      type zem_s019,
@@ -72,23 +48,17 @@ function zem_f001_07.
          lv_webtr_txt         type char20.
 
 
-  select
-GENTO
-TODKT
-TOODK
-TOROW
-TOTPB
-     from zem_t005 into ls_t005 up to 1 rows where bukrs = i_bukrs .
- endselect.
+  select * from zem_t005 into ls_t005 up to 1 rows where bukrs = i_bukrs . endselect.  "#EC CI_NOORDER
 
-  select * from zem_t001 into corresponding fields of ls_t001 where spras eq i_spras and seqnr gt 142. "#EC CI_ALL_FIELDS_NEEDED
+  select * from zem_t001 into corresponding fields of ls_t001 where spras eq i_spras and seqnr gt 142.  "#EC CI_NOORDER
     append ls_t001 to lt_t001.
   endselect.
 
-  sort lt_t001 by seqnr spras.
   clear: ls_t001.
 
-  perform control_form using  i_formn i_guuid i_parnr i_seqno changing e_subrc .
+*  if i_form_pdf is initial.
+    perform control_form using  i_formn i_guuid i_parnr i_seqno changing e_subrc .
+*  endif.
 
   if i_form_pdf is not initial.
     e_subrc = 0.
@@ -106,94 +76,43 @@ TOTPB
                               e_minfo.
 
 
-  select zfrmt from zem_t039 into corresponding fields of ls_t039 up to 1 rows where bukrs = i_bukrs and mtype = e_minfo-mtype. endselect.
+  select * from zem_t039 into ls_t039 up to 1 rows where bukrs = i_bukrs and mtype = e_minfo-mtype. endselect.  "#EC CI_NOORDER
 
   if e_minfo-mtype eq '01' or e_minfo-mtype eq '02'  or e_minfo-mtype eq '06' or e_minfo-mtype eq '07' or e_minfo-mtype eq '08'.
 *  if e_minfo-mtype eq '01' or e_minfo-mtype eq '02'.
 
 ****    select * from zem_t003  where formn eq i_formn and seqno eq i_seqno and gsber eq gv_gsber.
-select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr perio seqno shkzg shkzt waers
- from zem_t003 into CORRESPONDING FIELDS OF table lt_t003 where formn eq  i_formn and seqno eq i_seqno and gsber eq gv_gsber.
+    select * from zem_t003 into table lt_t003 where formn eq  i_formn and seqno eq i_seqno and gsber eq gv_gsber.  "#EC CI_NOORDER
     sort lt_t003 by odktp ascending.
-    loop at lt_t003 into ls_t003.
+    loop at lt_t003 into ls_t003.  "#EC CI_NESTED
 
 
-      clear:ls_recdt,ls_recdt_denetim.
+      clear:ls_recdt.
       move-corresponding ls_t003 to ls_recdt.
-      move-corresponding ls_t003 to ls_recdt_denetim.
 
       if ls_recdt-shkzg eq 'H' and ls_recdt-netwr ne '0.0000'.
-        clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '153' binary search.
+        clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 153.
         ls_recdt-shtxt = ls_t001-textl.
         ls_recdt-shkzx = '-'.
       elseif ls_recdt-shkzg eq 'S' and ls_recdt-netwr ne '0.0000'.
-        clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '152' binary search.
+        clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 152.
         ls_recdt-shtxt = ls_t001-textl.
         ls_recdt-shkzx = ''.
       endif.
 
+
 *      denetim
       if ls_recdt-shkzg2 eq 'S' and ls_recdt-netwr ne '0.0000'.
-        clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '153' binary search.
+        clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 153.
         ls_recdt-shtxt2 = ls_t001-textl.
         ls_recdt-shkzx2 = '-'.
       elseif ls_recdt-shkzg2 eq 'H' and ls_recdt-netwr ne '0.0000'.
-        clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '152' binary search.
+        clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 152.
         ls_recdt-shtxt2 = ls_t001-textl.
         ls_recdt-shkzx2 = ''.
       endif.
-
-      if e_minfo-mtype eq '07' and ls_recdt_denetim-netwr2 is not initial .
-
-
-        if ls_recdt_denetim-shkzg2 eq 'S'." and ls_recdt-netwr ne '0.0000'.
-          clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '153' binary search.
-          ls_recdt_denetim-shtxt2 = ls_t001-textl.
-          ls_recdt_denetim-shkzx2 = '-'.
-        elseif ls_recdt_denetim-shkzg2 eq 'H'." and ls_recdt-netwr ne '0.0000'.
-          clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '152' binary search.
-          ls_recdt_denetim-shtxt2 = ls_t001-textl.
-          ls_recdt_denetim-shkzx2 = ''.
-        endif.
-
-        ls_recdt_denetim-shkzg = ls_recdt_denetim-shkzg2 .
-        ls_recdt_denetim-shtxt = ls_recdt_denetim-shtxt2 .
-
-        if ls_recdt_denetim-netwr2 is  not initial.
-          clear ls_cost.
-*          replace all occurrences of space in ls_recdt_denetim-netwr2  with space.
-          condense ls_recdt_denetim-netwr2 no-gaps.
-          ls_cost = ls_recdt_denetim-netwr2.
-          ls_recdt_denetim-netwr2 = ls_cost.
-          clear ls_cost.
-        endif.
-        netwr ls_recdt_denetim-netwr2 ls_recdt_denetim-netwr2.
-
-        if ls_recdt_denetim-nettr2 is  not initial.
-          clear ls_cost.
-*          replace all occurrences of space in ls_recdt_denetim-nettr2  with space.
-          condense ls_recdt_denetim-nettr2 no-gaps.
-          ls_cost = ls_recdt_denetim-nettr2.
-          ls_recdt_denetim-nettr2 = ls_cost.
-          clear ls_cost.
-        endif.
-
-        netwr ls_recdt_denetim-nettr2 ls_recdt_denetim-nettr2.
-        if  ( e_minfo-mtype eq '06' or e_minfo-mtype eq '07' ).
-
-          if ls_recdt_denetim-odktp = 'I'.
-            ls_recdt_denetim-ctype = '3'.
-          endif.
-          ls_recdt_denetim-seqtr = ls_recdt_denetim-fseqtr.
-          ls_recdt_denetim-seqen = ls_recdt_denetim-fseqen.
-
-        endif.
-        concatenate ls_recdt_denetim-shkzx ls_recdt_denetim-nettr2 into ls_recdt_denetim-nettr2 separated by space.
-        concatenate ls_recdt_denetim-shkzx ls_recdt_denetim-netwr2 into ls_recdt_denetim-netwr2 separated by space.
-        append ls_recdt_denetim to e_recdt4.
-      endif.
-
 *      denetim
+
 
 * para convert ondalık hatası : sarslan :  28062017
       clear ls_cost.
@@ -209,22 +128,15 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
 
       if ls_recdt-netwr2 is  not initial.
         clear ls_cost.
-"        data ls_exref type ref to cx_root.
-
-        try.
-*            replace all occurrences of ' ' in ls_recdt-netwr2  with space.
-            condense ls_recdt-netwr2 no-gaps .
-
-          catch cx_root .
-            return.
-
-
-        endtry.
+        replace all occurrences of ' ' in ls_recdt-netwr2  with space.
         condense ls_recdt-netwr2 no-gaps.
         ls_cost = ls_recdt-netwr2.
         ls_recdt-netwr2 = ls_cost.
         clear ls_cost.
       endif.
+
+
+
 
       clear:lv_para.
       lv_para = ls_recdt-netwr .
@@ -293,7 +205,11 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
     endloop.
   endif.
 
-"  perform user_exit_approve_screen(zem_p000)  .      "#EC PF_TAB_CAT
+
+  perform user_exit_approve_screen(zem_p000) tables e_recdt e_recdt2 e_recdt3
+                                             using  i_formn i_guuid  i_parnr
+                                                    i_seqno i_spras .
+
 
 
 *****  değerlenmiş bakiye yeniden düzenlenmesi
@@ -303,19 +219,19 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
          ls_tcurr type tcurr,
          lv_tabix type sy-tabix.
   clear ls_t032.
-  select * from zem_t032 into ls_t032 up to 1 rows where tcurr = 'X' and bukrs = i_bukrs and  mtype = e_minfo-mtype.endselect. "#EC CI_ALL_FIELDS_NEEDED
+  select * from zem_t032 into ls_t032 up to 1 rows where tcurr = 'X' and bukrs = i_bukrs and  mtype = e_minfo-mtype.endselect.  "#EC CI_NOORDER
 
 
 
-  loop at e_recdt into ls_recdt where odktp is initial. "#EC CI_STDSEQ
+  loop at e_recdt into ls_recdt where odktp is initial.  "#EC CI_NESTED
     lv_tabix = sy-tabix.
 
     if ls_recdt-shkzg eq 'H' and ls_recdt-netwr ne '0.0000'.
-      clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '153' binary search.
+      clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 153.
       ls_recdt-shtxt = ls_t001-textl.
       ls_recdt-shkzx = '-'.
     elseif ls_recdt-shkzg eq 'S' and ls_recdt-netwr ne '0.0000'.
-      clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '152' binary search.
+      clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 152.
       ls_recdt-shtxt = ls_t001-textl.
       ls_recdt-shkzx = ''.
     endif.
@@ -323,11 +239,11 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
 
 *      denetim
     if ls_recdt-shkzg2 eq 'S' and ls_recdt-netwr ne '0.0000'.
-      clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '153' binary search.
+      clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 153.
       ls_recdt-shtxt2 = ls_t001-textl.
       ls_recdt-shkzx2 = '-'.
     elseif ls_recdt-shkzg2 eq 'H' and ls_recdt-netwr ne '0.0000'.
-      clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '152' binary search.
+      clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 152.
       ls_recdt-shtxt2 = ls_t001-textl.
       ls_recdt-shkzx2 = ''.
     endif.
@@ -436,26 +352,25 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
 
     if ls_t032 is not initial.
 
-      data: lv_chdat(8)   type c,
-            lv_houtput(8) type n,      "Hilfsfeld zum Aufbereiten der Jahre>=9000
-            lv_datum      like sy-datum.
-"            lv_fehler(1)  type c.
+      data: chdat(8)   type c,
+            houtput(8) type n,      "Hilfsfeld zum Aufbereiten der Jahre>=9000
+            datum      like sy-datum,
+            fehler(1)  type c.
 
-      concatenate e_minfo-budat+6(4) e_minfo-budat+3(2) e_minfo-budat+0(2) into lv_datum.
+      concatenate e_minfo-budat+6(4) e_minfo-budat+3(2) e_minfo-budat+0(2) into datum.
 
-      move lv_datum to lv_chdat.
-      lv_houtput = 99999999 - lv_chdat.
+      move datum to chdat.
+      houtput = '99999999' - chdat.
 
 
-      select * from tcurr into table lt_tcurr  where kurst = 'M' and tcurr = i_upb . "#EC CI_ALL_FIELDS_NEEDED " and gdatu = lv_houtput.
-      delete lt_tcurr where gdatu ne lv_houtput. "#EC CI_STDSEQ
-      sort lt_tcurr by fcurr. "#EC CI_SORTLOOP
+      select * from tcurr into table lt_tcurr  where kurst = 'M' and tcurr = i_upb ." and gdatu = houtput.
+      delete lt_tcurr where gdatu ne houtput.
 
       if ls_recdt-waers = i_upb.
         ls_recdt-valtr = ls_recdt-netwr.
       else.
         clear:ls_tcurr.
-        read table lt_tcurr into ls_tcurr with key fcurr = ls_recdt-waers binary search.
+        read table lt_tcurr into ls_tcurr with key fcurr = ls_recdt-waers.
         if ls_tcurr is not initial.
           ls_recdt-valtr = ls_recdt-netwr * ls_tcurr-ukurs.
         endif.
@@ -567,7 +482,7 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
     sort e_recdt by odktp ascending.
     lt_general_recdt = e_recdt.
     clear:e_recdt ,e_recdt[].
-    loop at lt_general_recdt into ls_recdt where ctype <> '3' or  ( ctype = '3' and  odktp <> '01' and odktp <> '02' ) . "#EC CI_STDSEQ
+    loop at lt_general_recdt into ls_recdt where ctype <> '3' or  ( ctype = '3' and  odktp <> '01' and odktp <> '02' ) .  "#EC CI_NESTED
 
 
 
@@ -604,7 +519,7 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
 
         if ls_t005-totpb = 'X'.
 
-          read table lt_toplam into ls_toplam with  key waers = ls_recdt-waers. "#EC CI_STDSEQ
+          read table lt_toplam into ls_toplam with  key waers = ls_recdt-waers.
           lv_tabix = sy-tabix.
           if sy-subrc = 0 .
 
@@ -685,7 +600,7 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
         lv_sumnt_odk = lv_sumnt_odk + lv_sumntbuffer. "odk toplam istenirse
 
         if ls_t005-totpb = 'X'.
-          read table lt_toplam_odk into ls_toplam_odk with  key waers = ls_recdt-waers. "#EC CI_STDSEQ
+          read table lt_toplam_odk into ls_toplam_odk with  key waers = ls_recdt-waers.
           lv_tabix = sy-tabix.
           if sy-subrc = 0 .
 
@@ -811,7 +726,7 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
 *normal toplam
 
 
-    loop at lt_toplam into ls_toplam .
+    loop at lt_toplam into ls_toplam .  "#EC CI_NESTED
       lv_tabix = sy-tabix.
 
 
@@ -936,7 +851,7 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
 
     else.
 
-      loop at lt_toplam into ls_toplam where waers ne i_upb. "#EC CI_STDSEQ
+      loop at lt_toplam into ls_toplam where waers ne i_upb.  "#EC CI_NESTED
 
 
         clear:ls_toplam.
@@ -973,7 +888,7 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
 *odk
 *odk toplam
     if ls_t005-todkt = 'X'.
-      loop at lt_toplam_odk into ls_toplam_odk.
+      loop at lt_toplam_odk into ls_toplam_odk.  "#EC CI_NESTED
         lv_tabix = sy-tabix.
 
 
@@ -1105,7 +1020,7 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
 
 
       else.
-        loop at lt_toplam_odk into ls_toplam_odk where waers ne i_upb. "#EC CI_STDSEQ
+        loop at lt_toplam_odk into ls_toplam_odk where waers ne i_upb.  "#EC CI_NESTED
 
           clear:ls_toplam_odk.
           if lv_sumnt_odk < 0 .
@@ -1142,7 +1057,7 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
 *    genel toplam
     if ls_t005-gento = 'X'.
 
-      loop at lt_toplam_genel into ls_toplam_genel.
+      loop at lt_toplam_genel into ls_toplam_genel.  "#EC CI_NESTED
         lv_tabix = sy-tabix.
 
 
@@ -1269,7 +1184,7 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
       else.
 
 
-        loop at lt_toplam_genel into ls_toplam_genel where waers ne i_upb. "#EC CI_STDSEQ
+        loop at lt_toplam_genel into ls_toplam_genel where waers ne i_upb.  "#EC CI_NESTED
           clear:ls_toplam_genel.
           if lv_sumnt_general < 0 .
             lv_shkzx = '-'.
@@ -1302,7 +1217,7 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
     data: lv_recdt_count type i.
     describe table lt_general_recdt lines lv_recdt_count.
 
-    loop at lt_general_recdt into ls_recdt where ctype <> '3' or  ( ctype = '3' and  odktp <> '01' and odktp <> '02' ) . "#EC CI_STDSEQ
+    loop at lt_general_recdt into ls_recdt where ctype <> '3' or  ( ctype = '3' and  odktp <> '01' and odktp <> '02' ) .  "#EC CI_NESTED
       ls_recdt-waers2 = ls_recdt-waers.
       lv_tabix = sy-tabix.
 
@@ -1311,21 +1226,21 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
         append ls_recdt to e_recdt.
         if  lv_tabix = lv_recdt_count.
 
-          loop at lt_toplam into ls_toplam.
+          loop at lt_toplam into ls_toplam.  "#EC CI_NESTED
 
             if ls_toplam-shkzg eq 'H' and ls_toplam-netwr ne '0.0000'.
-              clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '153' binary search.
+              clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 153.
               ls_toplam-shtxt = ls_t001-textl.
               ls_toplam-shkzx = '-'.
             elseif ls_toplam-shkzg eq 'S' and ls_toplam-netwr ne '0.0000'.
-              clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '152' binary search.
+              clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 152.
               ls_toplam-shtxt = ls_t001-textl.
               ls_toplam-shkzx = ''.
             endif.
 
-            read table lt_t001  into ls_t001 with key seqnr = '318'  spras = 'T' binary search.
+            read table lt_t001  into ls_t001 with key seqnr = 318  spras = 'TR'.
             ls_toplam-seqtr = ls_t001-textl.
-            read table lt_t001  into ls_t001 with key seqnr = '318'  spras = 'E' binary search.
+            read table lt_t001  into ls_t001 with key seqnr = 318  spras = 'EN'.
             ls_toplam-seqen =  ls_t001-textl.
             ls_toplam-shtxt =  ls_recdt-shtxt.
             ls_toplam-shkzx =  ls_recdt-shkzx.
@@ -1340,20 +1255,20 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
 
           if lv_tabix = lv_recdt_count . "son satıra
             if ls_recdt-odktp is not initial.
-              loop at lt_toplam into ls_toplam.
+              loop at lt_toplam into ls_toplam.  "#EC CI_NESTED
 
                 if ls_toplam-shkzg eq 'H' and ls_toplam-netwr ne '0.0000'.
-                  clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '153' binary search.
+                  clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 153.
                   ls_toplam-shtxt = ls_t001-textl.
                   ls_toplam-shkzx = '-'.
                 elseif ls_toplam-shkzg eq 'S' and ls_toplam-netwr ne '0.0000'.
-                  clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '152' binary search.
+                  clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 152.
                   ls_toplam-shtxt = ls_t001-textl.
                   ls_toplam-shkzx = ''.
                 endif.
-                read table lt_t001  into ls_t001 with key seqnr = '318'  spras = 'T' binary search.
+                read table lt_t001  into ls_t001 with key seqnr = 318  spras = 'TR'.
                 ls_toplam-seqtr = ls_t001-textl.
-                read table lt_t001  into ls_t001 with key seqnr = '318'  spras = 'E' binary search.
+                read table lt_t001  into ls_t001 with key seqnr = 318  spras = 'EN'.
                 ls_toplam-seqen =  ls_t001-textl.
                 ls_toplam-shtxt =  ls_recdt-shtxt.
                 ls_toplam-shkzx =  ls_recdt-shkzx.
@@ -1367,20 +1282,20 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
             else.
               append ls_recdt to e_recdt.
 
-              loop at lt_toplam into ls_toplam.
+              loop at lt_toplam into ls_toplam.  "#EC CI_NESTED
 
                 if ls_toplam-shkzg eq 'H' and ls_toplam-netwr ne '0.0000'.
-                  clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '153' binary search.
+                  clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 153.
                   ls_toplam-shtxt = ls_t001-textl.
                   ls_toplam-shkzx = '-'.
                 elseif ls_toplam-shkzg eq 'S' and ls_toplam-netwr ne '0.0000'.
-                  clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '152' binary search.
+                  clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 152.
                   ls_toplam-shtxt = ls_t001-textl.
                   ls_toplam-shkzx = ''.
                 endif.
-                read table lt_t001  into ls_t001 with key seqnr = '318'  spras = 'T' binary search.
+                read table lt_t001  into ls_t001 with key seqnr = 318  spras = 'TR'.
                 ls_toplam-seqtr = ls_t001-textl.
-                read table lt_t001  into ls_t001 with key seqnr = '318'  spras = 'E' binary search.
+                read table lt_t001  into ls_t001 with key seqnr = 318  spras = 'EN'.
                 ls_toplam-seqen =  ls_t001-textl.
                 ls_toplam-shtxt =  ls_recdt-shtxt.
                 ls_toplam-shkzx =  ls_recdt-shkzx.
@@ -1392,20 +1307,20 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
 
           elseif ls_t005-todkt  is  initial and ls_recdt-odktp is not initial .
 
-            loop at lt_toplam into ls_toplam.
+            loop at lt_toplam into ls_toplam.  "#EC CI_NESTED
 
               if ls_toplam-shkzg eq 'H' and ls_toplam-netwr ne '0.0000'.
-                clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '153' binary search.
+                clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 153.
                 ls_toplam-shtxt = ls_t001-textl.
                 ls_toplam-shkzx = '-'.
               elseif ls_toplam-shkzg eq 'S' and ls_toplam-netwr ne '0.0000'.
-                clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '152' binary search.
+                clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 152.
                 ls_toplam-shtxt = ls_t001-textl.
                 ls_toplam-shkzx = ''.
               endif.
-              read table lt_t001  into ls_t001 with key seqnr = '318'  spras = 'T' binary search.
+              read table lt_t001  into ls_t001 with key seqnr = 318  spras = 'TR'.
               ls_toplam-seqtr = ls_t001-textl.
-              read table lt_t001  into ls_t001 with key seqnr = '318'  spras = 'E' binary search.
+              read table lt_t001  into ls_t001 with key seqnr = 318  spras = 'EN'.
               ls_toplam-seqen =  ls_t001-textl.
               ls_toplam-shtxt =  ls_recdt-shtxt.
               ls_toplam-shkzx =  ls_recdt-shkzx.
@@ -1420,20 +1335,20 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
             append ls_recdt to e_recdt.
           elseif  ls_recdt-odktp is not initial and ls_toplam_odk is not initial. "odk satırı olup odk toplamı olmayan
 
-            loop at lt_toplam into ls_toplam.
+            loop at lt_toplam into ls_toplam.  "#EC CI_NESTED
 
               if ls_toplam-shkzg eq 'H' and ls_toplam-netwr ne '0.0000'.
-                clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '153' binary search.
+                clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 153.
                 ls_toplam-shtxt = ls_t001-textl.
                 ls_toplam-shkzx = '-'.
               elseif ls_toplam-shkzg eq 'S' and ls_toplam-netwr ne '0.0000'.
-                clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '152' binary search.
+                clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 152.
                 ls_toplam-shtxt = ls_t001-textl.
                 ls_toplam-shkzx = ''.
               endif.
-              read table lt_t001  into ls_t001 with key seqnr = '318'  spras = 'T' binary search.
+              read table lt_t001  into ls_t001 with key seqnr = 318  spras = 'TR'.
               ls_toplam-seqtr = ls_t001-textl.
-              read table lt_t001  into ls_t001 with key seqnr = '318'  spras = 'E' binary search.
+              read table lt_t001  into ls_t001 with key seqnr = 318  spras = 'EN'.
               ls_toplam-seqen =  ls_t001-textl.
               ls_toplam-shtxt =  ls_recdt-shtxt.
               ls_toplam-shkzx =  ls_recdt-shkzx.
@@ -1455,20 +1370,20 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
           append ls_recdt to e_recdt.
           if lv_tabix = lv_recdt_count .
 
-            loop at lt_toplam_odk into ls_toplam_odk.
+            loop at lt_toplam_odk into ls_toplam_odk.  "#EC CI_NESTED
 
               if ls_toplam_odk-shkzg eq 'H' and ls_toplam_odk-netwr ne '0.0000'.
-                clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '318' binary search.
+                clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 318.
                 ls_toplam_odk-shtxt = ls_t001-textl.
                 ls_toplam_odk-shkzx = '-'.
               elseif ls_toplam_odk-shkzg eq 'S' and ls_toplam_odk-netwr ne '0.0000'.
-                clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '152' binary search.
+                clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 152.
                 ls_toplam_odk-shtxt = ls_t001-textl.
                 ls_toplam_odk-shkzx = ''.
               endif.
-              read table lt_t001  into ls_t001 with key seqnr = '318'  spras = 'T' binary search.
+              read table lt_t001  into ls_t001 with key seqnr = 318  spras = 'TR'.
               ls_toplam_odk-seqtr = ls_t001-textl.
-              read table lt_t001  into ls_t001 with key seqnr = '318'  spras = 'E' binary search.
+              read table lt_t001  into ls_t001 with key seqnr = 318  spras = 'EN'.
               ls_toplam_odk-seqen =  ls_t001-textl.
               ls_toplam_odk-shtxt =  ls_recdt-shtxt.
               ls_toplam_odk-shkzx =  ls_recdt-shkzx.
@@ -1487,20 +1402,20 @@ select accno budat dcoun odktp ernam formn seqtr seqen gjahr mstat mtype netwr p
 
     if ls_toplam_genel is not initial.
 
-      loop at lt_toplam_genel into ls_toplam_genel.
+      loop at lt_toplam_genel into ls_toplam_genel.  "#EC CI_NESTED
 
         if ls_toplam_genel-shkzg eq 'H' and ls_toplam_genel-netwr ne '0.0000'.
-          clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '318' binary search.
+          clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 318.
           ls_toplam_genel-shtxt = ls_t001-textl.
           ls_toplam_genel-shkzx = '-'.
         elseif ls_toplam_genel-shkzg eq 'S' and ls_toplam_genel-netwr ne '0.0000'.
-          clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = '152' binary search.
+          clear: ls_t001.read table lt_t001 into ls_t001 with key seqnr = 152.
           ls_toplam_genel-shtxt = ls_t001-textl.
           ls_toplam_genel-shkzx = ''.
         endif.
-        read table lt_t001  into ls_t001 with key seqnr = '319'  spras = 'T' binary search.
+        read table lt_t001  into ls_t001 with key seqnr = 319  spras = 'TR'.
         ls_toplam_genel-seqtr = ls_t001-textl.
-        read table lt_t001  into ls_t001 with key seqnr = '319'  spras = 'E' binary search.
+        read table lt_t001  into ls_t001 with key seqnr = 319  spras = 'EN'.
         ls_toplam_genel-seqen =  ls_t001-textl.
         ls_toplam_genel-shtxt =  ls_recdt-shtxt.
         ls_toplam_genel-shkzx =  ls_recdt-shkzx.

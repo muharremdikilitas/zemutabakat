@@ -4,6 +4,7 @@
   <asx:values>
    <AREAT>E Mutabakat RFC Call</AREAT>
    <INCLUDES>
+    <SOBJ_NAME>LZEM_F002TOP</SOBJ_NAME>
     <SOBJ_NAME>SAPLZEM_F002</SOBJ_NAME>
    </INCLUDES>
    <FUNCTIONS>
@@ -13,144 +14,144 @@
      <SHORT_TEXT>a002 OnRequest</SHORT_TEXT>
      <IMPORT>
       <RSIMP>
-       <PARAMETER>FORMN</PARAMETER>
+       <PARAMETER>I_FORMN</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>ZEM_DE_001</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>GUID</PARAMETER>
+       <PARAMETER>I_GUID</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>SYSUUID_C</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>PARNR</PARAMETER>
+       <PARAMETER>I_PARNR</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>PARNR</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>SEQNO</PARAMETER>
+       <PARAMETER>I_SEQNO</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>SEQNO</TYP>
       </RSIMP>
      </IMPORT>
      <EXPORT>
       <RSEXP>
-       <PARAMETER>NAVIGATION</PARAMETER>
+       <PARAMETER>E_NAVIGATION</PARAMETER>
        <TYP>STRING</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>SUBRC</PARAMETER>
+       <PARAMETER>E_SUBRC</PARAMETER>
        <TYP>SY-SUBRC</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>SENDERINFO</PARAMETER>
+       <PARAMETER>E_SENDERINFO</PARAMETER>
        <TYP>ZEM_S008</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>RECEIVERINFO</PARAMETER>
+       <PARAMETER>E_RECEIVERINFO</PARAMETER>
        <TYP>ZEM_S009</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>MINFO</PARAMETER>
+       <PARAMETER>E_MINFO</PARAMETER>
        <TYP>ZEM_S010</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>SPIMG</PARAMETER>
+       <PARAMETER>E_SPIMG</PARAMETER>
        <TYP>ZEM_DE_008</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>LOGO</PARAMETER>
+       <PARAMETER>E_LOGO</PARAMETER>
        <TYP>ZEM_DE_008</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>RECDT</PARAMETER>
+       <PARAMETER>E_RECDT</PARAMETER>
        <TYP>ZEM_TT018</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>RECDT2</PARAMETER>
+       <PARAMETER>E_RECDT2</PARAMETER>
        <TYP>ZEM_TT018</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>RECDT3</PARAMETER>
+       <PARAMETER>E_RECDT3</PARAMETER>
        <TYP>ZEM_TT018</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>RECDT4</PARAMETER>
+       <PARAMETER>E_RECDT4</PARAMETER>
        <TYP>ZEM_TT018</TYP>
       </RSEXP>
      </EXPORT>
      <DOCUMENTATION>
       <RSFDO>
-       <PARAMETER>FORMN</PARAMETER>
+       <PARAMETER>I_FORMN</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Mutabakat Form Numarası</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>GUID</PARAMETER>
+       <PARAMETER>I_GUID</PARAMETER>
        <KIND>P</KIND>
        <STEXT>UUID in character form</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>PARNR</PARAMETER>
+       <PARAMETER>I_PARNR</PARAMETER>
        <KIND>P</KIND>
        <STEXT>İlgili kişi numarası</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>SEQNO</PARAMETER>
+       <PARAMETER>I_SEQNO</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Sıra numarası</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>NAVIGATION</PARAMETER>
+       <PARAMETER>E_NAVIGATION</PARAMETER>
        <KIND>P</KIND>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>SUBRC</PARAMETER>
+       <PARAMETER>E_SUBRC</PARAMETER>
        <KIND>P</KIND>
        <STEXT>ABAP System Field: Return Code of ABAP Statements</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>SENDERINFO</PARAMETER>
+       <PARAMETER>E_SENDERINFO</PARAMETER>
        <KIND>P</KIND>
        <STEXT>E Mutabakat Gönderici Bilgileri Yapısı</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>RECEIVERINFO</PARAMETER>
+       <PARAMETER>E_RECEIVERINFO</PARAMETER>
        <KIND>P</KIND>
        <STEXT>E Mutabakat Alıcı Bilgileri Yapısı</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>MINFO</PARAMETER>
+       <PARAMETER>E_MINFO</PARAMETER>
        <KIND>P</KIND>
        <STEXT>E Mutabakat Mutabakakat Bilgileri Yapısı</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>SPIMG</PARAMETER>
+       <PARAMETER>E_SPIMG</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Logo</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>LOGO</PARAMETER>
+       <PARAMETER>E_LOGO</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Logo</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>RECDT</PARAMETER>
+       <PARAMETER>E_RECDT</PARAMETER>
        <KIND>P</KIND>
        <STEXT>E Mutabakat Cari Mutabakatı Mail Gönderimi Mutabakat Veriler</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>RECDT2</PARAMETER>
+       <PARAMETER>E_RECDT2</PARAMETER>
        <KIND>P</KIND>
        <STEXT>E Mutabakat Cari Mutabakatı Mail Gönderimi Mutabakat Veriler</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>RECDT3</PARAMETER>
+       <PARAMETER>E_RECDT3</PARAMETER>
        <KIND>P</KIND>
        <STEXT>E Mutabakat Cari Mutabakatı Mail Gönderimi Mutabakat Veriler</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>RECDT4</PARAMETER>
+       <PARAMETER>E_RECDT4</PARAMETER>
        <KIND>P</KIND>
        <STEXT>E Mutabakat Cari Mutabakatı Mail Gönderimi Mutabakat Veriler</STEXT>
       </RSFDO>
@@ -386,32 +387,26 @@
       <RSFDO>
        <PARAMETER>FORMN</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Mutabakat Form Numarası</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>GUID</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>UUID in character form</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>LOGINID</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>UUID in character form</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>PARNR</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>İlgili kişi numarası</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>SEQNO</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Sıra numarası</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>ERRORHANDLER</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Error Handler</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>REMOTE_IP</PARAMETER>
@@ -424,7 +419,6 @@
       <RSFDO>
        <PARAMETER>LV_IPADR</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>IP address connected application</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>I_FORM_PDF</PARAMETER>
@@ -434,12 +428,10 @@
       <RSFDO>
        <PARAMETER>NAVIGATION</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Navigation Page</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>S_REQUIRED</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Mutabakat Yanıt Formu Zorunlu Alanlar Yapısı</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>E_CHANGE</PARAMETER>
@@ -449,142 +441,114 @@
       <RSFDO>
        <PARAMETER>RAPTAR</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Karakter alanı uzunluğu 10</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>KDAT1</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Karakter alanı uzunluğu 10</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>CHKTX</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Text, 255 Characters</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>T_TOPLAM</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>E-Mutabakat Çek Toplam Table Type</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>ACCNO</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Cari Numarası</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>EXTRC</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Seçme kutusu</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>EXTRX</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Seçme kutusu</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>WEBSITE</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>E Mutabakat Şirket Web Adresi</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>NAME1</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Text, 255 Characters</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>ADRESS</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Text, 255 Characters</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>STCD1</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Vergi numarası 1</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>LV_LAND1</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Ülke anahtarı</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>SPRAS</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Dil anahtarı</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>RECDT</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>E Mutabakat Cari Mutabakatı Mail Gönderimi Mutabakat Veriler</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>RECDT3</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>E Mutabakat Cari Mutabakatı Mail Gönderimi Mutabakat Veriler</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>RECDT2</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>E Mutabakat Cari Mutabakatı Mail Gönderimi Mutabakat Veriler</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>RECEIVERINFO</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>E Mutabakat Alıcı Bilgileri Yapısı</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>SENDERINFO</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>E Mutabakat Gönderici Bilgileri Yapısı</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>MINFO</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>E Mutabakat Mutabakakat Bilgileri Yapısı</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>SUBRC</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>ABAP System Field: Return Code of ABAP Statements</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>COUNT</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Doğal sayı</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>LS_T005</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>E Mutabakat Şirket Kodları</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>SPIMG</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Logo</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>LOGO</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Logo</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>DARKLOGO</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Logo</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>EKXWR</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Ekstre Paylaşım Uyarısı</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>ATTVIEW</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Tek basamaklı gösterge</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>REJECT</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>Tek basamaklı gösterge</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>E_BKYBS</PARAMETER>
@@ -599,7 +563,6 @@
       <RSFDO>
        <PARAMETER>I_ONAYZI</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>onyazi</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>E_EKSTRE_EKRAN</PARAMETER>
@@ -619,7 +582,6 @@
       <RSFDO>
        <PARAMETER>FILES</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>E muatabakat Dosya</STEXT>
       </RSFDO>
       <RSFDO>
        <PARAMETER>E_IMZA</PARAMETER>
@@ -639,7 +601,6 @@
       <RSFDO>
        <PARAMETER>RECDT4</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>E Mutabakat Cari Mutabakatı Mail Gönderimi Mutabakat Veriler</STEXT>
       </RSFDO>
      </DOCUMENTATION>
     </item>
@@ -649,149 +610,145 @@
      <SHORT_TEXT>a005 OnRequest</SHORT_TEXT>
      <IMPORT>
       <RSIMP>
-       <PARAMETER>FORMN</PARAMETER>
+       <PARAMETER>I_FORMN</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>ZEM_DE_001</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>GUID</PARAMETER>
+       <PARAMETER>I_GUID</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>SYSUUID_C</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>PARNR</PARAMETER>
+       <PARAMETER>I_PARNR</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>PARNR</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>SEQNO</PARAMETER>
+       <PARAMETER>I_SEQNO</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>SEQNO</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>STATU</PARAMETER>
+       <PARAMETER>I_STATU</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>ZEM_DE_023</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>LV_NETWR</PARAMETER>
+       <PARAMETER>IV_NETWR</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>STRING</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>LV_WAERS</PARAMETER>
+       <PARAMETER>IV_WAERS</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>STRING</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>REASN</PARAMETER>
+       <PARAMETER>I_REASN</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>CHAR255</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>DCOUN</PARAMETER>
+       <PARAMETER>I_DCOUN</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>ZEM_DE_025</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>PAGEREQUEST</PARAMETER>
+       <PARAMETER>I_PAGEREQUEST</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>STRING</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>EXBUDAT</PARAMETER>
+       <PARAMETER>I_EXBUDAT</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>CHAR10</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>EXBUDAT2</PARAMETER>
+       <PARAMETER>I_EXBUDAT2</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>CHAR10</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>EXWAERS</PARAMETER>
+       <PARAMETER>I_EXWAERS</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>WAERS</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>RPLYN</PARAMETER>
+       <PARAMETER>I_RPLYN</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>ZEM_T010-RPLYN</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>LV_IPADR</PARAMETER>
+       <PARAMETER>IV_IPADR</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>IPADDRESS</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>FIELDS</PARAMETER>
+       <PARAMETER>I_FIELDS</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>TIHTTPNVP</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>REMOTE_IP</PARAMETER>
+       <PARAMETER>I_REMOTE_IP</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>STRING</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>LV_CLIENT_IP</PARAMETER>
+       <PARAMETER>IV_CLIENT_IP</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>STRING</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>LV_UNAME</PARAMETER>
+       <PARAMETER>IV_UNAME</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>STRING</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>LT_FIELDS</PARAMETER>
+       <PARAMETER>IT_FIELDS</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>TIHTTPNVP</TYP>
       </RSIMP>
      </IMPORT>
      <EXPORT>
       <RSEXP>
-       <PARAMETER>NETWR</PARAMETER>
+       <PARAMETER>E_NETWR</PARAMETER>
        <TYP>CHAR20</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>WAERS</PARAMETER>
+       <PARAMETER>E_WAERS</PARAMETER>
        <TYP>WAERS</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>RESPONSEAJAX</PARAMETER>
+       <PARAMETER>E_RESPONSEAJAX</PARAMETER>
        <TYP>STRING</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>MINFO</PARAMETER>
+       <PARAMETER>E_MINFO</PARAMETER>
        <TYP>ZEM_TT015</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>INVDTL</PARAMETER>
-       <TYP>ZEM_TT005</TYP>
-      </RSEXP>
-      <RSEXP>
-       <PARAMETER>SUBRC</PARAMETER>
+       <PARAMETER>E_SUBRC</PARAMETER>
        <TYP>SY-SUBRC</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>INVDTLBF</PARAMETER>
+       <PARAMETER>E_INVDTLBF</PARAMETER>
        <TYP>ZEM_TT005</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>S_ACCDTL</PARAMETER>
+       <PARAMETER>E_ACCDTL</PARAMETER>
        <TYP>ZEM_S022</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>SIRKOD</PARAMETER>
+       <PARAMETER>E_SIRKOD</PARAMETER>
        <TYP>BUKRS</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>MUSKOD</PARAMETER>
+       <PARAMETER>E_MUSKOD</PARAMETER>
        <TYP>KUNNR</TYP>
       </RSEXP>
       <RSEXP>
-       <PARAMETER>SATKOD</PARAMETER>
+       <PARAMETER>E_SATKOD</PARAMETER>
        <TYP>LIFNR</TYP>
       </RSEXP>
       <RSEXP>
@@ -809,150 +766,145 @@
      </EXPORT>
      <DOCUMENTATION>
       <RSFDO>
-       <PARAMETER>FORMN</PARAMETER>
+       <PARAMETER>I_FORMN</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Mutabakat Form Numarası</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>GUID</PARAMETER>
+       <PARAMETER>I_GUID</PARAMETER>
        <KIND>P</KIND>
        <STEXT>UUID in character form</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>PARNR</PARAMETER>
+       <PARAMETER>I_PARNR</PARAMETER>
        <KIND>P</KIND>
        <STEXT>İlgili kişi numarası</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>SEQNO</PARAMETER>
+       <PARAMETER>I_SEQNO</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Sıra numarası</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>STATU</PARAMETER>
+       <PARAMETER>I_STATU</PARAMETER>
        <KIND>P</KIND>
        <STEXT>E Mutabakat Onaycı Statüsü</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>LV_NETWR</PARAMETER>
+       <PARAMETER>IV_NETWR</PARAMETER>
        <KIND>P</KIND>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>LV_WAERS</PARAMETER>
+       <PARAMETER>IV_WAERS</PARAMETER>
        <KIND>P</KIND>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>REASN</PARAMETER>
+       <PARAMETER>I_REASN</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Char255</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>DCOUN</PARAMETER>
+       <PARAMETER>I_DCOUN</PARAMETER>
        <KIND>P</KIND>
        <STEXT>E Mutabakat Belge Sayısı</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>PAGEREQUEST</PARAMETER>
+       <PARAMETER>I_PAGEREQUEST</PARAMETER>
        <KIND>P</KIND>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>EXBUDAT</PARAMETER>
-       <KIND>P</KIND>
-       <STEXT>Karakter alanı uzunluğu 10</STEXT>
-      </RSFDO>
-      <RSFDO>
-       <PARAMETER>EXBUDAT2</PARAMETER>
+       <PARAMETER>I_EXBUDAT</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Karakter alanı uzunluğu 10</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>EXWAERS</PARAMETER>
+       <PARAMETER>I_EXBUDAT2</PARAMETER>
+       <KIND>P</KIND>
+       <STEXT>Karakter alanı uzunluğu 10</STEXT>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>I_EXWAERS</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Para birimi anahtarı</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>RPLYN</PARAMETER>
+       <PARAMETER>I_RPLYN</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Yanıtlayan Adı Soyadı</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>LV_IPADR</PARAMETER>
+       <PARAMETER>IV_IPADR</PARAMETER>
        <KIND>P</KIND>
        <STEXT>IP address connected application</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>FIELDS</PARAMETER>
+       <PARAMETER>I_FIELDS</PARAMETER>
        <KIND>P</KIND>
        <STEXT>HTTP Framework (iHTTP) Table Name/Value Pairs</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>REMOTE_IP</PARAMETER>
+       <PARAMETER>I_REMOTE_IP</PARAMETER>
        <KIND>P</KIND>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>LV_CLIENT_IP</PARAMETER>
+       <PARAMETER>IV_CLIENT_IP</PARAMETER>
        <KIND>P</KIND>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>LV_UNAME</PARAMETER>
+       <PARAMETER>IV_UNAME</PARAMETER>
        <KIND>P</KIND>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>LT_FIELDS</PARAMETER>
+       <PARAMETER>IT_FIELDS</PARAMETER>
        <KIND>P</KIND>
        <STEXT>HTTP Framework (iHTTP) Table Name/Value Pairs</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>NETWR</PARAMETER>
+       <PARAMETER>E_NETWR</PARAMETER>
        <KIND>P</KIND>
        <STEXT>20 karakter</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>WAERS</PARAMETER>
+       <PARAMETER>E_WAERS</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Para birimi anahtarı</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>RESPONSEAJAX</PARAMETER>
+       <PARAMETER>E_RESPONSEAJAX</PARAMETER>
        <KIND>P</KIND>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>MINFO</PARAMETER>
+       <PARAMETER>E_MINFO</PARAMETER>
        <KIND>P</KIND>
        <STEXT>E Mutabakat Mutabakat Bilgileri Tablo Yapısı</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>INVDTL</PARAMETER>
-       <KIND>P</KIND>
-       <STEXT>E Mutabakat Cari Detay Yapısı</STEXT>
-      </RSFDO>
-      <RSFDO>
-       <PARAMETER>SUBRC</PARAMETER>
+       <PARAMETER>E_SUBRC</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Dönüş kodu için alt programlar</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>INVDTLBF</PARAMETER>
+       <PARAMETER>E_INVDTLBF</PARAMETER>
        <KIND>P</KIND>
        <STEXT>E Mutabakat Cari Detay Yapısı</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>S_ACCDTL</PARAMETER>
+       <PARAMETER>E_ACCDTL</PARAMETER>
        <KIND>P</KIND>
        <STEXT>E Mutabakat Onay Ekranı Cari Mutabakat Cari Detay Bl. Yapısı</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>SIRKOD</PARAMETER>
+       <PARAMETER>E_SIRKOD</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Şirket kodu</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>MUSKOD</PARAMETER>
+       <PARAMETER>E_MUSKOD</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Müşteri numarası</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>SATKOD</PARAMETER>
+       <PARAMETER>E_SATKOD</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Satıcının hesap numarası</STEXT>
       </RSFDO>
@@ -979,55 +931,55 @@
      <SHORT_TEXT>a006 OnRequest</SHORT_TEXT>
      <IMPORT>
       <RSIMP>
-       <PARAMETER>FORMN</PARAMETER>
+       <PARAMETER>I_FORMN</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>ZEM_DE_001</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>GUUID</PARAMETER>
+       <PARAMETER>I_GUUID</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>SYSUUID_C</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>PARNR</PARAMETER>
+       <PARAMETER>I_PARNR</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>PARNR</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>SEQNO</PARAMETER>
+       <PARAMETER>I_SEQNO</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>SEQNO</TYP>
       </RSIMP>
      </IMPORT>
      <EXPORT>
       <RSEXP>
-       <PARAMETER>T_ATTACH2</PARAMETER>
+       <PARAMETER>E_ATTACH2</PARAMETER>
        <TYP>ZEM_TT024</TYP>
       </RSEXP>
      </EXPORT>
      <DOCUMENTATION>
       <RSFDO>
-       <PARAMETER>FORMN</PARAMETER>
+       <PARAMETER>I_FORMN</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Mutabakat Form Numarası</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>GUUID</PARAMETER>
+       <PARAMETER>I_GUUID</PARAMETER>
        <KIND>P</KIND>
        <STEXT>UUID in character form</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>PARNR</PARAMETER>
+       <PARAMETER>I_PARNR</PARAMETER>
        <KIND>P</KIND>
        <STEXT>İlgili kişi numarası</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>SEQNO</PARAMETER>
+       <PARAMETER>I_SEQNO</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Sıra numarası</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>T_ATTACH2</PARAMETER>
+       <PARAMETER>E_ATTACH2</PARAMETER>
        <KIND>P</KIND>
        <STEXT>E Mutabakat Mutabık Olmama Durumu Tablo Yapısı</STEXT>
       </RSFDO>
@@ -1044,39 +996,39 @@
        <TYP>CHAR1</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>FORMN</PARAMETER>
+       <PARAMETER>I_FORMN</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>ZEM_DE_001</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>SEQNO</PARAMETER>
+       <PARAMETER>I_SEQNO</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>SEQNO</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>PARNR</PARAMETER>
+       <PARAMETER>I_PARNR</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>PARNR</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>FGUID</PARAMETER>
+       <PARAMETER>I_FGUID</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>GUID_32</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>T_ATTACH</PARAMETER>
+       <PARAMETER>I_ATTACH</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>ZEM_TT024</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>LV_TYPE</PARAMETER>
+       <PARAMETER>I_TYPE</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>CHAR100</TYP>
       </RSIMP>
      </IMPORT>
      <EXPORT>
       <RSEXP>
-       <PARAMETER>T_ATTACH2</PARAMETER>
+       <PARAMETER>E_ATTACH2</PARAMETER>
        <TYP>ZEM_TT024</TYP>
       </RSEXP>
       <RSEXP>
@@ -1091,37 +1043,37 @@
        <STEXT>Operation</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>FORMN</PARAMETER>
+       <PARAMETER>I_FORMN</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Mutabakat Form Numarası</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>SEQNO</PARAMETER>
+       <PARAMETER>I_SEQNO</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Sıra numarası</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>PARNR</PARAMETER>
+       <PARAMETER>I_PARNR</PARAMETER>
        <KIND>P</KIND>
        <STEXT>İlgili kişi numarası</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>FGUID</PARAMETER>
+       <PARAMETER>I_FGUID</PARAMETER>
        <KIND>P</KIND>
        <STEXT>GUID in &apos;CHAR&apos; Format in Uppercase</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>T_ATTACH</PARAMETER>
+       <PARAMETER>I_ATTACH</PARAMETER>
        <KIND>P</KIND>
        <STEXT>E Mutabakat Mutabık Olmama Durumu Tablo Yapısı</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>LV_TYPE</PARAMETER>
+       <PARAMETER>I_TYPE</PARAMETER>
        <KIND>P</KIND>
        <STEXT>100 karakter</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>T_ATTACH2</PARAMETER>
+       <PARAMETER>E_ATTACH2</PARAMETER>
        <KIND>P</KIND>
        <STEXT>E Mutabakat Mutabık Olmama Durumu Tablo Yapısı</STEXT>
       </RSFDO>
@@ -1138,45 +1090,45 @@
      <SHORT_TEXT>a007 OnRequest</SHORT_TEXT>
      <IMPORT>
       <RSIMP>
-       <PARAMETER>FORMN</PARAMETER>
+       <PARAMETER>I_FORMN</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>ZEM_DE_001</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>SEQNO</PARAMETER>
+       <PARAMETER>I_SEQNO</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>SEQNO</TYP>
       </RSIMP>
       <RSIMP>
-       <PARAMETER>PARNR</PARAMETER>
+       <PARAMETER>I_PARNR</PARAMETER>
        <OPTIONAL>X</OPTIONAL>
        <TYP>PARNR</TYP>
       </RSIMP>
      </IMPORT>
      <EXPORT>
       <RSEXP>
-       <PARAMETER>T_ATTACH</PARAMETER>
+       <PARAMETER>E_ATTACH</PARAMETER>
        <TYP>ZEM_TT024</TYP>
       </RSEXP>
      </EXPORT>
      <DOCUMENTATION>
       <RSFDO>
-       <PARAMETER>FORMN</PARAMETER>
+       <PARAMETER>I_FORMN</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Mutabakat Form Numarası</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>SEQNO</PARAMETER>
+       <PARAMETER>I_SEQNO</PARAMETER>
        <KIND>P</KIND>
        <STEXT>Sıra numarası</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>PARNR</PARAMETER>
+       <PARAMETER>I_PARNR</PARAMETER>
        <KIND>P</KIND>
        <STEXT>İlgili kişi numarası</STEXT>
       </RSFDO>
       <RSFDO>
-       <PARAMETER>T_ATTACH</PARAMETER>
+       <PARAMETER>E_ATTACH</PARAMETER>
        <KIND>P</KIND>
        <STEXT>E Mutabakat Mutabık Olmama Durumu Tablo Yapısı</STEXT>
       </RSFDO>
@@ -1196,7 +1148,6 @@
       <RSFDO>
        <PARAMETER>T_ATTACH</PARAMETER>
        <KIND>P</KIND>
-       <STEXT>E Mutabakat Mutabık Olmama Durumu Tablo Yapısı</STEXT>
       </RSFDO>
      </DOCUMENTATION>
     </item>

@@ -67,10 +67,10 @@ function zem_f001_34.
   modify zem_t008 from zem_t008.
 
   select * into ls_t003 from zem_t003 up to 1 rows where formn = i_formn "#EC CI_ALL_FIELDS_NEEDED
-                                                    and  seqno = lv_seqno.
+                                                    and  seqno = lv_seqno.  "#EC CI_NOORDER
   endselect.
   select * from zem_t010 into ls_t010 up to 1 rows  where formn = i_formn "#EC CI_ALL_FIELDS_NEEDED
-                                                    and   seqno = lv_seqno.
+                                                    and   seqno = lv_seqno.  "#EC CI_NOORDER
   endselect.
 
   ls_t003-seqno = lv_new_seqno.

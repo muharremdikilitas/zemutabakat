@@ -2,63 +2,74 @@ function zem_f002_02 .
 *"----------------------------------------------------------------------
 *"*"Local Interface:
 *"  IMPORTING
-*"     VALUE(FORMN) TYPE  ZEM_DE_001 OPTIONAL
-*"     VALUE(GUID) TYPE  SYSUUID_C OPTIONAL
-*"     VALUE(LOGINID) TYPE  SYSUUID_C OPTIONAL
-*"     VALUE(PARNR) TYPE  PARNR OPTIONAL
-*"     VALUE(SEQNO) TYPE  SEQNO OPTIONAL
-*"     VALUE(ERRORHANDLER) TYPE  STRING OPTIONAL
-*"     VALUE(REMOTE_IP) TYPE  STRING OPTIONAL
-*"     VALUE(LV_CLIENT_IP) TYPE  STRING OPTIONAL
-*"     VALUE(LV_IPADR) TYPE  IPADDRESS OPTIONAL
+*"     VALUE(I_FORMN) TYPE  ZEM_DE_001 OPTIONAL
+*"     VALUE(I_GUID) TYPE  SYSUUID_C OPTIONAL
+*"     VALUE(I_LOGINID) TYPE  SYSUUID_C OPTIONAL
+*"     VALUE(I_PARNR) TYPE  PARNR OPTIONAL
+*"     VALUE(I_SEQNO) TYPE  SEQNO OPTIONAL
+*"     VALUE(I_ERRORHANDLER) TYPE  STRING OPTIONAL
+*"     VALUE(I_REMOTE_IP) TYPE  STRING OPTIONAL
+*"     VALUE(IV_CLIENT_IP) TYPE  STRING OPTIONAL
+*"     VALUE(IV_IPADR) TYPE  IPADDRESS OPTIONAL
 *"     VALUE(I_FORM_PDF) TYPE  CHAR1 OPTIONAL
 *"  EXPORTING
-*"     VALUE(NAVIGATION) TYPE  STRING
-*"     VALUE(S_REQUIRED) TYPE  ZEM_S043
+*"     VALUE(E_NAVIGATION) TYPE  STRING
+*"     VALUE(E_REQUIRED) TYPE  ZEM_S043
 *"     VALUE(E_CHANGE) TYPE  ZEM_TT045
-*"     VALUE(RAPTAR) TYPE  CHAR10
-*"     VALUE(KDAT1) TYPE  CHAR10
-*"     VALUE(CHKTX) TYPE  TEXT255
-*"     VALUE(T_TOPLAM) TYPE  ZEM_TT032
-*"     VALUE(ACCNO) TYPE  ZEM_DE_005
-*"     VALUE(EXTRC) TYPE  XFELD
-*"     VALUE(EXTRX) TYPE  XFELD
-*"     VALUE(WEBSITE) TYPE  ZEM_DE_024
-*"     VALUE(NAME1) TYPE  TEXT255
-*"     VALUE(ADRESS) TYPE  TEXT255
-*"     VALUE(STCD1) TYPE  STCD1
-*"     VALUE(LV_LAND1) TYPE  LAND1
-*"     VALUE(SPRAS) TYPE  LANGU
-*"     VALUE(RECDT) TYPE  ZEM_TT018
-*"     VALUE(RECDT3) TYPE  ZEM_TT018
-*"     VALUE(RECDT2) TYPE  ZEM_TT018
-*"     VALUE(RECEIVERINFO) TYPE  ZEM_S009
-*"     VALUE(SENDERINFO) TYPE  ZEM_S008
-*"     VALUE(MINFO) TYPE  ZEM_S010
-*"     VALUE(SUBRC) TYPE  SY-SUBRC
-*"     VALUE(COUNT) TYPE  INT4
-*"     VALUE(LS_T005) TYPE  ZEM_T005
-*"     VALUE(SPIMG) TYPE  ZEM_DE_008
-*"     VALUE(LOGO) TYPE  ZEM_DE_008
-*"     VALUE(DARKLOGO) TYPE  ZEM_DE_008
-*"     VALUE(EKXWR) TYPE  ZEM_T010-EKXWR
-*"     VALUE(ATTVIEW) TYPE  CHAR1
-*"     VALUE(REJECT) TYPE  CHAR1
+*"     VALUE(E_RAPTAR) TYPE  CHAR10
+*"     VALUE(E_KDAT1) TYPE  CHAR10
+*"     VALUE(E_CHKTX) TYPE  TEXT255
+*"     VALUE(E_TOPLAM) TYPE  ZEM_TT032
+*"     VALUE(E_ACCNO) TYPE  ZEM_DE_005
+*"     VALUE(E_EXTRC) TYPE  XFELD
+*"     VALUE(E_EXTRX) TYPE  XFELD
+*"     VALUE(E_WEBSITE) TYPE  ZEM_DE_024
+*"     VALUE(E_NAME1) TYPE  TEXT255
+*"     VALUE(E_ADRESS) TYPE  TEXT255
+*"     VALUE(E_STCD1) TYPE  STCD1
+*"     VALUE(EV_LAND1) TYPE  LAND1
+*"     VALUE(E_SPRAS) TYPE  LANGU
+*"     VALUE(E_RECDT) TYPE  ZEM_TT018
+*"     VALUE(E_RECDT3) TYPE  ZEM_TT018
+*"     VALUE(E_RECDT2) TYPE  ZEM_TT018
+*"     VALUE(E_RECEIVERINFO) TYPE  ZEM_S009
+*"     VALUE(E_SENDERINFO) TYPE  ZEM_S008
+*"     VALUE(E_MINFO) TYPE  ZEM_S010
+*"     VALUE(E_SUBRC) TYPE  SY-SUBRC
+*"     VALUE(E_COUNT) TYPE  INT4
+*"     VALUE(E_LS_T005) TYPE  ZEM_T005
+*"     VALUE(E_SPIMG) TYPE  ZEM_DE_008
+*"     VALUE(E_LOGO) TYPE  ZEM_DE_008
+*"     VALUE(E_DARKLOGO) TYPE  ZEM_DE_008
+*"     VALUE(E_EKXWR) TYPE  ZEM_T010-EKXWR
+*"     VALUE(E_ATTVIEW) TYPE  CHAR1
+*"     VALUE(E_REJECT) TYPE  CHAR1
 *"     VALUE(E_BKYBS) TYPE  CHAR1
 *"     VALUE(E_BKYBS_T) TYPE  ZEM_TT044
-*"     VALUE(I_ONAYZI) TYPE  STRING
+*"     VALUE(E_ONAYZI) TYPE  STRING
 *"     VALUE(E_EKSTRE_EKRAN) TYPE  ZEM_T031
 *"     VALUE(E_CARIEKRAN) TYPE  ZEM_T032
 *"     VALUE(E_CARITUTAR) TYPE  CHAR1
-*"     VALUE(FILES) TYPE  ZEM_TT050
+*"     VALUE(E_FILES) TYPE  ZEM_TT050
 *"     VALUE(E_IMZA) TYPE  CHAR1
-*"     VALUE(E_UPB) TYPE  waers
+*"     VALUE(E_UPB) TYPE  WAERS
 *"     VALUE(E_FORMAT) TYPE  ZEM_DE_201
-*"     VALUE(RECDT4) TYPE  ZEM_TT018
+*"     VALUE(E_RECDT4) TYPE  ZEM_TT018
 *"----------------------------------------------------------------------
 
+
+  TYPES: BEGIN OF ty_address,
+         city1      TYPE string,
+         city2      TYPE string,
+         name1      TYPE string,
+         name2      TYPE string,
+         name3      TYPE string,
+         name4      TYPE string,
+         post_code1 TYPE string,
+       END OF ty_address.
+
   data : "ls_t001         type zem_t001,
-    lv_spras        type c length 2 value 'TR',
+    lv_spras        type langu value 'T',
     lv_accno        type zem_de_005,
     " ls_attachcount     type i,
     ls_satir        type zem_s047,
@@ -79,15 +90,7 @@ function zem_f002_02 .
     "         lv_responsejson    type string,
     lv_bukrs        type bukrs,
     lv_adrnr        type adrnr,
-    begin of ls_adrc,
-      city1      type c length 40,
-      city2      type c length 40,
-      name1      type c length 40,
-      name2      type c length 40,
-      name3      type c length 40,
-      name4      type c length 40,
-      post_code1 type c length 10,
-    end of ls_adrc,
+    ls_adrc         type ty_address,
     "         ls_adr2         type adr2,
     "         ls_adr3         type adr3,
     "         lv_wblnk        type zem_de_024,
@@ -119,23 +122,23 @@ function zem_f002_02 .
   select
     ekxwr
 statu
-     from zem_t010 into corresponding fields of ls_t010 up to 1 rows where formn = formn and seqno = seqno.
+     from zem_t010 into corresponding fields of ls_t010 up to 1 rows where formn = i_formn and seqno = i_seqno.  "#EC CI_NOORDER
   endselect.
 
-  ekxwr = ls_t010-ekxwr .
-  translate ekxwr to upper  case .
+  e_ekxwr = ls_t010-ekxwr .
+  translate e_ekxwr to upper  case .
 
   if  ls_t010-statu = '6' and i_form_pdf is initial.
-    navigation = 'a004.htm?errorhandler=statu' . exit .
+    e_navigation = 'a004.htm?errorhandler=statu' . exit .
   endif.
 
   if i_form_pdf is initial.
     call function 'ZEM_F001_23'
       exporting
-        i_formn = formn
-        i_guuid = guid
-        i_parnr = parnr
-        i_seqno = seqno
+        i_formn = i_formn
+        i_guuid = i_guid
+        i_parnr = i_parnr
+        i_seqno = i_seqno
       importing
         e_subrc = lv_subrc.
 
@@ -154,13 +157,13 @@ statu
            kdat1
            budat
            mtype
-           not1  from zem_t003 up to 1 rows  into corresponding fields of ls_info where formn eq formn
-                                                                                    and seqno eq seqno.
+           not1  from zem_t003 up to 1 rows  into corresponding fields of ls_info where formn eq i_formn
+                                                                                    and seqno eq i_seqno.  "#EC CI_NOORDER
     endselect.
 
 
 
-    select currency from i_companycode into e_upb up to 1 rows where companycode = ls_info-bukrs.
+    select currency from i_companycode into @e_upb up to 1 rows where companycode = @ls_info-bukrs.  "#EC CI_NOORDER
     endselect.
 
     if e_upb is initial.
@@ -175,43 +178,43 @@ statu
     if ls_info-mtype = '01' or ls_info-mtype = '02'  and i_form_pdf is initial .
 
       select * from zem_t031 up to 1 rows into e_ekstre_ekran where bukrs = ls_info-bukrs and mtype = ls_info-mtype. "#EC CI_ALL_FIELDS_NEEDED
-      endselect.
+      endselect.  "#EC CI_NOORDER
 
       select * from zem_t032 up to 1 rows into e_cariekran    where bukrs = ls_info-bukrs and mtype = ls_info-mtype. "#EC CI_ALL_FIELDS_NEEDED
-      endselect.
+      endselect.  "#EC CI_NOORDER
 
     endif.
 
 
-    select zfrmt from zem_t039 into e_format where bukrs = ls_info-bukrs and mtype = ls_info-mtype.
+    select zfrmt from zem_t039 into e_format where bukrs = ls_info-bukrs and mtype = ls_info-mtype.  "#EC CI_NOORDER
     endselect.
 
 
     data : ls_params type zem_t005,
            ls_t008   type zem_t008.
 
-    select * from zem_t005 up to 1 rows into ls_params where bukrs eq ls_info-bukrs.endselect.
+    select * from zem_t005 up to 1 rows into ls_params where bukrs eq ls_info-bukrs.endselect.    "#EC CI_ALL_FIELDS_NEEDED
 
-    if ls_params-login eq 'X'.
-      select  lgnid lgend from zem_t008 up to 1 rows into corresponding fields of ls_t008 where formn eq formn.endselect.
-      if ls_t008-lgnid ne loginid or loginid is initial or sy-datum gt ls_t008-lgend.
-        navigation = 'a004.htm?errorhandler=nopassword' . exit .
+    if ls_params-login eq 'X'.  "#EC CI_NOORDER
+      select  lgnid lgend from zem_t008 up to 1 rows into corresponding fields of ls_t008 where formn eq i_formn.endselect.  "#EC CI_NOORDER
+      if ls_t008-lgnid ne i_loginid or i_loginid is initial or sy-datum gt ls_t008-lgend.
+        e_navigation = 'a004.htm?errorhandler=nopassword' . exit .
       endif.
     endif.
 
     if ( ls_info-mtype eq '03' or ls_info-mtype eq '04' ) and ( ls_params-rejrq eq '3' or ls_params-rejrq eq '1' ). " BA/BS Mutabakatı
-      s_required-reason = 'X'.
+      e_required-reason = 'X'.
     elseif ( ls_info-mtype eq '01' or ls_info-mtype eq '02' ) and ( ls_params-rejrq eq '3' or ls_params-rejrq eq '2' ). " Cari Mutabakat
-      s_required-reason = 'X'.
+      e_required-reason = 'X'.
     else.
-      s_required-reason = '' .
+      e_required-reason = '' .
     endif.
 
 
     if ls_params-repln = 'X'.
-      s_required-repliedby = 'X'. "SAPECC-454 cbastaci
+      e_required-repliedby = 'X'. "SAPECC-454 cbastaci
     else.
-      s_required-repliedby = space.
+      e_required-repliedby = space.
     endif.
 
 
@@ -225,7 +228,7 @@ statu
 
       split ls_info-not1  at '|'  into table lt_split.
       if lt_split is not initial.
-        loop at lt_split into ls_split.
+        loop at lt_split into ls_split.  "#EC CI_NESTED
           split ls_split at '+' into ls_satir-netwr ls_satir-waers.
           append ls_satir to e_bkybs_t.
         endloop.
@@ -234,13 +237,13 @@ statu
     endif.
 
 
-    move ls_info-budat to raptar." Extre detaylarında rapor tarihini belirliyoruz.
+    move ls_info-budat to e_raptar." Extre detaylarında rapor tarihini belirliyoruz.
     if ls_info-kdat1+0(1) ne '0'.
-      concatenate ls_info-kdat1+6(2) '.' ls_info-kdat1+4(2) '.' ls_info-kdat1+0(4) into kdat1. " Extre detaylarında rapor başlangıç tarihini belirliyoruz.
+      concatenate ls_info-kdat1+6(2) '.' ls_info-kdat1+4(2) '.' ls_info-kdat1+0(4) into e_kdat1. " Extre detaylarında rapor başlangıç tarihini belirliyoruz.
     endif.
 
     select  mandt into sy-mandt from zem_t005 up to 1 rows where bukrs eq ls_info-bukrs and chemn eq 'X'. "#EC WRITE_OK
-    endselect.
+    endselect.  "#EC CI_NOORDER
 
     if sy-subrc eq 0.
 
@@ -254,9 +257,9 @@ statu
             i_kunnr  = ls_info-accno
             i_begda  = lv_begda
           importing
-            e_text   = chktx
+            e_text   = e_chktx
           tables
-            t_toplam = t_toplam.
+            t_toplam = e_toplam.
 
       elseif ls_info-mtype eq '02'.
 
@@ -266,9 +269,9 @@ statu
             i_lifnr  = ls_info-accno
             i_begda  = lv_begda
           importing
-            e_text   = chktx
+            e_text   = e_chktx
           tables
-            t_toplam = t_toplam.
+            t_toplam = e_toplam.
 
       endif.
 
@@ -278,31 +281,31 @@ statu
     if ls_info-mstat eq '1' and i_form_pdf is initial.
       update zem_t003
          set mstat = '7'
-       where formn eq formn
-         and seqno eq seqno.
+       where formn eq i_formn
+         and seqno eq i_seqno.
 
       update zem_t010
          set statu = '7'
              appdt = sy-datum
              appuz = sy-uzeit
-       where formn eq formn
-         and seqno eq seqno
-         and parnr eq parnr.
+       where formn eq i_formn
+         and seqno eq i_seqno
+         and parnr eq i_parnr.
 
     endif.
 
     if ls_info-mstat eq '1'  or ls_info-mstat eq '7'.
       """"       mutabakat gorontelenme log işlem kısmı başlangıc sarslan
 
-      select * from zem_t010_display into ls_t010_display up to 1 rows where formn eq formn and seqno eq seqno  and parnr eq parnr  order by proc_seqno descending.endselect. "#EC CI_ALL_FIELDS_NEEDED
+      select * from zem_t010_display into ls_t010_display up to 1 rows where formn eq i_formn and seqno eq i_seqno  and parnr eq i_parnr  order by proc_seqno descending.endselect. "#EC CI_ALL_FIELDS_NEEDED
       if sy-subrc ne 0.
 
-        move :   formn     to ls_t010_display-formn,
-                 seqno     to ls_t010_display-seqno,
-                 parnr     to ls_t010_display-parnr,
+        move :   i_formn     to ls_t010_display-formn,
+                 i_seqno     to ls_t010_display-seqno,
+                 i_parnr     to ls_t010_display-parnr,
                  sy-datum  to ls_t010_display-appdt,
                  sy-uzeit  to ls_t010_display-appuz,
-                 lv_ipadr  to ls_t010_display-ipadr,
+                 iv_ipadr  to ls_t010_display-ipadr,
                  '001'     to ls_t010_display-proc_seqno.
       else.
         ls_t010_display-proc_seqno = ls_t010_display-proc_seqno + 1 .
@@ -311,7 +314,7 @@ statu
 
         move :   sy-datum  to ls_t010_display-appdt,
                  sy-uzeit  to ls_t010_display-appuz,
-                 lv_ipadr  to ls_t010_display-ipadr.
+                 iv_ipadr  to ls_t010_display-ipadr.
 
       endif.
       modify zem_t010_display from  ls_t010_display.
@@ -319,57 +322,77 @@ statu
 
     endif.
     move ls_info-accno to lv_accno.
-    move ls_info-accno to accno.
+    move ls_info-accno to e_accno.
     move ls_info-bukrs to lv_bukrs.
 
-    clear lv_adrnr.
-    select wblnk extrx extrc from zem_t005 up to 1 rows into (website,extrx,extrc) where bukrs eq lv_bukrs.endselect.
+SELECT SINGLE
+       AddressID
+  FROM I_CompanyCode
+  WHERE CompanyCode = @lv_bukrs
+  INTO @lv_adrnr.
+    select wblnk extrx extrc from zem_t005 up to 1 rows into (e_website,e_extrx,e_extrc) where bukrs eq lv_bukrs.endselect.  "#EC CI_NOORDER
 
 
-    clear ls_adrc.
+SELECT SINGLE
+       CityName             AS city1,
+       District             AS city2,
+       BusinessPartnerName1 AS name1,
+       BusinessPartnerName2 AS name2,
+       BusinessPartnerName3 AS name3,
+       BusinessPartnerName4 AS name4,
+       PostalCode           AS post_code1
+  FROM i_address
+  WHERE AddressID = @lv_adrnr
+  INTO CORRESPONDING FIELDS OF @ls_adrc.
+
 *    select * from adr2 up to 1 rows into corresponding fields of ls_adr2 where addrnumber eq lv_adrnr.  endselect. "#EC CI_ALL_FIELDS_NEEDED
 *    select * from adr3 up to 1 rows into corresponding fields of ls_adr3 where addrnumber eq lv_adrnr.  endselect. "#EC CI_ALL_FIELDS_NEEDED
-    concatenate ls_adrc-name1 ls_adrc-name2 into name1  separated by space.
-    concatenate ls_adrc-name3 ls_adrc-name4 ls_adrc-city2 ls_adrc-post_code1 ls_adrc-city1 into adress separated by space.
+    concatenate ls_adrc-name1 ls_adrc-name2 into e_name1  separated by space.
+    concatenate ls_adrc-name3 ls_adrc-name4 ls_adrc-city2 ls_adrc-post_code1 ls_adrc-city1 into e_adress separated by space.
 
 
 
-    clear : stcd1,lv_land1.
-    if ls_info-mtype = '01' or ls_info-mtype = '06'.
-      select single taxnumber1,
-                    country
-        from i_customer
-        where customer eq @lv_accno
-        into (@stcd1, @lv_land1).
-    elseif ls_info-mtype = '02'  or ls_info-mtype = '07'.
-      select single taxnumber1,
-                    country
-        from i_supplier
-        where supplier eq @lv_accno
-        into (@stcd1, @lv_land1).
-    else.
-      select single taxnumber1
-        from i_customer
-        where customer eq @lv_accno
-        into @stcd1.
-      if stcd1 is initial.
-        select single taxnumber1
-          from i_supplier
-          where supplier eq @lv_accno
-          into @stcd1.
-      endif.
+ CLEAR: e_stcd1, ev_land1.
 
-      select single country
-        from i_customer
-        where customer eq @lv_accno
-        into @lv_land1.
-      if lv_land1 is initial.
-        select single country
-          from i_supplier
-          where supplier eq @lv_accno
-          into @lv_land1.
-      endif.
-    endif.
+IF ls_info-mtype = '01' OR ls_info-mtype = '06'.
+
+  SELECT SINGLE
+         TaxNumber1,
+         Country
+    FROM I_Customer
+    WHERE Customer = @lv_accno
+    INTO (@e_stcd1, @ev_land1).
+
+ELSEIF ls_info-mtype = '02' OR ls_info-mtype = '07'.
+
+  SELECT SINGLE
+         TaxNumber1,
+         Country
+    FROM I_Supplier
+    WHERE Supplier = @lv_accno
+    INTO (@e_stcd1, @ev_land1).
+
+ELSE.
+
+  SELECT SINGLE
+         TaxNumber1,
+         Country
+    FROM I_Customer
+    WHERE Customer = @lv_accno
+    INTO (@e_stcd1, @ev_land1).
+
+  IF e_stcd1 IS INITIAL AND ev_land1 IS INITIAL.
+
+    SELECT SINGLE
+           TaxNumber1,
+           Country
+      FROM I_Supplier
+      WHERE Supplier = @lv_accno
+      INTO (@e_stcd1, @ev_land1).
+
+  ENDIF.
+
+ENDIF.
 
 
 
@@ -379,16 +402,16 @@ statu
 
     select * from zem_t500 into ls_t500 up to 1 rows where bukrs eq ls_info-bukrs.endselect. "#EC CI_ALL_FIELDS_NEEDED
 
-    if ls_t500 is initial .
-      if lv_land1 is not initial.
-        if lv_land1 eq 'TR'.
+    if ls_t500 is initial .  "#EC CI_NOORDER
+      if ev_land1 is not initial.
+        if ev_land1 eq 'TR'.
           lv_spras = 'TR'.
         else.
           lv_spras = 'EN'.
         endif.
       endif.
     else.
-      if ls_t500-compn = lv_land1.
+      if ls_t500-compn = ev_land1.
         lv_spras = ls_t500-langu.
       else.
         lv_spras = ls_t500-other_langu.
@@ -400,79 +423,76 @@ statu
 
 
 ***********
-    spras = lv_spras.
+    e_spras = lv_spras.
     call function 'ZEM_F001_45'
       exporting
-        i_form = formn
-        i_lang = spras
+        i_form = i_formn
+        i_lang = e_spras
       importing
         e_list = e_change.
 
-    clear : recdt[] , recdt2[] , minfo , receiverinfo , senderinfo , subrc .
+    clear : e_recdt[] , e_recdt2[] , e_minfo , e_receiverinfo , e_senderinfo , e_subrc .
 
     call function 'ZEM_F001_07'
       exporting
-        i_formn        = formn
-        i_guuid        = guid
-        i_parnr        = parnr
-        i_seqno        = seqno
+        i_formn        = i_formn
+        i_guuid        = i_guid
+        i_parnr        = i_parnr
+        i_seqno        = i_seqno
         i_spras        = lv_spras
         i_bukrs        = lv_bukrs
         i_upb          = e_upb
         i_form_pdf     = i_form_pdf
       importing
-        e_subrc        = subrc
-        e_senderinfo   = senderinfo
-        e_receiverinfo = receiverinfo
-        e_minfo        = minfo
-        e_recdt        = recdt
-        e_recdt2       = recdt2
-        e_recdt3       = recdt3
-        e_recdt4       = recdt4.
+        e_subrc        = e_subrc
+        e_senderinfo   = e_senderinfo
+        e_receiverinfo = e_receiverinfo
+        e_minfo        = e_minfo
+        e_recdt        = e_recdt
+        e_recdt2       = e_recdt2
+        e_recdt3       = e_recdt3
+        e_recdt4       = e_recdt4.
 
 
-    describe table recdt lines count.
+    describe table e_recdt lines e_count.
 
 
     if i_form_pdf is initial .
-      if subrc eq 1 or subrc eq 3.
-        navigation = 'a004.htm?errorhandler=reconciliation' . exit .
-      elseif subrc eq 4.
+      if e_subrc eq 1 or e_subrc eq 3.
+        e_navigation = 'a004.htm?errorhandler=reconciliation' . exit .
+      elseif e_subrc eq 4.
 
-        navigation = 'a004.htm?errorhandler=oldseqno' . exit .
+        e_navigation = 'a004.htm?errorhandler=oldseqno' . exit .
       endif.
     endif.
 
 * Kaşe ve İmza
-    select * from zem_t005 up to 1 rows into corresponding fields of ls_t005 where bukrs eq lv_bukrs.endselect. "#EC CI_ALL_FIELDS_NEEDED
+    select * from zem_t005 up to 1 rows into corresponding fields of e_ls_t005 where bukrs eq lv_bukrs.endselect. "#EC CI_ALL_FIELDS_NEEDED
 
-    data : ls_t032  type  zem_t032.
-    select * from zem_t032 into ls_t032 up to 1 rows where tcurr = 'X' and bukrs = lv_bukrs and  mtype = minfo-mtype.endselect. "#EC CI_ALL_FIELDS_NEEDED
-    if ls_t032 is not initial .
-      clear : ls_t005-rejbc ,ls_t005-rejbv.
+    data : ls_t032  type  zem_t032.  "#EC CI_NOORDER
+    select * from zem_t032 into ls_t032 up to 1 rows where tcurr = 'X' and bukrs = lv_bukrs and  mtype = e_minfo-mtype.endselect. "#EC CI_ALL_FIELDS_NEEDED
+    if ls_t032 is not initial .  "#EC CI_NOORDER
+      clear : e_ls_t005-rejbc ,e_ls_t005-rejbv.
     endif.
-    e_caritutar = ls_t005-rejbc.
-    if minfo-mtype = '02'.
-      e_caritutar = ls_t005-rejbv.
+    e_caritutar = e_ls_t005-rejbc.
+    if e_minfo-mtype = '02'.
+      e_caritutar = e_ls_t005-rejbv.
     endif.
 
 
-    if ls_t005-dpref is not initial.
+    if e_ls_t005-dpref is not initial.
 
 *      ONYAZI
-      data: begin of lt_lines occurs 0,
-              tdformat type c length 2,
-              tdline   type c length 132,
-            end of lt_lines.
+      data lt_lines  type tlinetab with header line.
       call function 'READ_TEXT'
         exporting
           id       = 'ST'
           language = 'T'
-          name     = ls_t005-dpref
+          name     = e_ls_t005-dpref
           object   = 'TEXT'
         tables
           lines    = lt_lines.
-      clear : i_onayzi.
+      clear : e_onayzi.
 
       data : lv_add_chek      type c,
              lv_abap_chek     type c,
@@ -483,13 +503,13 @@ statu
       "             lv_add_control   type c value '0'. " bu abapsız metinlerin içeriye alınması
 
 
-      concatenate 'minfo-mtype_eq_' minfo-mtype into lv_control_mtype.
-      concatenate 'spras_eq_' spras  into lv_control_spras .
-      if spras ne 'T'.
-        concatenate 'spras_ne_' spras  into lv_control_spras .
+      concatenate 'minfo-mtype_eq_' e_minfo-mtype into lv_control_mtype.
+      concatenate 'spras_eq_' e_spras  into lv_control_spras .
+      if e_spras ne 'T'.
+        concatenate 'spras_ne_' e_spras  into lv_control_spras .
       endif.
 
-      loop at lt_lines .
+      loop at lt_lines .  "#EC CI_NESTED
 
 
         clear:  lv_add_chek.
@@ -545,10 +565,10 @@ statu
 *            ENDIF.
 
           if lt_lines-tdline eq '&name'.
-            lt_lines-tdline = receiverinfo-name1.
-            concatenate   i_onayzi  lt_lines-tdline into i_onayzi.
+            lt_lines-tdline = e_receiverinfo-name1.
+            concatenate   e_onayzi  lt_lines-tdline into e_onayzi.
           elseif   lt_lines-tdline ne 'abapend'.
-            concatenate   i_onayzi  lt_lines-tdline into i_onayzi.
+            concatenate   e_onayzi  lt_lines-tdline into e_onayzi.
           endif.
         endif.
 
@@ -557,58 +577,58 @@ statu
     endif.
 *      ONYAZI
 
-    move ls_t005-spimg to spimg.
-    if minfo-mtype = '02'. "satıcı ise ayrı yerden kaşe imza çekeceğim
-      move ls_t005-kpimg to spimg.
-      ls_t005-spimg = ls_t005-kpimg.
+    move e_ls_t005-spimg to e_spimg.
+    if e_minfo-mtype = '02'. "satıcı ise ayrı yerden kaşe imza çekeceğim
+      move e_ls_t005-kpimg to e_spimg.
+      e_ls_t005-spimg = e_ls_t005-kpimg.
     endif.
     "move ls_t005-blogo to logo.
     "move ls_t005-dlogo to darklogo.
 
-    reject = ''.
-    if ( ls_t005-rejec = 3 ) or
-       ( ls_t005-rejec = 2   and ( minfo-mtype <>  '03' and minfo-mtype <>  '04' and  minfo-mtype <>  '05') ) or
-       ( ls_t005-rejec = 1   and ( minfo-mtype <>  '01' and minfo-mtype <>  '02') ) .
-      reject = 'X'.
+    e_reject = ''.
+    if ( e_ls_t005-rejec = 3 ) or
+       ( e_ls_t005-rejec = 2   and ( e_minfo-mtype <>  '03' and e_minfo-mtype <>  '04' and  e_minfo-mtype <>  '05') ) or
+       ( e_ls_t005-rejec = 1   and ( e_minfo-mtype <>  '01' and e_minfo-mtype <>  '02') ) .
+      e_reject = 'X'.
     else.
-      reject =''.
+      e_reject =''.
     endif.
 
 
 
 *ek alan gorunumu.
 
-    if  ls_t005-aview = 0.
-      attview = ''.
-    elseif ls_t005-aview = 3.
-      attview = 'X'.
-    elseif ls_t005-aview = 2 and ( minfo-mtype =   '01' or minfo-mtype =   '02').
-      attview = 'X'.
-    elseif ls_t005-aview = 1 and ( minfo-mtype =   '03' or minfo-mtype =   '04' or   minfo-mtype =  '05').
-      attview = 'X'.
+    if  e_ls_t005-aview = 0.
+      e_attview = ''.
+    elseif e_ls_t005-aview = 3.
+      e_attview = 'X'.
+    elseif e_ls_t005-aview = 2 and ( e_minfo-mtype =   '01' or e_minfo-mtype =   '02').
+      e_attview = 'X'.
+    elseif e_ls_t005-aview = 1 and ( e_minfo-mtype =   '03' or e_minfo-mtype =   '04' or   e_minfo-mtype =  '05').
+      e_attview = 'X'.
     else.
-      attview = ''.
+      e_attview = ''.
     endif.
 
 *ek alan gozukmuyorsa zorunluluk kalkıyor
-    if attview is not initial.
+    if e_attview is not initial.
 
-      if ls_t005-obadf = 0 .
-        s_required-obadf = ''.
-      elseif ( ls_t005-obadf = 2 and ( minfo-mtype <>  '03' and minfo-mtype <>  '04' and  minfo-mtype <>  '05') ) or
-        ( ls_t005-obadf = 1 and ( minfo-mtype <>  '01' and minfo-mtype <>  '02') ) or ( ls_t005-obadf = 3 ).
-        s_required-obadf = attview = 'X'.
+      if e_ls_t005-obadf = 0 .
+        e_required-obadf = ''.
+      elseif ( e_ls_t005-obadf = 2 and ( e_minfo-mtype <>  '03' and e_minfo-mtype <>  '04' and  e_minfo-mtype <>  '05') ) or
+        ( e_ls_t005-obadf = 1 and ( e_minfo-mtype <>  '01' and e_minfo-mtype <>  '02') ) or ( e_ls_t005-obadf = 3 ).
+        e_required-obadf = e_attview = 'X'.
       else.
-        s_required-obadf = ''.
+        e_required-obadf = ''.
       endif.
 
     else.
-      s_required-obadf = ''.
+      e_required-obadf = ''.
     endif.
 
   else.
     if i_form_pdf is initial .
-      navigation = 'a004.htm?errorhandler=reconciliation' . exit .
+      e_navigation = 'a004.htm?errorhandler=reconciliation' . exit .
     endif.
 
   endif.
@@ -617,12 +637,12 @@ statu
 ****dosya kontrolu
 
   if i_form_pdf is initial .
-    if minfo-mstat eq 7 or  minfo-mstat eq 1.
-      delete from zem_t014 where formn = formn.
+    if e_minfo-mstat eq 7 or  e_minfo-mstat eq 1.
+      delete from zem_t014 where formn = i_formn.
     endif.
 
 ****dosya kontrolu
-    select * from zem_t014 into corresponding fields of table files where formn = formn. "#EC CI_ALL_FIELDS_NEEDED
-  endif.
+    select * from zem_t014 into corresponding fields of table e_files where formn = i_formn. "#EC CI_ALL_FIELDS_NEEDED
+  endif.  "#EC CI_NOORDER
 ****dosya kontrolu
 endfunction.

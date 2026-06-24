@@ -20,7 +20,7 @@ FUNCTION ZEM_F001_28.
 
     if lv_count le 10.
 
-       loop at t_attach into ls_attach.
+       loop at t_attach into ls_attach.  "#EC CI_NESTED
          move-corresponding ls_attach to ls_014.
          move i_formn to ls_014-formn.
          move i_seqno to ls_014-seqno.

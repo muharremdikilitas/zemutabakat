@@ -10,11 +10,11 @@ public section.
   class-methods CLASS_CONSTRUCTOR .
   methods CONSTRUCTOR
     importing
-      !IV_DATA type DATA .
+      !I_DATA type DATA .
   methods SERIALIZE .
   methods GET_DATA
     returning
-      value(RVAL) type STRING .
+      value(r_RVAL) type STRING .
 protected section.
 *"* protected components of class CL_TREX_JSON_SERIALIZER
 *"* do not include other source files here!!!
@@ -29,7 +29,7 @@ private section.
 
   methods RECURSE
     importing
-      !IV_DATA type DATA .
+      !I_DATA type DATA .
 ENDCLASS.
 
 
@@ -48,74 +48,74 @@ endmethod.
 
 
 method CONSTRUCTOR.
-  get reference of iv_data into me->data_ref .
+  get reference of i_data into me->data_ref .
 endmethod.
 
 
 method GET_DATA.
-  concatenate lines of me->fragments into rval .
+  concatenate lines of me->fragments into r_rval .
 endmethod.
 
 
 method RECURSE.
   data:
-    l_type  type c ,
-    l_comps type i ,
-    l_lines type i ,
-    l_index type i ,
-    l_value type string .
+    lv_type  type c ,
+    lv_comps type i ,
+    lv_lines type i ,
+    lv_index type i ,
+    lv_value type string .
   field-symbols:
     <itab> type any table ,
     <comp> type any .
 
-  describe field iv_data type l_type components l_comps .
+  describe field i_data type lv_type components lv_comps .
 
-  if l_type = cl_abap_typedescr=>typekind_table .
+  if lv_type = cl_abap_typedescr=>typekind_table .
 *   itab -> array
     append '[' to me->fragments .
-    assign iv_data to <itab> .
-    l_lines = lines( <itab> ) .
+    assign i_data to <itab> .
+    lv_lines = lines( <itab> ) .
     loop at <itab> assigning <comp> .
-      add 1 to l_index .
+      add 1 to lv_index .
       recurse( <comp> ) .
-      if l_index < l_lines .
+      if lv_index < lv_lines .
         append gv_comma to me->fragments .
       endif .
     endloop .
     append ']' to fragments .
   else .
-    if l_comps is initial .
+    if lv_comps is initial .
 *     field -> scalar
 *     todo: format
-      l_value = iv_data .
-      replace all occurrences of '\' in l_value with '\\' .
+      lv_value = i_data .
+      replace all occurrences of '\' in lv_value with '\\' .
 *      replace all occurrences of '''' in l_value with '\\''' .
 *      replace all occurrences of '"' in l_value with '''' .
-      replace all occurrences of '"' in l_value with '\"' .
+      replace all occurrences of '"' in lv_value with '\"' .
 *      replace all occurrences of '&' in l_value with '\&' .
-      replace all occurrences of cl_abap_char_utilities=>cr_lf in l_value with '\r\n' .
-      replace all occurrences of cl_abap_char_utilities=>newline in l_value with '\n' .
-      replace all occurrences of cl_abap_char_utilities=>horizontal_tab in l_value with '\t' .
-      replace all occurrences of cl_abap_char_utilities=>backspace in l_value with '\b' .
-      replace all occurrences of cl_abap_char_utilities=>form_feed in l_value with '\f' .
-      concatenate '"' l_value '"' into l_value .
-      append l_value to me->fragments .
+      replace all occurrences of cl_abap_char_utilities=>cr_lf in lv_value with '\r\n' .
+      replace all occurrences of cl_abap_char_utilities=>newline in lv_value with '\n' .
+      replace all occurrences of cl_abap_char_utilities=>horizontal_tab in lv_value with '\t' .
+      replace all occurrences of cl_abap_char_utilities=>backspace in lv_value with '\b' .
+      replace all occurrences of cl_abap_char_utilities=>form_feed in lv_value with '\f' .
+      concatenate '"' lv_value '"' into lv_value .
+      append lv_value to me->fragments .
     else .
 *     structure -> object
-      data l_typedescr type ref to cl_abap_structdescr .
+      data lv_typedescr type ref to cl_abap_structdescr .
       field-symbols <abapcomp> type abap_compdescr .
 
       append '{' to me->fragments .
-      l_typedescr ?= cl_abap_typedescr=>describe_by_data( iv_data ) .
-      loop at l_typedescr->components assigning <abapcomp> .
-        l_index = sy-tabix .
+      lv_typedescr ?= cl_abap_typedescr=>describe_by_data( i_data ) .
+      loop at lv_typedescr->components assigning <abapcomp> .
+        lv_index = sy-tabix .
 *        concatenate <abapcomp>-name gv_colon into l_value .
-        concatenate '"' <abapcomp>-name '"' gv_colon into l_value .
-        translate l_value to lower case .
-        append l_value to me->fragments .
-        assign component <abapcomp>-name of structure iv_data to <comp> .
+        concatenate '"' <abapcomp>-name '"' gv_colon into lv_value .
+        translate lv_value to lower case .
+        append lv_value to me->fragments .
+        assign component <abapcomp>-name of structure i_data to <comp> .
         recurse( <comp> ) .
-        if l_index < l_comps .
+        if lv_index < lv_comps .
           append gv_comma to me->fragments .
         endif .
       endloop .

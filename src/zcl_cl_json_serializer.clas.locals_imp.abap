@@ -9,7 +9,7 @@ class lcl_test implementation .
     clear serializer .
   endmethod .
   method test_scalar .
-    data l_value type string .
+    data lv_value type string .
 
     concatenate 'a''"&\'
       cl_abap_char_utilities=>newline
@@ -17,9 +17,9 @@ class lcl_test implementation .
       cl_abap_char_utilities=>horizontal_tab
       cl_abap_char_utilities=>backspace
       cl_abap_char_utilities=>form_feed
-      into l_value .
+      into lv_value .
 
-    create object serializer exporting iv_data = l_value .
+    create object serializer exporting i_data = lv_value .
     serializer->serialize( ) .
 
     result = serializer->get_data( ) .
@@ -29,12 +29,12 @@ class lcl_test implementation .
 
   endmethod .
   method test_struct .
-    data l_struct type t_struct .
+    data lv_struct type t_struct .
 
-    l_struct-c1 = 'comp1' .
-    l_struct-c2 = 'comp2' .
+    lv_struct-c1 = 'comp1' .
+    lv_struct-c2 = 'comp2' .
 
-    create object serializer exporting iv_data = l_struct .
+    create object serializer exporting i_data = lv_struct .
     serializer->serialize( ) .
 
     result = serializer->get_data( ) .
@@ -43,12 +43,12 @@ class lcl_test implementation .
         act = result ) .
   endmethod .
   method test_itab .
-    data l_itab type standard table of string .
+    data lv_itab type standard table of string .
 
-    append 'line1' to l_itab .
-    append 'line2' to l_itab .
+    append 'line1' to lv_itab .
+    append 'line2' to lv_itab .
 
-    create object serializer exporting iv_data = l_itab .
+    create object serializer exporting i_data = lv_itab .
     serializer->serialize( ) .
 
     result = serializer->get_data( ) .
@@ -58,31 +58,31 @@ class lcl_test implementation .
   endmethod .
   method test_deep .
     data:
-      begin of l_deep ,
+      begin of lv_deep ,
         itab1 type standard table of t_struct ,
         itab2 type standard table of t_struct ,
-      end of l_deep ,
-      l_row type t_struct .
+      end of lv_deep ,
+      lv_row type t_struct .
 
-    l_row-c1 = 'comp1' .
-    l_row-c2 = 'comp2' .
-    append l_row to l_deep-itab1 .
-    append l_row to l_deep-itab1 .
-    append l_row to l_deep-itab2 .
-    append l_row to l_deep-itab2 .
+    lv_row-c1 = 'comp1' .
+    lv_row-c2 = 'comp2' .
+    append lv_row to lv_deep-itab1 .
+    append lv_row to lv_deep-itab1 .
+    append lv_row to lv_deep-itab2 .
+    append lv_row to lv_deep-itab2 .
 
-    create object serializer exporting iv_data = l_deep .
+    create object serializer exporting i_data = lv_deep .
     serializer->serialize( ) .
 
     result = serializer->get_data( ) .
 
     constants c_exp_comp type string value '{c1: "comp1", c2: "comp2"}' .
-    data l_expected type string value
+    data lv_expected type string value
           '{itab1: [&comp, &comp], itab2: [&comp, &comp]}' .
-    replace all occurrences of '&comp' in l_expected with c_exp_comp .
+    replace all occurrences of '&comp' in lv_expected with c_exp_comp .
 
     assert_equals(
-        exp = l_expected
+        exp = lv_expected
         act = result ) .
   endmethod .
 endclass .

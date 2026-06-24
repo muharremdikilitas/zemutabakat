@@ -8,14 +8,6 @@
     <DISPLAY_NAME>ZEM_F002_04</DISPLAY_NAME>
     <STEXT>a006 OnRequest</STEXT>
    </HEAD>
-   <USOBX>
-    <USOBX>
-     <NAME>ZEM_F002_04</NAME>
-     <TYPE>RF</TYPE>
-     <OBJECT>S_RFC</OBJECT>
-     <OKFLAG>X</OKFLAG>
-    </USOBX>
-   </USOBX>
   </asx:values>
  </asx:abap>
 </abapGit>

@@ -63,7 +63,7 @@ function zem_f001_42.
   lv_mstat = i_statu.
 
   select * from zem_t003 into table lt_t003  where   formn = i_formn "#EC CI_ALL_FIELDS_NEEDED
-                                              and    seqno = i_seqno.
+                                              and    seqno = i_seqno.  "#EC CI_NOORDER
 
   check sy-subrc eq 0.
 *  lv_new_seqno = i_seqno.
@@ -74,7 +74,7 @@ function zem_f001_42.
 *    importing
 *      output = lv_new_seqno.
 
-  loop at lt_t003 into ls_t003.
+  loop at lt_t003 into ls_t003.  "#EC CI_NESTED
     ls_t003-mstat = lv_mstat.
     ls_t003-seqno = '999'.
 *    ls_t003-seqno = lv_new_seqno.

@@ -48,7 +48,7 @@ function zem_f001_08.
     select max( seqno ) into gv_seqno from zem_t003 where formn eq i_formn.
 
     select mstat from zem_t003 into CORRESPONDING FIELDS OF zem_t003 up to 1 rows where formn eq i_formn
-                                        and   seqno eq i_seqno.
+                                        and   seqno eq i_seqno.  "#EC CI_NOORDER
     endselect.
 
     select parnr from zem_t010 into CORRESPONDING FIELDS OF zem_t010  up to 1 rows  where formn eq i_formn

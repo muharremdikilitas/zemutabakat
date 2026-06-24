@@ -1,5 +1,5 @@
 *&---------------------------------------------------------------------*
-*&  include           zem_i900
+ " include zem_i900.
 *&---------------------------------------------------------------------*
 
 *&---------------------------------------------------------------------*
@@ -23,23 +23,23 @@
 *&---------------------------------------------------------------------*
 *&      form  user_exit_account_name
 *&---------------------------------------------------------------------*
-form user_exit_account_name using iv_type
-                            iv_accno
-                             changing cv_aname .
+form user_exit_account_name using i_type
+                            i_accno
+                             changing c_aname .
 
   data lv_str type string .
 
-  if iv_type is not INITIAL or iv_accno is NOT INITIAL.
+  if i_type is not INITIAL or i_accno is NOT INITIAL.
     endif.
 
-  lv_str = cv_aname .
+  lv_str = c_aname .
   call function 'ZEM_F001_48'
     exporting
       i_txt = lv_str
     importing
       e_txt = lv_str.
 
-  cv_aname = lv_str .
+  c_aname = lv_str .
 
 endform.                    " user_exit_before_update
 

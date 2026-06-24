@@ -7,13 +7,13 @@ public section.
 
   methods ADD_NEW_MAIL
     importing
-      !IS_MAIL_HEADER type ZEM_MAIL_S001
-      !IS_DOCUMENT_DATA type SODOCCHGI1
-      !IT_PACKING_LIST type SOPCKLSTI1_T
-      !IT_CONTENTS_TXT type SRM_T_SOLISTI1
-      !IT_RECEIVERS type SOMLRECI1_T
+      !I_MAIL_HEADER type ZEM_MAIL_S001
+      !I_DOCUMENT_DATA type SODOCCHGI1
+      !I_PACKING_LIST type SOPCKLSTI1_T
+      !I_CONTENTS_TXT type SRM_T_SOLISTI1
+      !I_RECEIVERS type SOMLRECI1_T
     exporting
-      value(EV_SUBRC) type SY-SUBRC
+      value(E_SUBRC) type SY-SUBRC
     exceptions
       INTERVAL_NOT_FOUND
       NUMBER_RANGE_NOT_INTERN
@@ -24,16 +24,16 @@ public section.
       BUFFER_OVERFLOW .
   methods CONTROL_MAILS
     importing
-      !IT_CHECK type ZEM_MAIL_TT002
-      !IV_WAIT type I optional
+      !I_CHECK type ZEM_MAIL_TT002
+      !I_WAIT type I optional
     exporting
-      !ET_CHECK type ZEM_MAIL_TT002 .
+      !E_CHECK type ZEM_MAIL_TT002 .
   methods SEND_MAILS
     importing
-      !IT_MAILS type ZEM_MAIL_TT002
-      !IV_WAIT type I optional
+      !I_MAILS type ZEM_MAIL_TT002
+      !I_WAIT type I optional
     exporting
-      !ET_MAILS type ZEM_MAIL_TT002 .
+      !E_MAILS type ZEM_MAIL_TT002 .
 protected section.
 private section.
 ENDCLASS.
@@ -146,9 +146,9 @@ return.
 
 
   method CONTROL_MAILS.
-    data: lcl_send type ref to zcl_mail_cl002.
+    data: lv_send type ref to zcl_mail_cl002.
 
-    create object lcl_send.
+    create object lv_send.
 
     types: BEGIN OF t_receivers_sel,
       PROCE_ID      Type ZEM_MAIL_DE003,
@@ -169,14 +169,14 @@ return.
 "          lv_max   type i,
           lv_wait  type i.
 
-    lv_wait = iv_wait.
+    lv_wait = i_wait.
 
     data: lt_overlap type table of zem_mail_t008.
 
-    lt_mails[] = it_check[].
+    lt_mails[] = i_check[].
 
 *Ardışık job'lar arası çakışma kontrolü
-    select *
+    select *    "#EC CI_NOWHERE
       from zem_mail_t008
       into table lt_overlap.
 
@@ -206,7 +206,7 @@ return.
     endloop.
 
 *Mail alıcılarının çekilmesi
-  if it_check is not initial.
+  if i_check is not initial.
     select    "#EC CI_ALL_FIELDS_NEEDED
        PROCE_ID
        MAIL_ID
@@ -214,10 +214,10 @@ return.
        RECEIVER
   from zem_mail_t006
       into corresponding fields of table lt_receivers
-      for all entries in it_check
+      for all entries in i_check
       where
-        proce_id eq it_check-proce_id and
-        mail_id  eq it_check-mail_id.
+        proce_id eq i_check-proce_id and
+        mail_id  eq i_check-mail_id.
       endif.
 
 *Alıcıların gönderilicek mailler tablosuyla birleştirilmesi
@@ -286,12 +286,12 @@ return.
     endloop.
 
 *Kontrol sonrası mailleri göndericek metoda maillerin aktarılması
-    lcl_send->send_mails(
+    lv_send->send_mails(
       exporting
-        it_mails = lt_mails
-        iv_wait  = lv_wait
+        i_mails = lt_mails
+        i_wait  = lv_wait
       importing
-        et_mails = et_check ).
+        e_mails = e_check ).
   endmethod.
 
 
@@ -304,11 +304,11 @@ return.
 
     data: lv_proceid type zem_mail_de003,
           lv_mailid  type zem_mail_de001,
-          lv_sender  type soextreci1-receiver,
+          lv_sender  type c length 241,
           ls_mail    type zem_mail_t001,
           lt_mails   type zem_mail_tt002.
 
-    lt_mails[] = it_mails[].
+    lt_mails[] = i_mails[].
 
     loop at lt_mails assigning field-symbol(<mail>).
       if <mail> is assigned.
@@ -405,9 +405,9 @@ return.
 
       endif.
 
-      wait up to iv_wait seconds.
+      wait up to i_wait seconds.
     endloop.
 
-    et_mails[] = lt_mails.
+    e_mails[] = lt_mails.
   endmethod.
 ENDCLASS.

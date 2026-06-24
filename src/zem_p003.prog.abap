@@ -109,13 +109,13 @@ data   : gt_mdata     type table of  TT_MDATA_SEL,
          gt_t005   type table of ty_t005_compat,
          gs_t005   type ty_t005_compat,
          gv_mod    type i,
-"         gv_years  type p length 8 decimals 6,
-"         gv_months type p length 8 decimals 6,
-         gv_days   type p length 8 decimals 6,
+"         gv_years  type p0347-scryy,
+"         gv_months type p0347-scrmm,
+         gv_days   type p length 8 DECIMALS 6,
          gs_t003   type ty_t003_sel,
          gt_t003   type table of ty_t003_sel,
-         gv_day1   type datum,
-         gv_day2   type datum,
+         gv_day1   type dats,
+         gv_day2   type dats,
          gs_acdta  type zem_s018,
           gt_recdt type table of TT_RECDT_SEL,
          gt_rcdt2  type zem_tt018,
@@ -137,11 +137,16 @@ endif.
 
 gv_curdt = sy-datum+6(2).
 
-select bukrs jcdpd jcldt jfndt jhmdy jstdt
+select bukrs,
+       jcdpd,
+       jcldt,
+       jfndt,
+       jhmdy,
+       jstdt
   from zem_t005
-  into corresponding fields of table gt_t005
   where bukrs is not initial
-  order by primary key.
+  order by primary key
+  into corresponding fields of table @gt_t005.  "#EC CI_NOFIELD
 
 loop at gt_t005 into gs_t005.
 
@@ -163,12 +168,12 @@ loop at gt_t005 into gs_t005.
           where gjahr eq  gv_gjahr
             and perio eq  gv_perio
             and ( mtype eq '03' or mtype eq '04' )
-            and bukrs eq gs_t005-bukrs.
+            and bukrs eq gs_t005-bukrs.  "#EC CI_NOORDER
 
   sort gt_mdata by formn ascending seqno descending. "#EC CI_SORTLOOP
   delete adjacent duplicates from gt_mdata comparing formn.
 
-  loop at gt_mdata into gs_mdata where mstat eq 1 or mstat eq 7. "#EC CI_STDSEQ
+  loop at gt_mdata into gs_mdata where mstat eq 1 or mstat eq 7. "#EC CI_NESTED "#EC CI_STDSEQ
 
 
     select guuid from zem_t008 into CORRESPONDING FIELDS OF zem_t008 up to 1  rows
@@ -217,7 +222,7 @@ and   gs_t005-jcldt is not initial.
      erdat
   from zem_t003 into corresponding fields of table gt_t003
           where ( mtype eq '01' or mtype eq '02' )
-            and bukrs eq gs_t005-bukrs.
+            and bukrs eq gs_t005-bukrs.  "#EC CI_NOORDER
 
   sort gt_t003 by formn ascending   "#EC CI_SORTLOOP
                   seqno descending.
@@ -229,7 +234,7 @@ and   gs_t005-jcldt is not initial.
                   perio descending.
   delete adjacent duplicates from gt_t003 comparing accno.
 
-  loop at gt_t003 into gs_t003 where mstat eq 1 or mstat eq 7.  "#EC CI_STDSEQ
+  loop at gt_t003 into gs_t003 where mstat eq 1 or mstat eq 7.  "#EC CI_NESTED "#EC CI_STDSEQ
 
     gv_day1 = sy-datum.
     gv_day2 = gs_t003-erdat.
@@ -246,17 +251,19 @@ and   gs_t005-jcldt is not initial.
 
     case gs_acdta-mtype.
       when '01'.
-        select single customername as name1,
-                      country      as land1
-          from i_customer
-          where customer eq @gs_t003-accno
-          into corresponding fields of @gs_acdta.
+      SELECT SINGLE
+       CustomerName,
+       Country
+  FROM I_Customer
+  WHERE Customer = @gs_t003-accno
+  INTO (@gs_acdta-name1, @gs_acdta-land1).
       when '02'.
-        select single suppliername as name1,
-                      country      as land1
-          from i_supplier
-          where supplier eq @gs_t003-accno
-          into corresponding fields of @gs_acdta.
+      SELECT SINGLE
+       OrganizationBPName1,
+       Country
+  FROM I_Supplier
+  WHERE Supplier = @gs_t003-accno
+  INTO (@gs_acdta-name1, @gs_acdta-land1).
     endcase.
 
     clear: gt_rcdt2[], gs_rcdt2, gt_recdt[], gs_recdt.
@@ -277,11 +284,11 @@ and   gs_t005-jcldt is not initial.
            FERNAM
            VALTR
        from zem_t003 into corresponding fields of table gt_recdt_db where formn eq gs_t003-formn and "#EC CI_ALL_FIELDS_NEEDED
-                                                                             seqno eq gs_t003-seqno.
+                                                                             seqno eq gs_t003-seqno.  "#EC CI_NOORDER
 
       gt_recdt = corresponding #( gt_recdt_db ).
 
-    loop at gt_recdt into gs_recdt.
+    loop at gt_recdt into gs_recdt.   "#EC CI_NESTED
       gs_rcdt2-netwr = gs_recdt-nettr.
       append gs_rcdt2 to gt_rcdt2.
     endloop.

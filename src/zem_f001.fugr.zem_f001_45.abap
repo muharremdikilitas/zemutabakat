@@ -37,10 +37,10 @@ function zem_f001_45.
            time     type zem_s050-time,
          end of tt_satir_sel.
 
-  types: begin of tt_dd07v_sel,
-           domainvalueposition type n length 4,
-           domainvaluetext type c length 60,
-         end of tt_dd07v_sel.
+ TYPES: BEGIN OF tt_dd07v_sel,
+         valpos TYPE n LENGTH 4,
+         ddtext TYPE string,
+       END OF tt_dd07v_sel.
 *
 
   data : lv_user_spras_first type zem_t009-spras,
@@ -84,7 +84,7 @@ function zem_f001_45.
   if i_lang is initial.
 
     select  spras from zem_t009 into lv_user_spras_first  up to 1 rows where uname eq sy-uname
-                                                                         and bukrs eq lv_sirkod.
+                                                                         and bukrs eq lv_sirkod.  "#EC CI_NOORDER
     endselect.
     if lv_user_spras_first is initial.
       lv_user_spras_first = 'TR'.
@@ -106,12 +106,12 @@ function zem_f001_45.
 
 
   select seqnr textl from zem_t101 into corresponding fields of table lt_t101 where spras eq lv_spras_out_first
-                                                                                or spras eq lv_user_spras_first.
+                                                                                or spras eq lv_user_spras_first.  "#EC CI_NOORDER
 
 
-  select value_position as domainvalueposition, text as domainvaluetext from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DE_006' ) into corresponding fields of table lt_dd07v where language = @lv_spras_out_first.
+  select valpos ddtext from dd07v into corresponding fields of table lt_dd07v where domname = 'ZEM_DE_006' and ddlanguage = lv_spras_out_first.  "#EC CI_NOORDER
   if  lt_dd07v is initial.
-    select value_position as domainvalueposition, text as domainvaluetext from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DE_006' ) into corresponding fields of table lt_dd07v where language = 'E'.
+    select valpos ddtext from dd07v into corresponding fields of table lt_dd07v where domname = 'ZEM_DE_006' and ddlanguage = 'E'.  "#EC CI_NOORDER
   endif.
 
 
@@ -156,7 +156,7 @@ function zem_f001_45.
       from zem_t010
       into table @lt_satir_db
       where formn = @lv_fomnr
-        and statu ne '7'.
+        and statu ne '7'.  "#EC CI_NOORDER
 
 
     clear lt_satir.
@@ -177,15 +177,15 @@ function zem_f001_45.
       append ls_satir to lt_satir.
     endloop.
 
-    sort lt_dd07v by domainvalueposition.
+    sort lt_dd07v by valpos.
     sort lt_t101 by seqnr.
 
-    data lv_valpos type n length 4.
+    data lv_valpos type VALPOS.
     lv_valpos = ls_satir-statu.
     loop at lt_satir into ls_satir.
 
-      read table lt_dd07v into ls_dd07v with key domainvalueposition = lv_valpos binary search.
-      ls_satir-desc = ls_dd07v-domainvaluetext.
+      read table lt_dd07v into ls_dd07v with key valpos = lv_valpos binary search.
+      ls_satir-desc = ls_dd07v-ddtext.
 
 
       data : lv_tarih type char10,
@@ -303,7 +303,7 @@ function zem_f001_45.
         data lv_ename type zem_t009-ename.
         clear:lv_ename.
 
-        select  ename  from zem_t009 into lv_ename where  uname = ls_satir-sender.
+        select  ename  from zem_t009 into lv_ename where  uname = ls_satir-sender.  "#EC CI_NOORDER
         endselect.
         if lv_ename is not initial.
           ls_satir-sender = lv_ename.
@@ -333,7 +333,7 @@ function zem_f001_45.
     endloop.
 
     select * from zem_t010_display into table lt_t010_display where formn = lv_fomnr. "#EC CI_ALL_FIELDS_NEEDED
-    sort   lt_t010_display descending by formn seqno.
+    sort   lt_t010_display descending by formn seqno.  "#EC CI_NOORDER
 
 
     if i_detay eq space.
@@ -352,7 +352,7 @@ function zem_f001_45.
         if sy-subrc eq 0.
 
           data lv_email type zem_t015-email.
-          select email from zem_t015 into lv_email up to 1 rows where parnr = ls_t010_display-parnr.endselect.
+          select email from zem_t015 into lv_email up to 1 rows where parnr = ls_t010_display-parnr.endselect.  "#EC CI_NOORDER
 
 
           clear : ls_t101.
@@ -411,7 +411,7 @@ function zem_f001_45.
     else.
       create object lcl_serializer
         exporting
-          iv_data = lt_satir2[].
+          i_data = lt_satir2[].
 
       lcl_serializer->serialize( ).
       lv_txt = lcl_serializer->get_data( ) .
@@ -425,4 +425,3 @@ function zem_f001_45.
   endif.
 
 endfunction.
-

@@ -2,7 +2,7 @@ function zem_f001_06.
 *"----------------------------------------------------------------------
 *"*"Local Interface:
 *"  IMPORTING
-*"     VALUE(NAME1) TYPE  c length 35 OPTIONAL
+*"     VALUE(NAME1) TYPE  KNA1-NAME1 OPTIONAL
 *"     VALUE(ROWS) TYPE  INT4 OPTIONAL
 *"     VALUE(STYPE) TYPE  STRING OPTIONAL
 *"     VALUE(BUKRS) TYPE  BUKRS OPTIONAL
@@ -12,48 +12,48 @@ function zem_f001_06.
 *"----------------------------------------------------------------------
   types:begin of ty_satir,
           accno(11) type c,
-          name      type c length 35,
-          land      type land1,
+          name      type kna1-name1,
+          land      type kna1-land1,
         end of ty_satir.
 
         types: begin of ty_kna1_sel,
-          kunnr type kunnr,
-          name1 type  c length 35,
-          land1 type land1,
+          kunnr type kna1-kunnr,
+          name1 type  kna1-NAME1,
+          land1 type kna1-LAND1,
           END OF TY_KNA1_SEL.
 
           types: BEGIN OF ty_but00_sel,
-            partner type bu_partner,
-            name_org1 type c length 40,
+            partner type but000-PARTNER,
+            name_org1 type but000-NAME_ORG1,
             end of TY_BUT00_SEL.
 
            types: BEGIN OF tt_lfa_sel,
-             lifnr type lifnr,
-             name1 type c length 35,
-             land1 type land1,
+             lifnr type lfa1-lifnr,
+             name1 type lfa1-NAME1,
+             land1 type lfa1-LAND1,
              end of tt_lfa_sel.
 
              types: BEGIN OF tt_dd07t_sel,
-               domainvaluetext  type c length 60,
-               domainvalue type c length 10,
-               domainvalueposition     type n length 4,
+               ddtext  type dd07t-DDTEXT,
+               domvalue_l type dd07t-DOMVALUE_L,
+               valpos     type dd07t-VALPOS,
                end of tt_dd07t_sel.
 
                types: BEGIN OF tt_tgsbt_Sel,
-               gsber type gsber,
-                gtext type c length 30,
+               gsber type GSBER,
+                gtext type GTEXT,
                  end of tt_tgsbt_Sel .
 
                  types: BEGIN OF tt_t005_sel,
                    bukrs type zem_t005-BUKRS,
-                   butxt type c length 25,
+                   butxt type t001-BUTXT,
                    END OF tt_t005_sel.
 
 
 
       types: BEGIN OF tt_t016t_sel,
-        brsch type brsch,
-        brtxt type c length 20,
+        brsch type BRSCH,
+        brtxt type TEXT1_016T,
         end of tt_t016t_sel.
 
 
@@ -67,7 +67,7 @@ function zem_f001_06.
          ls_lfa1   type tt_lfa_sel,
          lt_t005   type TABLE OF tt_t005_sel,
          ls_t005  type tt_t005_sel,
-         lv_name1  type c length 35,
+         lv_name1  type kna1-name1,
          lv_count  type i,
          lv_json   type string,
          lt_tgsbt  type table of  tT_TGSBT_SEL,
@@ -81,13 +81,11 @@ function zem_f001_06.
 
 
 
-  data lr_bukrs_opt type range of bukrs.
-  data ls_bukrs_opt like line of lr_bukrs_opt.
-
-  ls_bukrs_opt-sign = 'I'.
-  ls_bukrs_opt-option = 'EQ'.
-  ls_bukrs_opt-low = bukrs.
-  append ls_bukrs_opt to lr_bukrs_opt.
+  ranges lr_bukrs_opt for knb1-bukrs.
+  lr_bukrs_opt-sign = 'I'.
+  lr_bukrs_opt-option = 'EQ'.
+  lr_bukrs_opt-low = bukrs.
+  append lr_bukrs_opt.
 
 
   lv_name1 = name1.
@@ -127,21 +125,22 @@ function zem_f001_06.
       "     where name1 like lv_name1. "#EC CI_NOFIELD
       elseif rows is not initial and lv_name1 is initial.
         select supplier     as lifnr,
-               suppliername as name1,
-               country      as land1
-          from i_supplier
-          where supplier is not initial
-          order by primary key
-          into corresponding fields of table @lt_lfa1
-          up to @rows rows.
+       suppliername as name1,
+       country      as land1
+  from i_supplier
+  where supplier is not initial
+  order by primary key
+  into corresponding fields of table @lt_lfa1
+  up to @rows rows.
       elseif rows is initial and lv_name1 is initial.
         select supplier     as lifnr,
-               suppliername as name1,
-               country      as land1
-          from i_supplier
-          where supplier is not initial
-          order by primary key
-          into corresponding fields of table @lt_lfa1.
+         suppliername as name1,
+         country      as land1
+    from i_supplier
+    where supplier is not initial
+    order by primary key
+    into corresponding fields of table @lt_lfa1
+    up to @rows rows.
       elseif rows is not initial and lv_name1 is not initial.
       "  select lifnr  name1 land1 from lfa1 into corresponding fields of table lt_lfa1 up to rows rows where name1 like lv_name1. "#EC CI_NOFIELD
       endif.
@@ -157,76 +156,56 @@ function zem_f001_06.
 
       if  rows is initial and lv_name1 is not initial.
 
-        select a1~customer     as kunnr,
-               a1~customername as name1,
-               a1~country      as land1
-          from i_customer as a1
-          inner join i_customercompany as b1
-            on a1~customer eq b1~customer
-          where a1~customername like @lv_name1
-            and b1~companycode in @lr_bukrs_opt
-          into corresponding fields of table @lt_kna1.
+        select a1~customer as kunnr, a1~customername as name1, a1~country as land1 into corresponding fields of table @lt_kna1 from i_customer as a1
+                                                      inner join i_customercompany as b1 on ( a1~customer eq b1~customer )
+                                                           where a1~customername like @lv_name1
+                                                             and b1~companycode in @lr_bukrs_opt.  "#EC CI_NOORDER
 
 
       elseif rows is not initial and lv_name1 is initial.
 
-        select a1~customer     as kunnr,
-               a1~customername as name1,
-               a1~country      as land1
-          from i_customer as a1
-          inner join i_customercompany as b1
-            on a1~customer eq b1~customer
-          where b1~companycode in @lr_bukrs_opt
-          into corresponding fields of table @lt_kna1
-          up to @rows rows.
+        select  a1~customer as kunnr, a1~customername as name1, a1~country as land1 into corresponding fields of table @lt_kna1 up to @rows rows from i_customer as a1
+                                                                                                     inner join i_customercompany as b1 on ( a1~customer eq b1~customer )
+                                                                                                      where b1~companycode in @lr_bukrs_opt.  "#EC CI_NOORDER
       elseif rows is initial and lv_name1 is initial.
 
-        select a1~customer     as kunnr,
-               a1~customername as name1,
-               a1~country      as land1
-          from i_customer as a1
-          inner join i_customercompany as b1
-            on a1~customer eq b1~customer
-          where b1~companycode in @lr_bukrs_opt
-          into corresponding fields of table @lt_kna1.
+        select  a1~customer as kunnr, a1~customername as name1, a1~country as land1 into corresponding fields of table @lt_kna1 from i_customer as a1
+                                                                                    inner join i_customercompany as b1 on ( a1~customer eq b1~customer )
+                                                                                     where b1~companycode in @lr_bukrs_opt.  "#EC CI_NOORDER
       elseif rows is not initial and lv_name1 is not initial.
 
-        select a1~customer     as kunnr,
-               a1~customername as name1,
-               a1~country      as land1
-          from i_customer as a1
-          inner join i_customercompany as b1
-            on a1~customer eq b1~customer
-          where a1~customername like @lv_name1
-            and b1~companycode in @lr_bukrs_opt
-          into corresponding fields of table @lt_kna1
-          up to @rows rows.
+        select  a1~customer as kunnr, a1~customername as name1, a1~country as land1 into corresponding fields of table @lt_kna1 up to @rows rows from i_customer as a1
+                                                                                                     inner join i_customercompany as b1 on ( a1~customer eq b1~customer )
+                                                                                                            where a1~customername like @lv_name1
+                                                                                                              and b1~companycode in @lr_bukrs_opt.  "#EC CI_NOORDER
       endif.
 
     elseif bukrs is initial.
 
       if  rows is initial and lv_name1 is not initial.
 "        select kunnr  name1 land1 from kna1 into corresponding fields of table lt_kna1 where name1 like lv_name1.  "#EC CI_NOFIELD
-      elseif rows is not initial and lv_name1 is initial.
-        select customer     as kunnr,
-               customername as name1,
-               country      as land1
-          from i_customer
-          where customer is not initial
-          order by primary key
-          into corresponding fields of table @lt_kna1
-          up to @rows rows.
-      elseif rows is initial and lv_name1 is initial.
-        select customer     as kunnr,
-               customername as name1,
-               country      as land1
-          from i_customer
-          where customer is not initial
-          order by primary key
-          into corresponding fields of table @lt_kna1.
-*      elseif rows is not initial and lv_name1 is not initial.
-*        select kunnr  name1 land1 from kna1 into corresponding fields of table lt_kna1 up to rows rows where name1 like lv_name1. "#EC CI_NOFIELD
-      endif.
+elseif rows is not initial and lv_name1 is initial.
+
+  select customer     as kunnr,
+         customername as name1,
+         country      as land1
+    from i_customer
+    where customer is not initial
+    order by primary key
+    into corresponding fields of table @lt_kna1
+    up to @rows rows.
+
+elseif rows is initial and lv_name1 is initial.
+
+  select customer     as kunnr,
+         customername as name1,
+         country      as land1
+    from i_customer
+    where customer is not initial
+    order by primary key
+    into corresponding fields of table @lt_kna1.
+
+endif.
 
     endif.
 
@@ -250,7 +229,7 @@ function zem_f001_06.
     describe table lt_satir lines lv_count.
     loop at lt_satir into ls_satir.
 
-      replace all occurrences of regex '[[:punct:]]' in : ls_satir-name with space .
+      replace all occurrences of pcre '[[:punct:]]' in : ls_satir-name with space .
 
 
       replace all occurrences of : cl_abap_char_utilities=>horizontal_tab in ls_satir-name with space,
@@ -283,50 +262,28 @@ function zem_f001_06.
 
       if  rows is initial and lv_name1 is not initial.
 
-        select a1~customer     as kunnr,
-               a1~customername as name1,
-               a1~country      as land1
-          from i_customer as a1
-          inner join i_customercompany as b1
-            on a1~customer eq b1~customer
-          where a1~customername like @lv_name1
-            and b1~companycode in @lr_bukrs_opt
-          into corresponding fields of table @lt_kna1.
+        select a1~customer as kunnr, a1~customername as name1, a1~country as land1 into corresponding fields of table @lt_kna1 from i_customer as a1
+                                                      inner join i_customercompany as b1 on ( a1~customer eq b1~customer )
+                                                           where a1~customername like @lv_name1
+                                                             and b1~companycode in @lr_bukrs_opt.  "#EC CI_NOORDER
 
 
       elseif rows is not initial and lv_name1 is initial.
 
-        select a1~customer     as kunnr,
-               a1~customername as name1,
-               a1~country      as land1
-          from i_customer as a1
-          inner join i_customercompany as b1
-            on a1~customer eq b1~customer
-          where b1~companycode in @lr_bukrs_opt
-          into corresponding fields of table @lt_kna1
-          up to @rows rows.
+        select a1~customer as kunnr, a1~customername as name1, a1~country as land1 into corresponding fields of table @lt_kna1 up to @rows rows from i_customer as a1
+                                                                      inner join i_customercompany as b1 on ( a1~customer eq b1~customer )
+                                                           where b1~companycode in @lr_bukrs_opt.  "#EC CI_NOORDER
       elseif rows is initial and lv_name1 is initial.
 
-        select a1~customer     as kunnr,
-               a1~customername as name1,
-               a1~country      as land1
-          from i_customer as a1
-          inner join i_customercompany as b1
-            on a1~customer eq b1~customer
-          where b1~companycode in @lr_bukrs_opt
-          into corresponding fields of table @lt_kna1.
+        select a1~customer as kunnr, a1~customername as name1, a1~country as land1 into corresponding fields of table @lt_kna1 from i_customer as a1
+                                                      inner join i_customercompany as b1 on ( a1~customer eq b1~customer )
+                                                    where b1~companycode in @lr_bukrs_opt.  "#EC CI_NOORDER
       elseif rows is not initial and lv_name1 is not initial.
 
-        select a1~customer     as kunnr,
-               a1~customername as name1,
-               a1~country      as land1
-          from i_customer as a1
-          inner join i_customercompany as b1
-            on a1~customer eq b1~customer
-          where a1~customername like @lv_name1
-            and b1~companycode in @lr_bukrs_opt
-          into corresponding fields of table @lt_kna1
-          up to @rows rows.
+        select a1~customer as kunnr, a1~customername as name1, a1~country as land1 into corresponding fields of table @lt_kna1 up to @rows rows from i_customer as a1
+                                                                      inner join i_customercompany as b1 on ( a1~customer eq b1~customer )
+                                                           where a1~customername like @lv_name1
+                                                             and b1~companycode in @lr_bukrs_opt.  "#EC CI_NOORDER
       endif.
 
     elseif bukrs is initial.
@@ -334,26 +291,28 @@ function zem_f001_06.
       if  rows is initial and lv_name1 is not initial.
         "select * from kna1 into corresponding fields of table lt_kna1  "#EC CI_ALL_FIELDS_NEEDED
          " where name1 like lv_name1. "#EC CI_NOFIELD
-      elseif rows is not initial and lv_name1 is initial.
-        select customer     as kunnr,
-               customername as name1,
-               country      as land1
-          from i_customer
-          where customer is not initial
-          order by primary key
-          into corresponding fields of table @lt_kna1
-          up to @rows rows.
-      elseif rows is initial and lv_name1 is initial.
-        select customer     as kunnr,
-               customername as name1,
-               country      as land1
-          from i_customer
-          where customer is not initial
-          order by primary key
-          into corresponding fields of table @lt_kna1.
-      elseif rows is not initial and lv_name1 is not initial.
-"        select kunnr name1 land1 from kna1 into corresponding fields of table lt_kna1 up to rows rows where name1 like lv_name1.  "#EC CI_NOFIELD
-      endif.
+  elseif rows is not initial and lv_name1 is initial.
+
+  select customer     as kunnr,
+         customername as name1,
+         country      as land1
+    from i_customer
+    where customer is not initial
+    order by primary key
+    into corresponding fields of table @lt_kna1
+    up to @rows rows.
+
+elseif rows is initial and lv_name1 is initial.
+
+  select customer     as kunnr,
+         customername as name1,
+         country      as land1
+    from i_customer
+    where customer is not initial
+    order by primary key
+    into corresponding fields of table @lt_kna1.
+
+endif.
 
     endif.
 
@@ -396,21 +355,24 @@ function zem_f001_06.
 *      endexec.
 
    "   select partner name_org1 from but000 into corresponding fields of table lt_but000 where name_org1 like lv_name1.  "#EC CI_NOFIELD
-    elseif rows is not initial and lv_name1 is initial.
-      select businesspartner     as partner,
-             businesspartnername as name_org1
-        from i_businesspartner
-        where businesspartner is not initial
-        order by primary key
-        into corresponding fields of table @lt_but000
-        up to @rows rows.
-    elseif rows is initial and lv_name1 is initial.
-      select businesspartner     as partner,
-             businesspartnername as name_org1
-        from i_businesspartner
-        where businesspartner is not initial
-        order by primary key
-        into corresponding fields of table @lt_but000.
+  elseif rows is not initial and lv_name1 is initial.
+
+  select businesspartner     as partner,
+         businesspartnername as name_org1
+    from i_businesspartner
+    where businesspartner is not initial
+    order by primary key
+    into corresponding fields of table @lt_but000
+    up to @rows rows.
+
+elseif rows is initial and lv_name1 is initial.
+
+  select businesspartner     as partner,
+         businesspartnername as name_org1
+    from i_businesspartner
+    where businesspartner is not initial
+    order by primary key
+    into corresponding fields of table @lt_but000.
 *    elseif rows is not initial and lv_name1 is not initial.
 *      select partner name_org1 from but000 into corresponding fields of table lt_but000 up to rows rows where name_org1 like lv_name1.  "#EC CI_NOFIELD
 *      exec sql.
@@ -479,7 +441,7 @@ function zem_f001_06.
 ***    Abone tarafı bitiş
     describe table lt_satir lines lv_count.
     loop at lt_satir into ls_satir.
-      replace all occurrences of regex '[[:punct:]]' in : ls_satir-name with space .
+      replace all occurrences of pcre '[[:punct:]]' in : ls_satir-name with space .
 
       replace all occurrences of : cl_abap_char_utilities=>horizontal_tab in ls_satir-name with space,
                                    cl_abap_char_utilities=>newline        in ls_satir-name with space,
@@ -512,21 +474,24 @@ function zem_f001_06.
     if  rows is initial and lv_name1 is not initial.
 
      " select partner name_org1 from but000 into corresponding fields of table lt_but000 where name_org1 like lv_name1.  "#EC CI_NOFIELD
-    elseif rows is not initial and lv_name1 is initial.
-      select businesspartner     as partner,
-             businesspartnername as name_org1
-        from i_businesspartner
-        where businesspartner is not initial
-        order by primary key
-        into corresponding fields of table @lt_but000
-        up to @rows rows.
-    elseif rows is initial and lv_name1 is initial.
-      select businesspartner     as partner,
-             businesspartnername as name_org1
-        from i_businesspartner
-        where businesspartner is not initial
-        order by primary key
-        into corresponding fields of table @lt_but000.
+elseif rows is not initial and lv_name1 is initial.
+
+  select businesspartner     as partner,
+         businesspartnername as name_org1
+    from i_businesspartner
+    where businesspartner is not initial
+    order by primary key
+    into corresponding fields of table @lt_but000
+    up to @rows rows.
+
+elseif rows is initial and lv_name1 is initial.
+
+  select businesspartner     as partner,
+         businesspartnername as name_org1
+    from i_businesspartner
+    where businesspartner is not initial
+    order by primary key
+    into corresponding fields of table @lt_but000.
     elseif rows is not initial and lv_name1 is not initial.
     "  select partner name_org1 from but000 into corresponding fields of table lt_but000 up to rows rows where name_org1 like lv_name1. "#EC CI_NOFIELD
     endif.
@@ -542,7 +507,7 @@ function zem_f001_06.
 ***    Abone tarafı bitiş
     describe table lt_satir lines lv_count.
     loop at lt_satir into ls_satir.
-      replace all occurrences of regex '[[:punct:]]' in : ls_satir-name with space .
+      replace all occurrences of pcre '[[:punct:]]' in : ls_satir-name with space .
 
       replace all occurrences of : cl_abap_char_utilities=>horizontal_tab in ls_satir-name with space,
                                    cl_abap_char_utilities=>newline        in ls_satir-name with space,
@@ -568,68 +533,45 @@ function zem_f001_06.
     if bukrs is not initial.
 
       if  rows is initial and lv_name1 is not initial.
-        select a1~supplier     as lifnr,
-               a1~suppliername as name1,
-               a1~country      as land1
-          from i_supplier as a1
-          inner join i_suppliercompany as b1
-            on a1~supplier eq b1~supplier
-          where a1~suppliername like @lv_name1
-            and b1~companycode in @lr_bukrs_opt
-          into corresponding fields of table @lt_lfa1.
+        select a1~supplier as lifnr, a1~suppliername as name1, a1~country as land1 into corresponding fields of table @lt_lfa1 from i_supplier as a1 inner join i_suppliercompany as b1 on ( a1~supplier eq b1~supplier )
+                                                           where a1~suppliername like @lv_name1
+                                                             and b1~companycode in @lr_bukrs_opt.  "#EC CI_NOORDER
       elseif rows is not initial and lv_name1 is initial.
-        select a1~supplier     as lifnr,
-               a1~suppliername as name1,
-               a1~country      as land1
-          from i_supplier as a1
-          inner join i_suppliercompany as b1
-            on a1~supplier eq b1~supplier
-          where b1~companycode in @lr_bukrs_opt
-          into corresponding fields of table @lt_lfa1
-          up to @rows rows.
+        select a1~supplier as lifnr, a1~suppliername as name1, a1~country as land1 into corresponding fields of table @lt_lfa1 up to @rows rows from i_supplier as a1 inner join i_suppliercompany as b1 on ( a1~supplier eq b1~supplier )
+                                                           where b1~companycode in @lr_bukrs_opt.  "#EC CI_NOORDER
       elseif rows is initial and lv_name1 is initial.
-        select a1~supplier     as lifnr,
-               a1~suppliername as name1,
-               a1~country      as land1
-          from i_supplier as a1
-          inner join i_suppliercompany as b1
-            on a1~supplier eq b1~supplier
-          where b1~companycode in @lr_bukrs_opt
-          into corresponding fields of table @lt_lfa1.
+        select a1~supplier as lifnr, a1~suppliername as name1, a1~country as land1 into corresponding fields of table @lt_lfa1 from i_supplier as a1 inner join i_suppliercompany as b1 on ( a1~supplier eq b1~supplier )
+                                                    where b1~companycode in @lr_bukrs_opt.  "#EC CI_NOORDER
       elseif rows is not initial and lv_name1 is not initial.
-        select a1~supplier     as lifnr,
-               a1~suppliername as name1,
-               a1~country      as land1
-          from i_supplier as a1
-          inner join i_suppliercompany as b1
-            on a1~supplier eq b1~supplier
-          where a1~suppliername like @lv_name1
-            and b1~companycode in @lr_bukrs_opt
-          into corresponding fields of table @lt_lfa1
-          up to @rows rows.
+        select a1~supplier as lifnr, a1~suppliername as name1, a1~country as land1 into corresponding fields of table @lt_lfa1 up to @rows rows from i_supplier as a1 inner join i_suppliercompany as b1 on ( a1~supplier eq b1~supplier )
+                                                           where a1~suppliername like @lv_name1
+                                                             and b1~companycode in @lr_bukrs_opt.  "#EC CI_NOORDER
       endif.
 
     elseif bukrs is initial.
 
       if  rows is initial and lv_name1 is not initial.
 "        select lifnr name1 land1 from lfa1 into corresponding fields of table lt_lfa1 where name1 like lv_name1.  "#EC CI_NOFIELD
-      elseif rows is not initial and lv_name1 is initial.
-        select supplier     as lifnr,
-               suppliername as name1,
-               country      as land1
-          from i_supplier
-          where supplier is not initial
-          order by primary key
-          into corresponding fields of table @lt_lfa1
-          up to @rows rows.
-      elseif rows is initial and lv_name1 is initial.
-        select supplier     as lifnr,
-               suppliername as name1,
-               country      as land1
-          from i_supplier
-          where supplier is not initial
-          order by primary key
-          into corresponding fields of table @lt_lfa1.
+    elseif rows is not initial and lv_name1 is initial.
+
+  select supplier     as lifnr,
+         suppliername as name1,
+         country      as land1
+    from i_supplier
+    where supplier is not initial
+    order by primary key
+    into corresponding fields of table @lt_lfa1
+    up to @rows rows.
+
+elseif rows is initial and lv_name1 is initial.
+
+  select supplier     as lifnr,
+         suppliername as name1,
+         country      as land1
+    from i_supplier
+    where supplier is not initial
+    order by primary key
+    into corresponding fields of table @lt_lfa1.
       elseif rows is not initial and lv_name1 is not initial.
 "        select lifnr name1 land1 from lfa1 into corresponding fields of table lt_lfa1 up to rows rows where name1 like lv_name1.  "#EC CI_NOFIELD
       endif.
@@ -639,7 +581,7 @@ function zem_f001_06.
 
     loop at  lt_lfa1 into ls_lfa1.
 
-      replace all occurrences of regex '[[:punct:]]' in : ls_lfa1-name1 with space .
+      replace all occurrences of pcre '[[:punct:]]' in : ls_lfa1-name1 with space .
 
 
       replace all occurrences of : cl_abap_char_utilities=>horizontal_tab in ls_lfa1-name1 with space,
@@ -663,47 +605,55 @@ function zem_f001_06.
 
   elseif stype eq 'BUKRS'.
 
-    if  rows is initial and lv_name1 is not initial.
-      select t5~bukrs,
-             c1~companycodename as butxt
-        from zem_t005 as t5
-        inner join i_companycode as c1
-          on t5~bukrs eq c1~companycode
-        where c1~companycodename like @lv_name1
-        into corresponding fields of table @lt_t005.
-    elseif rows is not initial and lv_name1 is initial.
-      select t5~bukrs,
-             c1~companycodename as butxt
-        from zem_t005 as t5
-        inner join i_companycode as c1
-          on t5~bukrs eq c1~companycode
-        where t5~bukrs is not initial
-        into corresponding fields of table @lt_t005
-        up to @rows rows.
-    elseif rows is initial and lv_name1 is initial.
-      select t5~bukrs,
-             c1~companycodename as butxt
-        from zem_t005 as t5
-        inner join i_companycode as c1
-          on t5~bukrs eq c1~companycode
-        where t5~bukrs is not initial
-        into corresponding fields of table @lt_t005.
-    elseif rows is not initial and lv_name1 is not initial.
-      select t5~bukrs,
-             c1~companycodename as butxt
-        from zem_t005 as t5
-        inner join i_companycode as c1
-          on t5~bukrs eq c1~companycode
-        where c1~companycodename like @lv_name1
-        into corresponding fields of table @lt_t005
-        up to @rows rows.
-    endif.
+ if rows is initial and lv_name1 is not initial.
+
+  select t5~bukrs,
+         c1~companycodename as butxt
+    from zem_t005 as t5
+    inner join i_companycode as c1
+      on t5~bukrs eq c1~companycode
+    where c1~companycodename like @lv_name1
+    into corresponding fields of table @lt_t005.  "#EC CI_NOORDER
+
+elseif rows is not initial and lv_name1 is initial.
+
+  select t5~bukrs,
+         c1~companycodename as butxt
+    from zem_t005 as t5
+    inner join i_companycode as c1
+      on t5~bukrs eq c1~companycode
+    where c1~companycodename like @lv_name1
+    into corresponding fields of table @lt_t005
+    up to @rows rows.  "#EC CI_NOORDER
+
+elseif rows is initial and lv_name1 is initial.
+
+  select t5~bukrs,
+         c1~companycodename as butxt
+    from zem_t005 as t5
+    inner join i_companycode as c1
+      on t5~bukrs eq c1~companycode
+    where c1~companycodename like @lv_name1
+    into corresponding fields of table @lt_t005.  "#EC CI_NOORDER
+
+elseif rows is not initial and lv_name1 is not initial.
+
+  select t5~bukrs,
+         c1~companycodename as butxt
+    from zem_t005 as t5
+    inner join i_companycode as c1
+      on t5~bukrs eq c1~companycode
+    where c1~companycodename like @lv_name1
+    into corresponding fields of table @lt_t005
+    up to @rows rows.  "#EC CI_NOORDER
+
+endif.
 
     describe table lt_t005 lines lv_count.
 
     loop at  lt_t005 into ls_t005.
 
-      replace all occurrences of regex '[[:punct:]]' in : ls_t005-butxt with space .
+      replace all occurrences of pcre '[[:punct:]]' in : ls_t005-butxt with space .
 
 
       replace all occurrences of : cl_abap_char_utilities=>horizontal_tab in ls_t005-butxt with space,
@@ -725,22 +675,22 @@ function zem_f001_06.
 
   elseif stype eq 'MSTAT'.
 
-    select text as domainvaluetext, value_low as domainvalue, value_position as domainvalueposition from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DE_006' ) into corresponding fields of table lt_dd07t where language = @userspras.
+    select ddtext domvalue_l valpos from dd07t into corresponding fields of table lt_dd07t  where domname eq 'ZEM_DE_006' and ddlanguage = userspras.  "#EC CI_NOORDER
     if lt_dd07t is initial.
-      select text as domainvaluetext, value_low as domainvalue, value_position as domainvalueposition from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DE_006' ) into corresponding fields of table lt_dd07t where language =  'E'.
+      select ddtext domvalue_l valpos from dd07t into corresponding fields of table lt_dd07t  where domname eq 'ZEM_DE_006' and ddlanguage =  'E'.  "#EC CI_NOORDER
     endif.
 
 
     describe table lt_dd07t lines lv_count.
-    sort lt_dd07t by domainvalueposition.
+    sort lt_dd07t by valpos.
     loop at  lt_dd07t into ls_dd07t.
 
       if lv_count ne sy-tabix.
-        concatenate lv_json '{"domainvaluetext":"' ls_dd07t-domainvaluetext
-                           '","ddvalue":"' ls_dd07t-domainvalue '"},' into lv_json.
+        concatenate lv_json '{"ddtext":"' ls_dd07t-ddtext
+                           '","ddvalue":"' ls_dd07t-domvalue_l '"},' into lv_json.
       else.
-        concatenate lv_json '{"domainvaluetext":"' ls_dd07t-domainvaluetext
-                           '","ddvalue":"' ls_dd07t-domainvalue '"}' into lv_json.
+        concatenate lv_json '{"ddtext":"' ls_dd07t-ddtext
+                           '","ddvalue":"' ls_dd07t-domvalue_l '"}' into lv_json.
       endif.
     endloop.
 
@@ -750,9 +700,9 @@ function zem_f001_06.
 
   elseif stype eq 'BMSTAT'.
 
-    select text as domainvaluetext, value_low as domainvalue, value_position as domainvalueposition from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DO_032' ) into corresponding fields of table lt_dd07t where language = @userspras.
+    select ddtext domvalue_l valpos from dd07t into corresponding fields of table lt_dd07t  where domname eq 'ZEM_DO_032' and ddlanguage = userspras.  "#EC CI_NOORDER
     if lt_dd07t is initial.
-      select text as domainvaluetext, value_low as domainvalue, value_position as domainvalueposition from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DO_032' ) into corresponding fields of table lt_dd07t where language =  'E'.
+      select ddtext domvalue_l valpos from dd07t into corresponding fields of table lt_dd07t  where domname eq 'ZEM_DO_032' and ddlanguage =  'E'.  "#EC CI_NOORDER
     endif.
 
     describe table lt_dd07t lines lv_count.
@@ -760,11 +710,11 @@ function zem_f001_06.
     loop at  lt_dd07t into  ls_dd07t.
 
       if lv_count ne sy-tabix.
-        concatenate lv_json '{"domainvaluetext":"' ls_dd07t-domainvaluetext
-                           '","ddvalue":"' ls_dd07t-domainvalue '"},' into lv_json.
+        concatenate lv_json '{"ddtext":"' ls_dd07t-ddtext
+                           '","ddvalue":"' ls_dd07t-domvalue_l '"},' into lv_json.
       else.
-        concatenate lv_json '{"domainvaluetext":"' ls_dd07t-domainvaluetext
-                           '","ddvalue":"' ls_dd07t-domainvalue '"}' into lv_json.
+        concatenate lv_json '{"ddtext":"' ls_dd07t-ddtext
+                           '","ddvalue":"' ls_dd07t-domvalue_l '"}' into lv_json.
       endif.
     endloop.
 
@@ -779,20 +729,20 @@ function zem_f001_06.
            lv_txt2 type string,  "sektör
            lv_txt3 type string,  "iletişim
            lv_txt4 type string.  "Abone kalemeleri.
-    select gsber gtext from tgsbt into corresponding fields of table lt_tgsbt where spras eq userspras  .
+    select gsber gtext from tgsbt into corresponding fields of table lt_tgsbt where spras eq userspras  .  "#EC CI_NOORDER
     describe table lt_tgsbt lines lv_count.
     select single @abap_true from zem_t004 into @data(lv_t004_exists) "#EC CI_NOFIELD
       where gsbev <> @space.
     "hana added end eozturk 12.06.2018
 
     if sy-subrc = 0.
-      concatenate lv_json '{"domainvaluetext":"Tümü","ddvalue":""},' into lv_json.
+      concatenate lv_json '{"ddtext":"Tümü","ddvalue":""},' into lv_json.
       loop at lt_tgsbt into ls_tgsbt.
         if lv_count ne sy-tabix.
-          concatenate lv_json '{"domainvaluetext":"'   ls_tgsbt-gtext
+          concatenate lv_json '{"ddtext":"'   ls_tgsbt-gtext
                               '","ddvalue":"' ls_tgsbt-gsber '"},' into lv_json.
         else .
-          concatenate lv_json '{"domainvaluetext":"'   ls_tgsbt-gtext
+          concatenate lv_json '{"ddtext":"'   ls_tgsbt-gtext
                               '","ddvalue":"' ls_tgsbt-gsber '"}' into lv_json.
         endif .
       endloop .
@@ -808,21 +758,21 @@ function zem_f001_06.
 
     describe table lt_t016t lines lv_count.
     clear : lv_json.
-    concatenate lv_json '{"domainvaluetext":"Tümü","ddvalue":"00"},' into lv_json.
+    concatenate lv_json '{"ddtext":"Tümü","ddvalue":"00"},' into lv_json.
     loop at lt_t016t into ls_t016t .
       if lv_count ne sy-tabix.
-        concatenate lv_json '{"domainvaluetext":"'   ls_t016t-brtxt
+        concatenate lv_json '{"ddtext":"'   ls_t016t-brtxt
                             '","ddvalue":"' ls_t016t-brsch '"},' into lv_json.
       else .
-        concatenate lv_json '{"domainvaluetext":"'   ls_t016t-brtxt
+        concatenate lv_json '{"ddtext":"'   ls_t016t-brtxt
                             '","ddvalue":"' ls_t016t-brsch '"}' into lv_json.
       endif .
     endloop .
     concatenate  '[' lv_json ']' into lv_txt2.
 
 types:BEGIN OF tt_07v_sel ,
-   domainvaluetext type c length 60,
-  domainvalue type c length 10,
+        ddtext     TYPE string,
+         domvalue_l TYPE c LENGTH 10,
   end of tt_07v_sel.
 
 
@@ -830,10 +780,10 @@ types:BEGIN OF tt_07v_sel ,
     data:lt_cont type standard table of tt_07v_sel,
          ls_cont type  tt_07v_sel.
 
-    select text as domainvaluetext, value_low as domainvalue from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DO_105' ) into corresponding fields of table lt_cont where language = @userspras.
+    select ddtext domvalue_l from dd07v into corresponding fields of table lt_cont where domname = 'ZEM_DO_105' and ddlanguage = userspras.  "#EC CI_NOORDER
 
     if lt_cont is initial.
-      select text as domainvaluetext, value_low as domainvalue from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DO_105' ) into corresponding fields of table lt_cont where language = 'E'.
+      select ddtext domvalue_l from dd07v into corresponding fields of table lt_cont where domname = 'ZEM_DO_105' and ddlanguage = 'E'.  "#EC CI_NOORDER
     endif.
 
 
@@ -841,11 +791,11 @@ types:BEGIN OF tt_07v_sel ,
     describe table lt_cont lines lv_count.
     loop at lt_cont into ls_cont .
       if lv_count ne sy-tabix.
-        concatenate lv_json '{"domainvaluetext":"'   ls_cont-domainvaluetext
-                            '","ddvalue":"' ls_cont-domainvalue '"},' into lv_json.
+        concatenate lv_json '{"ddtext":"'   ls_cont-ddtext
+                            '","ddvalue":"' ls_cont-domvalue_l '"},' into lv_json.
       else .
-        concatenate lv_json '{"domainvaluetext":"'   ls_cont-domainvaluetext
-                            '","ddvalue":"' ls_cont-domainvalue '"}' into lv_json.
+        concatenate lv_json '{"ddtext":"'   ls_cont-ddtext
+                            '","ddvalue":"' ls_cont-domvalue_l '"}' into lv_json.
       endif .
     endloop .
     concatenate  '[' lv_json ']' into lv_txt3.
@@ -856,9 +806,18 @@ types:BEGIN OF tt_07v_sel ,
 
 
     clear: lt_cont , ls_cont,lv_json.
-    select text as domainvaluetext, value_low as domainvalue from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DO_115' ) into corresponding fields of table lt_cont where value_low <> '00' and language = @userspras.
+SELECT value_low,
+       value_high
+  FROM ddcds_customer_domain_value(
+         p_domain_name = 'ZEM_DO_115' )
+  WHERE value_low <> '00'
+  INTO TABLE @lt_cont.  "#EC CI_NOORDER
     if lt_cont is initial.
-      select text as domainvaluetext, value_low as domainvalue from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DO_115' ) into corresponding fields of table lt_cont where value_low <> '00' and language = 'E'.
+     SELECT value_low AS domvalue_l
+  FROM ddcds_customer_domain_value(
+         p_domain_name = 'ZEM_DO_115' )
+  WHERE value_low <> '00'
+  INTO CORRESPONDING FIELDS OF TABLE @lt_cont.  "#EC CI_NOORDER
     endif.
 
 
@@ -868,11 +827,11 @@ types:BEGIN OF tt_07v_sel ,
 
     loop at lt_cont into ls_cont .
       if lv_count ne sy-tabix.
-        concatenate lv_json '{"domainvaluetext":"'   ls_cont-domainvaluetext
-                            '","ddvalue":"' ls_cont-domainvalue '"},' into lv_json.
+        concatenate lv_json '{"ddtext":"'   ls_cont-ddtext
+                            '","ddvalue":"' ls_cont-domvalue_l '"},' into lv_json.
       else .
-        concatenate lv_json '{"domainvaluetext":"'   ls_cont-domainvaluetext
-                            '","ddvalue":"' ls_cont-domainvalue '"}' into lv_json.
+        concatenate lv_json '{"ddtext":"'   ls_cont-ddtext
+                            '","ddvalue":"' ls_cont-domvalue_l '"}' into lv_json.
       endif .
     endloop .
     concatenate  '[' lv_json ']' into lv_txt4.
@@ -885,4 +844,3 @@ types:BEGIN OF tt_07v_sel ,
   endif.
 
 endfunction.
-

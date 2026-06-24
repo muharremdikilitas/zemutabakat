@@ -18,8 +18,8 @@ function zem_f001_38.
 **
   data : begin of ls_c ,
            count type i,
-           netwr type p length 12 decimals 2,
-           waers like waers,
+           netwr type wrbtr,
+           waers type waers,
          end of ls_c ,
          lt_line      type table of bapi3007_2 with header line,
          ls_t005      type zem_t005,
@@ -123,13 +123,13 @@ function zem_f001_38.
       move : lt_line-bline_date        to t_senet-zfbdt ,
              lt_line-amt_doccur        to t_senet-netwr ,
              lt_line-currency          to t_senet-waers .
-      select boeno into t_senet-boeno from bsed up to 1 rows
-                                       where bukrs eq i_bukrs
-                                       and   belnr eq lt_line-doc_no
-                                       and   gjahr eq lt_line-fisc_year
-                  order by primary key.
-      endselect.
 
+SELECT SINGLE Cheque
+  FROM I_BillOfExchange
+  WHERE CompanyCode       = @i_bukrs
+    AND AccountingDocument = @lt_line-doc_no
+    AND FiscalYear        = @lt_line-fisc_year
+  INTO @t_senet-boeno.
 
       append t_senet .
 

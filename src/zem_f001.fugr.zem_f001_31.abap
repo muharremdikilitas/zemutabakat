@@ -118,12 +118,12 @@ function zem_f001_31.
           and seqno = ( select max( seqno ) from zem_t010  where accno = lv_accno and statu = 4 ).
 
 
-      loop at lt_t010 into ls_t010.
+      loop at lt_t010 into ls_t010.  "#EC CI_NESTED
 
         select * from zem_t003 into table lt_t003 where formn = ls_t010-formn and seqno = ls_t010-seqno. "#EC CI_ALL_FIELDS_NEEDED
 
         select * from zem_t008 up to 1 rows into ls_t008 where formn = ls_t010-formn and seqno = ls_t010-seqno. "#EC CI_ALL_FIELDS_NEEDED
-        endselect.
+        endselect.  "#EC CI_NOORDER
 
         lv_seq = ls_t010-seqno + 1.
         call function 'CONVERSION_EXIT_ALPHA_INPUT'
@@ -132,7 +132,7 @@ function zem_f001_31.
           importing
             output = lv_seq.
 
-        loop at  lt_t003 into ls_t003.
+        loop at  lt_t003 into ls_t003.  "#EC CI_NESTED
 
           ls_t003-seqno = lv_seq.
           ls_t003-mstat = '9'.
@@ -144,9 +144,11 @@ function zem_f001_31.
         data:
           ld_ev_guid_32	type guid_32.
 
-        call function 'GUID_CREATE'
-          importing
-            ev_guid_32 = ld_ev_guid_32.
+        try.
+            ld_ev_guid_32 = cl_system_uuid=>create_uuid_c32_static( ).
+          catch cx_uuid_error.
+            clear ld_ev_guid_32.
+        endtry.
 
         ls_t008-seqno = lv_seq.
         ls_t008-guuid = ld_ev_guid_32.
@@ -192,8 +194,4 @@ function zem_f001_31.
 
     move sy-subrc to e_subrc.
     if i_eimza = 'X'.
-      delete from zem_t015_eimza where parnr eq i_parnr.
-    endif.
-  endif.
-
-endfunction.
+      delete from zem_t

@@ -43,12 +43,9 @@ function zem_f001_58.
          ls_grafik           type zem_s052,
          ls_cost             type webtr,
          lt_grafik           type zem_tt046,
-         begin of ls_dd07t,
-           domainvalueposition type n length 4,
-           domainvaluetext     type c length 60,
-         end of ls_dd07t,
-         lt_dd07t like standard table of ls_dd07t,
+         lt_dd07t            type standard table of dd07t,
          lv_carp             type i,
+         ls_dd07t            type dd07t,
          lt_grafik_detay_list type zem_tt046,
          lt_grafik_list       type zem_tt046,
          lv_tabix            type sy-tabix,
@@ -61,8 +58,8 @@ function zem_f001_58.
 
 
 
-  select value_position as domainvalueposition, text as domainvaluetext, value_low as domainvalue from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DE_006' ) into table lt_dd07t where language = 'T'.
-  sort lt_dd07t by domainvalueposition.
+  select  * from dd07t into table lt_dd07t where domname = 'ZEM_DE_006' and ddlanguage = 'T'.  "#EC CI_NOORDER
+  sort lt_dd07t by valpos.
 
 *  select formn        "#ec needed
 *         seqno
@@ -79,7 +76,7 @@ function zem_f001_58.
 select accno budat dcoun ernam formn gjahr mstat mtype netwr perio seqno shkzg waers
    from zem_t003 into corresponding fields of table lt_t003 where gjahr eq i_gjahr and
                                                                               bukrs eq i_bukrs and
-                                                                              mtype eq i_mtype .
+                                                                              mtype eq i_mtype .  "#EC CI_NOORDER
 
 
 
@@ -112,25 +109,25 @@ select accno budat dcoun ernam formn gjahr mstat mtype netwr perio seqno shkzg w
     clear:ls_grafik_detay.
     condense ls_t003-netwr2 no-gaps.
     condense ls_t003-nettr2 no-gaps.
-    replace all occurrences of regex cl_abap_char_utilities=>cr_lf          in ls_t003-netwr2  with space.
-    replace all occurrences of regex cl_abap_char_utilities=>horizontal_tab in ls_t003-netwr2  with space.
-    replace all occurrences of regex cl_abap_char_utilities=>newline        in ls_t003-netwr2  with space.
-    replace all occurrences of regex cl_abap_char_utilities=>backspace      in ls_t003-netwr2  with space.
+    replace all occurrences of pcre cl_abap_char_utilities=>cr_lf          in ls_t003-netwr2  with space.
+    replace all occurrences of pcre cl_abap_char_utilities=>horizontal_tab in ls_t003-netwr2  with space.
+    replace all occurrences of pcre cl_abap_char_utilities=>newline        in ls_t003-netwr2  with space.
+    replace all occurrences of pcre cl_abap_char_utilities=>backspace      in ls_t003-netwr2  with space.
 
-    replace all occurrences of regex cl_abap_char_utilities=>cr_lf          in ls_t003-nettr2  with space.
-    replace all occurrences of regex cl_abap_char_utilities=>horizontal_tab in ls_t003-nettr2  with space.
-    replace all occurrences of regex cl_abap_char_utilities=>newline        in ls_t003-nettr2  with space.
-    replace all occurrences of regex cl_abap_char_utilities=>backspace      in ls_t003-nettr2  with space.
+    replace all occurrences of pcre cl_abap_char_utilities=>cr_lf          in ls_t003-nettr2  with space.
+    replace all occurrences of pcre cl_abap_char_utilities=>horizontal_tab in ls_t003-nettr2  with space.
+    replace all occurrences of pcre cl_abap_char_utilities=>newline        in ls_t003-nettr2  with space.
+    replace all occurrences of pcre cl_abap_char_utilities=>backspace      in ls_t003-nettr2  with space.
     sort lt_grafik by mstat waers.  "#EC CI_SORTLOOP
     read table lt_grafik into ls_grafik_detay with  key mstat = ls_t003-mstat waers = ls_t003-waers binary search .
     lv_tabix = sy-tabix.
 
     if sy-subrc ne 0.
       ls_grafik_detay-mstat = ls_t003-mstat.
-      data lv_valpos like ls_dd07t-domainvalueposition.
+      data lv_valpos like ls_dd07t-VALPOS.
       lv_valpos = ls_t003-mstat.
-      read table lt_dd07t into ls_dd07t with  key domainvalueposition = lv_valpos binary search.
-      ls_grafik_detay-mtext = ls_dd07t-domainvaluetext.
+      read table lt_dd07t into ls_dd07t with  key valpos = lv_valpos binary search.
+      ls_grafik_detay-mtext = ls_dd07t-ddtext.
       ls_grafik_detay-adet = 1.
       ls_grafik_detay-waers = ls_t003-waers.
     else.
@@ -257,7 +254,7 @@ select accno budat dcoun ernam formn gjahr mstat mtype netwr perio seqno shkzg w
 
     lv_tabix = sy-tabix.
     lv_netwr = lv_adet = lv_netwr_type = lv_adet_type = 0.
-    loop at lt_grafik_list  into ls_grafik .
+    loop at lt_grafik_list  into ls_grafik .  "#EC CI_NESTED
       lv_netwr = lv_netwr + ls_grafik-nettr.
       lv_adet  = lv_adet  + ls_grafik-adet.
     endloop.
@@ -292,7 +289,7 @@ select accno budat dcoun ernam formn gjahr mstat mtype netwr perio seqno shkzg w
 
   create object lcl_serializer
     exporting
-      iv_data = lt_grafik_list.
+      i_data = lt_grafik_list.
   lcl_serializer->serialize( ).
   e_grafik  = lcl_serializer->get_data( ) .
 
@@ -377,14 +374,14 @@ select accno budat dcoun ernam formn gjahr mstat mtype netwr perio seqno shkzg w
 
   create object lcl_serializer
     exporting
-      iv_data = lt_grafik_oran.
+      i_data = lt_grafik_oran.
   lcl_serializer->serialize( ).
   e_grafik_tutar  = lcl_serializer->get_data( ) .
 
 
   create object lcl_serializer
     exporting
-      iv_data = lt_grafik_adet.
+      i_data = lt_grafik_adet.
   lcl_serializer->serialize( ).
   e_grafik_adet  = lcl_serializer->get_data( ) .
 
@@ -392,4 +389,3 @@ select accno budat dcoun ernam formn gjahr mstat mtype netwr perio seqno shkzg w
 
 
 endfunction.
-

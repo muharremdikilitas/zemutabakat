@@ -11,12 +11,12 @@ CLASS lcl_main DEFINITION DEFERRED.
 DATA : go_main TYPE REF TO lcl_main.
 
 TYPES : BEGIN OF ty_sel,
-          bukrs TYPE bukrs,
-          budat TYPE datum,
-          waers TYPE waers,
-          kunnr TYPE kunnr,
-          lifnr TYPE lifnr,
-          umskz TYPE umskz,
+          bukrs TYPE bkpf-bukrs,
+          budat TYPE bkpf-budat,
+          waers TYPE bkpf-waers,
+          kunnr TYPE kna1-kunnr,
+          lifnr TYPE lfa1-lifnr,
+          umskz TYPE bseg-umskz,
         END OF ty_sel.
 
 DATA : gs_sel TYPE ty_sel.

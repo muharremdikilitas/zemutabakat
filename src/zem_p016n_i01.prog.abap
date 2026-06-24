@@ -3,29 +3,32 @@
 *&---------------------------------------------------------------------*
 type-pools : iconn .
 
+"tables :  kna1, knb1 , bkpf , bseg .
+
 class  : lcl_report definition deferred.
+
+
+
+  types: BEGIN OF ty_char1_range,
+    sign type c length 1,
+    option type c length 2,
+    low type c length 1,
+    high type c length 1,
+END OF ty_char1_range.
+
+types tt_char1_range type STANDARD TABLE OF ty_char1_range WITH EMPTY KEY.
+
 
 data   : go_report type ref to lcl_report.
 
-types: begin of ty_char1_range,
-         sign   type c length 1,
-         option type c length 2,
-         low    type c length 1,
-         high   type c length 1,
-       end of ty_char1_range,
-       tt_char1_range type standard table of ty_char1_range with empty key.
+data : gr_loevm    type tt_char1_range ,
+         gr_bloevm type tt_char1_range ,
+         gr_sperr  type tt_char1_range ,
+         gr_bsperr type tt_char1_range .
+"         gr_budat  for bkpf-budat .
 
-types: begin of ty_salv_layout_key,
-         report type syrepid,
-         handle type c length 4,
-       end of ty_salv_layout_key.
-
-data: gr_loevm       type tt_char1_range,
-      gr_bloevm      type tt_char1_range,
-      gr_sperr       type tt_char1_range,
-      gr_bsperr      type tt_char1_range,
-      p_dummy_kunnr  type kunnr,
-      p_dummy_ktokd  type ktokd,
-      p_dummy_akont  type saknr,
-      p_dummy_umskz  type umskz,
-      p_dummy_monat  type monat.
+data :gv_dummy_kunnr type kunnr,
+      gv_dummy_ktokd type ktokd,
+      gv_dummy_akont type saknr,
+      gv_dummy_umskz type umskz,
+      gv_dummy_monat type monat.

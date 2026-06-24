@@ -21,9 +21,9 @@ CLASS lcl_main DEFINITION.
             END OF ty_param.
 
     TYPES : BEGIN OF ty_ekstre_hash,
-              bldat   TYPE datum,
-              xblnr   TYPE xblnr1,
-              waers   TYPE waers,
+              bldat   TYPE bkpf-bldat,
+              xblnr   TYPE bkpf-xblnr,
+              waers   TYPE bkpf-waers,
               debit   TYPE netwr,
               credt   TYPE netwr,
               belnr   TYPE belnr_d,
@@ -209,7 +209,7 @@ CLASS lcl_main IMPLEMENTATION.
       lv_begin = lv_end + 1.
       lv_end   = lv_begin + lv_max_rows.
 
-      LOOP AT lt_exceldata ASSIGNING <ls_exceldata>.
+      LOOP AT lt_exceldata ASSIGNING <ls_exceldata>.  "#EC CI_NESTED
         AT NEW row.
           APPEND INITIAL LINE TO mt_xls ASSIGNING <ls_xls>.
         ENDAT.
@@ -299,15 +299,9 @@ CLASS lcl_main IMPLEMENTATION.
 
     CASE mv_koart.
       WHEN 'D'.
-        select single customername
-          from i_customer
-          where customer = @ms_param-kunnr
-          into @ms_param-name1.
+        SELECT SINGLE name1 FROM kna1 INTO ms_param-name1 WHERE kunnr = ms_param-kunnr.
       WHEN 'K'.
-        select single suppliername
-          from i_supplier
-          where supplier = @ms_param-lifnr
-          into @ms_param-name1.
+        SELECT SINGLE name1 FROM lfa1 INTO ms_param-name1 WHERE lifnr = ms_param-lifnr.
     ENDCASE.
 
   ENDMETHOD.

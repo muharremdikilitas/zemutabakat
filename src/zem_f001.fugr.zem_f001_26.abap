@@ -25,7 +25,7 @@ function zem_f001_26.
 *"----------------------------------------------------------------------
 
 
-  data : "lv_mtext      type c length 60,
+  data : "lv_mtext      type dd07t-ddtext,
          lv_nettr      type char20,
          lv_netwr      type char20,
          lv_valtr      type char20,
@@ -89,7 +89,7 @@ function zem_f001_26.
     MTYPE
     ZFRMT
      from zem_t039 into ls_t039 up to 1 rows where bukrs = i_accdata-bukrs "#EC CI_ALL_FIELDS_NEEDED
-                                                     and mtype = i_accdata-mtype.
+                                                     and mtype = i_accdata-mtype.  "#EC CI_NOORDER
   endselect.
 
   if i_sender is initial .
@@ -120,7 +120,7 @@ function zem_f001_26.
   gv_mail_sender = i_accdata-mtype.
   if i_accdata-mtype eq '01' or i_accdata-mtype eq '06' .
 
-    select single country from i_customer where customer eq @i_accdata-accno into @lv_land1.
+    select single country from i_customer into @lv_land1 where customer = @i_accdata-accno.
 
     lv_seqnr = 144.
     if i_accdata-mtype eq '06'.
@@ -129,7 +129,7 @@ function zem_f001_26.
 
   elseif i_accdata-mtype eq '02' or i_accdata-mtype eq '07'.
 
-    select single country from i_supplier where supplier eq @i_accdata-accno into @lv_land1.
+    select single country from i_supplier into @lv_land1 where supplier = @i_accdata-accno.
 
     lv_seqnr = 143.
     if i_accdata-mtype eq '07'.
@@ -140,20 +140,14 @@ function zem_f001_26.
     lv_seqnr = 330.
 
     if i_accdata-accno is not initial.
-      select single country from i_customer where customer eq @i_accdata-accno into @lv_land1.
+      select single country from i_customer into @lv_land1 where customer = @i_accdata-accno.
       if sy-subrc ne 0.
-        select single country from i_supplier where supplier eq @i_accdata-accno into @lv_land1.
+        select single country from i_supplier into @lv_land1 where supplier = @i_accdata-accno.
       endif.
     else.
-      select single country
-        from i_customer
-        where taxnumber2 eq @i_accdata-stcd2
-        into @lv_land1.
+      select single country from i_customer into @lv_land1 where taxnumber2 = @i_accdata-stcd2.
       if sy-subrc ne 0.
-        select single country
-          from i_supplier
-          where taxnumber2 eq @i_accdata-stcd2
-          into @lv_land1.
+        select single country from i_supplier into @lv_land1 where taxnumber2 = @i_accdata-stcd2.
       endif.
     endif.
 
@@ -189,7 +183,7 @@ function zem_f001_26.
   clear:ls_fields. read table t_fields into ls_fields with key name = 'bpid'       binary search. lv_bpid = ls_fields-value.
 
   clear:ls_cariekran.
-  select tcurr from zem_t032 into ls_cariekran where bukrs = i_accdata-bukrs and mtype = i_accdata-mtype.
+  select tcurr from zem_t032 into ls_cariekran where bukrs = i_accdata-bukrs and mtype = i_accdata-mtype.  "#EC CI_NOORDER
 endselect.
 
   if i_forgetx ne 'X'.
@@ -405,7 +399,7 @@ endselect.
 
           modify zem_t008.
 
-          loop at  gt_receipt into gs_receipt.
+          loop at  gt_receipt into gs_receipt.  "#EC CI_NESTED
 
             move : zem_t008-formn   to zem_t010-formn ,
                    zem_t008-seqno   to zem_t010-seqno ,
@@ -500,7 +494,7 @@ endselect.
 
         modify zem_t008.
 
-        loop at  gt_receipt into gs_receipt.
+        loop at  gt_receipt into gs_receipt.  "#EC CI_NESTED
 
           move : zem_t008-formn   to zem_t010-formn ,
                  zem_t008-seqno   to zem_t010-seqno ,
@@ -520,7 +514,7 @@ endselect.
 
   elseif i_forgetx eq 'X'.
 
-    select  aprpg from zem_t005 into gv_url up to 1 rows where bukrs eq i_accdata-bukrs. endselect.
+    select  aprpg from zem_t005 into gv_url up to 1 rows where bukrs eq i_accdata-bukrs. endselect.  "#EC CI_NOORDER
 
 
     select formn into lv_formn from zem_t003 up to 1 rows
@@ -537,7 +531,7 @@ endselect.
 *      ENDSELECT.
 
     select  * from zem_t008 into ls_t008 UP TO 1 ROWS where formn eq lv_formn  and seqno eq lv_seqno  and gsber eq i_gsber . "#EC CI_ALL_FIELDS_NEEDED
-ENDSELECT.
+ENDSELECT.  "#EC CI_NOORDER
     lv_guuid = ls_t008-guuid.
     if ls_t005-clive is initial or ls_t005-clive eq 0.
       ls_t008-endda = '99991231' .
@@ -557,7 +551,7 @@ ENDSELECT.
     endif.
 
  clear:lv_exttr_dw.
-    loop at gt_receipt into gs_receipt .
+    loop at gt_receipt into gs_receipt .  "#EC CI_NESTED
     .
       select  ekxwr    "#EC CI_ALL_FIELDS_NEEDED
         into lv_exttr_dw
@@ -609,7 +603,7 @@ ENDSELECT.
 
 
   select * from zem_t001 into corresponding fields of ls_t001 where spras eq lv_gmlang and seqnr gt 142. "#EC CI_ALL_FIELDS_NEEDED
-    append ls_t001 to lt_t001.
+    append ls_t001 to lt_t001.  "#EC CI_NOORDER
   endselect.
   clear: ls_t001.
 
@@ -618,10 +612,8 @@ ENDSELECT.
   select single name1 from zem_t005 into lv_msubject where bukrs eq i_accdata-bukrs.
 
   if lv_msubject is initial.
-    select single companycodename
-      from i_companycode
-      where companycode eq @i_accdata-bukrs
-      into @lv_msubject.
+    select single butxt from t001 into lv_msubject
+                       where bukrs eq i_accdata-bukrs.
   endif.
 
   read table lt_t001 into ls_t001 with key spras = lv_gmlang seqnr = lv_seqnr binary search.
@@ -650,7 +642,7 @@ ENDSELECT.
 
 
 
-  loop at  gt_receipt into gs_receipt.
+  loop at  gt_receipt into gs_receipt.  "#EC CI_NESTED
 
     if gt_receipt_eimza[] is not initial.
       update zem_t010 set eimza = '1' where formn = lv_formn and seqno = lv_seqno and parnr = gs_receipt-parnr.
@@ -668,7 +660,7 @@ ENDSELECT.
       tables
         lines    = gt_lines.
 
-    loop at  gt_lines.
+    loop at  gt_lines.  "#EC CI_NESTED
 
       case sy-tabix.
         when 18  . concatenate '<td width="60" height="100" bgcolor="#' zem_t013-hbgclr '">' into gs_objtxt-line.
@@ -695,9 +687,14 @@ ENDSELECT.
           concatenate text-002 ls_t001-textl i_accdata-name1 text-003 into gs_objtxt-line separated by space.
         when 80  .
 
+          TYPES: BEGIN OF ty_swastrtab,
+         len TYPE int4,
+         str TYPE c LENGTH 255,
+       END OF ty_swastrtab.
+
           data : lv_metin type string,
-                 lt_metin type standard table of  swastrtab,
-                 ls_metin type  swastrtab.
+                 lt_metin type standard table of  ty_swastrtab,
+                 ls_metin type  ty_swastrtab.
 
           if i_forgetx = 'X'.
             if zem_t013-mctxre ne space.
@@ -716,7 +713,7 @@ ENDSELECT.
             tables
               string_components    = lt_metin.
 
-          loop at lt_metin into ls_metin.
+          loop at lt_metin into ls_metin.  "#EC CI_NESTED
             gs_objtxt-line = ls_metin-str.
             append gs_objtxt-line to gt_objtxt . clear gs_objtxt-line .
           endloop.
@@ -807,7 +804,7 @@ ENDSELECT.
         when 105 .
 
           if lv_seqnr ne 291 and lv_seqnr ne 301.
-            loop at t_recdtl.
+            loop at t_recdtl.  "#EC CI_NESTED
 
               case t_recdtl-shkzg.
                 when 'H'.
@@ -1042,3 +1039,4 @@ ENDSELECT.
   clear: gt_receipt[], gt_receipt.
 
 endfunction.
+                       

@@ -33,7 +33,7 @@ data :  gv_file          type string,
         gr_gv_sender       type ref to if_sender_bcs,
         gt_contents     type soli_tab,
         gv_attach_name  type c length 50,
-        gv_subject       type so_obj_des,
+        gv_subject       type c length 50,
         gr_document      type ref to cl_document_bcs,
         gr_send_request      type ref to cl_bcs,
 "        gv_filename     type string,
@@ -445,17 +445,17 @@ try.
   i_importance = '1'
   i_text       = gt_contents ).
 
-  catch cx_root into data(lyx).
-    message lyx->GET_text( ) type 'S' DISPLAY LIKE 'E'.
+  catch cx_root into data(lv_data).
+    message lv_data->GET_text( ) type 'S' DISPLAY LIKE 'E'.
     ENDTRY.
 
 endform.                              "form create_doc
 
 ***
 
-form get_file using iv_gv_attch type string.
+form get_file using i_gv_attch type string.
 
-  move iv_gv_attch to gv_file.
+  move i_gv_attch to gv_file.
 
 ***Upload the file in binary format...
   call function 'GUI_UPLOAD'
@@ -500,10 +500,10 @@ endform.                              "form get_file
 
 ***
 
-form add_gv_attch_to_doc using iv_gv_attch type string.
+form add_gv_attch_to_doc using i_gv_attch type string.
 
 
-  perform split_file_name using    iv_gv_attch
+  perform split_file_name using    i_gv_attch
                           changing gv_attach_name.
 
   try.
@@ -515,8 +515,8 @@ form add_gv_attch_to_doc using iv_gv_attch type string.
       i_attachment_subject = gv_attach_name
       i_att_content_hex    = gt_mailhex.
 
-    catch cx_root into data(lmx).
-      message lmx->GET_text( ) type 'S' DISPLAY LIKE 'E'.
+    catch cx_root into data(lv_data).
+      message lv_data->GET_text( ) type 'S' DISPLAY LIKE 'E'.
       ENDTRY.
 
 
@@ -524,8 +524,8 @@ endform.                             "form add_gv_attch_to_doc
 
 ***
 
-form split_file_name using    iv_full_name type string
-                     changing cv_file_name type c length 50.
+form split_file_name using    i_full_name type string
+                     changing c_file_name type c.
 
 
   data :  lv_index  type i,
@@ -535,14 +535,14 @@ form split_file_name using    iv_full_name type string
           lv_tmp_fl type string.
 
 
-  lv_length = strlen( iv_full_name ).
+  lv_length = strlen( i_full_name ).
 
   lv_index = lv_length - 1.
 
 
   while lv_index >= 0 and lv_char ne '\'.
 
-    lv_char = iv_full_name+lv_index(1).
+    lv_char = i_full_name+lv_index(1).
 
     if lv_char ne '\'.
 
@@ -568,13 +568,13 @@ form split_file_name using    iv_full_name type string
 
   while lv_index < lv_length.
 
-    concatenate lv_tmp_fl iv_full_name+lv_index(1) into lv_tmp_fl.
+    concatenate lv_tmp_fl i_full_name+lv_index(1) into lv_tmp_fl.
 
     add 1 to lv_index.
 
   endwhile.
 
-  cv_file_name = lv_tmp_fl.
+  c_file_name = lv_tmp_fl.
 
 endform.                          "form split_file_name
 
@@ -664,8 +664,8 @@ form send_mail.
       receiving
       result              = gv_result ).
 
-       catch cx_root into data(ldx) .
-              message ldx->GET_text( ) type 'S' DISPLAY LIKE 'E'.
+       catch cx_root into data(lv_data) .
+              message lv_data->GET_text( ) type 'S' DISPLAY LIKE 'E'.
               endtry.
 
 

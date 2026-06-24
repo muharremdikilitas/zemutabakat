@@ -1,4 +1,4 @@
-function zem_f001_30.
+FUNCTION zem_f001_30.
 *"----------------------------------------------------------------------
 *"*"Local Interface:
 *"  IMPORTING
@@ -26,114 +26,107 @@ function zem_f001_30.
 *"     VALUE(E_KEYBL_CUS) TYPE  ZEM_TT047
 *"----------------------------------------------------------------------
 
-  data : lls_bitems           type bapi3007_2,
-         lls_bitems2          type bapi3007_2,
-         lt_bitems           type table of bapi3007_2,
-         lt_bitems_tmp_main  type table of bapi3007_2,
-         lt_satitms_main     type table of bapi3008_2,
-         ls_satitms          type bapi3008_2,
-         ls_keyblnc          type bapi3007_3,
-         lt_keyblnc          type table of bapi3007_3,
-         lt_keyblnc_tmp_main type table of bapi3007_3,
-        " ls_keyblnc_tmp      type bapi3007_3,
-         lt_satkbln_main     type table of bapi3008_3,
-"         ls_satkbln          type bapi3008_3,
-         ls_rtitems          type zem_s026,
-         ls_umskz            type zem_s016,
-         lv_umscn            type i,
-         ls_titems           type zem_s026,
-         lv_tabix            type sy-tabix,
-         lv_kunnr             type kunnr,
-         lv_lpix             type sy-tabix,
-"         lv_lifnr            type lifnr,
-         lv_tcode            type sytcode,
-         ls_fields           type ihttpnvp,
-         lv_subitem          type c,
-         lv_vkncol           type c,
-         lv_cancellation     type c,
-         lv_tcknvkn          type char11,
-         lv_tplmx            type zem_t005-tplmx,
-         lt_kunnr            type zem_tt001 ,
-         ls_kunnr            type zem_s001,
-         lv_datefrom         type bapi3007-from_date,
-         lv_now              type d,
-         lt_t023             type table of zem_t023 ,
-         ls_t023             type zem_t023 ,
-         lt_umskz            type standard table of zem_t024,
-         lv_belnr type belnr_d,
+  DATA : lls_bitems          TYPE bapi3007_2,
+         lls_bitems2         TYPE bapi3007_2,
+         lt_bitems           TYPE TABLE OF bapi3007_2,
+         lt_bitems_tmp_main  TYPE TABLE OF bapi3007_2,
+         lt_satitms_main     TYPE TABLE OF bapi3008_2,
+         ls_satitms          TYPE bapi3008_2,
+         ls_keyblnc          TYPE bapi3007_3,
+         lt_keyblnc          TYPE TABLE OF bapi3007_3,
+         lt_keyblnc_tmp_main TYPE TABLE OF bapi3007_3,
+         " ls_keyblnc_tmp      type bapi3007_3,
+         lt_satkbln_main     TYPE TABLE OF bapi3008_3,
+         "         ls_satkbln          type bapi3008_3,
+         ls_rtitems          TYPE zem_s026,
+         ls_umskz            TYPE zem_s016,
+         lv_umscn            TYPE i,
+         ls_titems           TYPE zem_s026,
+         lv_tabix            TYPE sy-tabix,
+         lv_kunnr            TYPE kunnr,
+         lv_lpix             TYPE sy-tabix,
+         "         lv_lifnr            type lifnr,
+         lv_tcode            TYPE bkpf-tcode,
+         ls_fields           TYPE ihttpnvp,
+         lv_subitem          TYPE c,
+         lv_vkncol           TYPE c,
+         lv_cancellation     TYPE c,
+         lv_tcknvkn          TYPE char11,
+         lv_tplmx            TYPE zem_t005-tplmx,
+         lt_kunnr            TYPE zem_tt001,
+         ls_kunnr            TYPE zem_s001,
+         lv_datefrom         TYPE bapi3007-from_date,
+         lv_now              TYPE d,
+         lt_t023             TYPE TABLE OF zem_t023,
+         ls_t023             TYPE zem_t023,
+         lt_umskz            TYPE STANDARD TABLE OF zem_t024,
+         lt_t074t            TYPE STANDARD TABLE OF t074t,
+         lv_belnr            TYPE belnr_d,
 
 
-         begin of lt_paytab occurs 0 ,
-           bukrs type bukrs,
-           belnr type belnr_d,
-           gjahr type gjahr,
-           buzei type buzei,
-           vadat type datum,
-         end of lt_paytab,
+         BEGIN OF lt_paytab OCCURS 0 ,
+           bukrs TYPE bukrs,
+           belnr TYPE belnr_d,
+           gjahr TYPE gjahr,
+           buzei TYPE buzei,
+           vadat TYPE datum,
+         END OF lt_paytab,
 
-         begin of lt_kna1 occurs 0 ,
-           kunnr type kunnr,
-         end of lt_kna1 ,
+         BEGIN OF lt_kna1 OCCURS 0 ,
+           kunnr TYPE kna1-kunnr,
+         END OF lt_kna1 ,
 
-         begin of lt_lfa1 occurs 0 ,
-           lifnr type lifnr,
-         end of lt_lfa1 ,
+         BEGIN OF lt_lfa1 OCCURS 0 ,
+           lifnr TYPE lfa1-lifnr,
+         END OF lt_lfa1 ,
 
-        " ls_t005  type zem_t005,
+         " ls_t005  type zem_t005,
 
-         lt_t049  type standard table of zem_t049,
-         ls_t049  type zem_t049,
-         begin of lt_t003 occurs 0,
-           blart type blart,
-           ltext type c length 50,
-         end of lt_t003,
-         lt_t003k type tfk003t occurs 0 with header line.
-
-  data: begin of lt_t074t occurs 0,
-          shbkz type umskz,
-          ltext type c length 50,
-        end of lt_t074t.
+         lt_t049  TYPE STANDARD TABLE OF zem_t049,
+         ls_t049  TYPE zem_t049,
+         lt_t003  TYPE t003t OCCURS 0 WITH HEADER LINE,
+         lt_t003k TYPE tfk003t OCCURS 0 WITH HEADER LINE.
 
 
- " select single * into ls_t005 from zem_t005 where bukrs eq i_bukrs. "#EC CI_ALL_FIELDS_NEEDED
-  select MANDT
-BUKRS
-BTYPE
-BLART  into table  lt_t049 from zem_t049 where bukrs eq i_bukrs and btype = 'D'. "#EC CI_ALL_FIELDS_NEEDED
+  " select single * into ls_t005 from zem_t005 where bukrs eq i_bukrs. "#EC CI_ALL_FIELDS_NEEDED
+  SELECT mandt
+bukrs
+btype
+blart  INTO TABLE  lt_t049 FROM zem_t049 WHERE bukrs EQ i_bukrs AND btype = 'D'. "#EC CI_ALL_FIELDS_NEEDED
 
 
-  ranges: lr_umskz for umskz     ,
-          lr_waers for waers     ,
-          lr_t023  for zem_t023-blart .
+  RANGES: lr_umskz FOR bseg-umskz     ,
+          lr_waers FOR bkpf-waers     ,
+          lr_t023  FOR zem_t023-blart .  "#EC CI_NOORDER
 
 
 
-  field-symbols: <ls_umskz1> like line of lt_umskz,
-                 <ls_t074t1> like line of lt_t074t,
-                 <ls_umskz2> like line of lt_umskz,
-                 <ls_t074t2> like line of lt_t074t,
-                 <ls_umskz3> like line of lt_umskz,
-                 <ls_t074t3> like line of lt_t074t,
-                 <ls_umskz4> like line of lt_umskz,
-                 <ls_t074t4> like line of lt_t074t,
-                 <ls_umskz5> like line of lt_umskz,
-                 <ls_t074t5> like line of lt_t074t.
+  FIELD-SYMBOLS: <ls_umskz1> LIKE LINE OF lt_umskz,
+                 <ls_t074t1> LIKE LINE OF lt_t074t,
+                 <ls_umskz2> LIKE LINE OF lt_umskz,
+                 <ls_t074t2> LIKE LINE OF lt_t074t,
+                 <ls_umskz3> LIKE LINE OF lt_umskz,
+                 <ls_t074t3> LIKE LINE OF lt_t074t,
+                 <ls_umskz4> LIKE LINE OF lt_umskz,
+                 <ls_t074t4> LIKE LINE OF lt_t074t,
+                 <ls_umskz5> LIKE LINE OF lt_umskz,
+                 <ls_t074t5> LIKE LINE OF lt_t074t.
 
 
-  data: ls_temp type string,
-        ls_leng type i.
+  DATA: ls_temp TYPE string,
+        ls_leng TYPE i.
 
-if lv_subitem = abap_true.
-  endif.
+  IF lv_subitem = abap_true.
+  ENDIF.
 
-"data lv_mandt type mandt.
-  clear: ls_fields.
+  "data lv_mandt type mandt.
+  CLEAR: ls_fields.
 
-  sort t_fields by name.
-  read table t_fields into ls_fields with key  name = 'subitem' binary search.
-  if  ls_fields-value is not initial.
+  SORT t_fields BY name.
+  READ TABLE t_fields INTO ls_fields WITH KEY  name = 'subitem' BINARY SEARCH.
+  IF  ls_fields-value IS NOT INITIAL.
     lv_subitem = 'X'.
-  elseif i_formn is not initial and i_seqno is not initial .
+  ELSEIF i_formn IS NOT INITIAL AND i_seqno IS NOT INITIAL .
 
 *    select  mandt from zem_t003 UP TO 1 ROWS into lv_mandt   "#EC WRITE_OK
 *      where formn eq i_formn
@@ -142,267 +135,238 @@ if lv_subitem = abap_true.
 *      ORDER BY PRIMARY KEY.
 *      ENDSELECT.
 
-    if sy-subrc eq 0 . lv_subitem = 'X'. endif .
-  endif.
+    IF sy-subrc EQ 0 . lv_subitem = 'X'. ENDIF .
+  ENDIF.
 
 *ters kayıt tiki
-  clear: ls_fields.
-  read table t_fields into ls_fields with key  name = 'ters' binary search.
-  if  ls_fields-value is not initial.
+  CLEAR: ls_fields.
+  READ TABLE t_fields INTO ls_fields WITH KEY  name = 'ters' BINARY SEARCH.
+  IF  ls_fields-value IS NOT INITIAL.
     lv_cancellation = 'X'.
-  endif.
+  ENDIF.
 
 *tckn vkn
-  clear: ls_fields.
-  read table t_fields into ls_fields with key  name = 'tcknvkn' binary search.
-  if  ls_fields-value is not initial.
+  CLEAR: ls_fields.
+  READ TABLE t_fields INTO ls_fields WITH KEY  name = 'tcknvkn' BINARY SEARCH.
+  IF  ls_fields-value IS NOT INITIAL.
     lv_tcknvkn = ls_fields-value.
-  endif.
+  ENDIF.
 
 *ortak vkn tiki
-  clear: ls_fields.
-  read table t_fields into ls_fields with key  name = 'vkncol' binary search.
-  if  ls_fields-value is not initial.
+  CLEAR: ls_fields.
+  READ TABLE t_fields INTO ls_fields WITH KEY  name = 'vkncol' BINARY SEARCH.
+  IF  ls_fields-value IS NOT INITIAL.
     lv_vkncol = 'X'.
-  endif.
+  ENDIF.
 
-  call function 'CONVERSION_EXIT_ALPHA_INPUT'
-    exporting
+  CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+    EXPORTING
       input  = i_kunnr
-    importing
+    IMPORTING
       output = lv_kunnr.
 
+  SELECT  * FROM kna1                         "#EC CI_ALL_FIELDS_NEEDED
+                  INTO CORRESPONDING FIELDS OF e_detail  UP TO 1 ROWS
+                  WHERE kunnr EQ lv_kunnr..  "#EC CI_NOORDER
+  ENDSELECT.
 
-  if lv_kunnr is not initial .
-    select single customer as kunnr,
-                  customername as name1,
-                  taxnumber1 as stcd1,
-                  taxnumber2 as stcd2,
-                  country as land1,
-                  language as spras
-      from i_customer
-      where customer eq @lv_kunnr
-      into corresponding fields of @e_detail.
-  else .
-    select single customer as kunnr,
-                  customername as name1,
-                  taxnumber1 as stcd1,
-                  taxnumber2 as stcd2,
-                  country as land1,
-                  language as spras
-      from i_customer
-      where taxnumber2 eq @lv_tcknvkn
-      into corresponding fields of @e_detail.
 
-  endif .
+  IF lv_kunnr IS NOT INITIAL.
 
-  select customer as kunnr
-    from i_customer
-    where customer eq @lv_kunnr
-    into corresponding fields of table @lt_kna1.
+SELECT SINGLE Customer   AS kunnr,
+              CustomerName AS name1,
+              Country      AS land1
+  FROM I_Customer
+  WHERE Customer = @lv_kunnr
+  INTO @e_detail.
 
-  if lv_tcknvkn is not initial . " VKN girilmişse ..
-    select customer as kunnr
-      from i_customer
-      where taxnumber2 eq @lv_tcknvkn
-      into corresponding fields of table @lt_kna1.
-    if i_satitems eq 'X'. " VKN de satıcı kalemleride istenmişse ..
-      select supplier as lifnr
-        from i_supplier
-        where taxnumber2 eq @lv_tcknvkn
-        into corresponding fields of table @lt_lfa1.
-    endif .
-  endif .
+  ELSE.
 
-  if lv_vkncol eq 'X' . " Ortak VKN girilmişse ..
-    select single taxnumber2
-      from i_customer
-      where customer eq @lv_kunnr
-      into @lv_tcknvkn.
 
-    select customer as kunnr
-      from i_customer
-      where taxnumber2 eq @lv_tcknvkn
-      into corresponding fields of table @lt_kna1.
-    if i_satitems eq 'X'. " VKN de satıcı kalemleride istenmişse ..
-      select supplier as lifnr
-        from i_supplier
-        where taxnumber2 eq @lv_tcknvkn
-        into corresponding fields of table @lt_lfa1.
-    endif .
-  endif .
+SELECT SINGLE Customer   AS kunnr,
+              CustomerName AS name1,
+              Country      AS land1
+      FROM I_Customer
+      WHERE TaxNumber2 = @lv_tcknvkn
+      INTO CORRESPONDING FIELDS OF @e_detail.
 
-  if lt_kunnr is not INITIAL.
-    endif.
+  ENDIF.
+
+  SELECT * FROM kna1 INTO CORRESPONDING FIELDS OF TABLE lt_kna1 WHERE kunnr EQ lv_kunnr . "#EC CI_ALL_FIELDS_NEEDED
+
+  IF lv_tcknvkn IS NOT INITIAL . " VKN girilmişse ..
+    SELECT * FROM kna1 INTO CORRESPONDING FIELDS OF TABLE lt_kna1 WHERE stcd2 EQ lv_tcknvkn . "#EC CI_ALL_FIELDS_NEEDED
+    IF i_satitems EQ 'X'. " VKN de satıcı kalemleride istenmişse ..
+      SELECT * FROM lfa1 INTO CORRESPONDING FIELDS OF TABLE lt_lfa1 WHERE stcd2 EQ lv_tcknvkn . "#EC CI_ALL_FIELDS_NEEDED
+    ENDIF .  "#EC CI_NOORDER
+  ENDIF .
+
+  IF lv_vkncol EQ 'X' . " Ortak VKN girilmişse ..
+    SELECT  stcd2 FROM kna1 INTO lv_tcknvkn  UP TO 1 ROWS  WHERE kunnr EQ lv_kunnr .ENDSELECT.  "#EC CI_NOORDER
+
+    SELECT * FROM kna1 INTO CORRESPONDING FIELDS OF TABLE lt_kna1 WHERE stcd2 EQ lv_tcknvkn . "#EC CI_ALL_FIELDS_NEEDED
+    IF i_satitems EQ 'X'. " VKN de satıcı kalemleride istenmişse ..
+      SELECT * FROM lfa1 INTO CORRESPONDING FIELDS OF TABLE lt_lfa1 WHERE stcd2 EQ lv_tcknvkn . "#EC CI_ALL_FIELDS_NEEDED
+    ENDIF .  "#EC CI_NOORDER
+  ENDIF .
+
+  IF lt_kunnr IS NOT INITIAL.
+  ENDIF.
 
 
 
-  if lv_tcknvkn is initial and lv_vkncol ne 'X' . " VKN'siz süreç ..
+  IF lv_tcknvkn IS INITIAL AND lv_vkncol NE 'X' . " VKN'siz süreç ..
     lt_kna1-kunnr = lv_kunnr .
 
     ls_kunnr-low = lv_kunnr.
     ls_kunnr-sign = 'I'.
-    ls_kunnr-OPTION = 'EQ'.
+    ls_kunnr-option = 'EQ'.
 
-    append ls_kunnr to lt_kunnr.
-
-
-    if i_satitems eq 'X'.
-      select supplier as lifnr
-        from i_customer
-        where customer eq @lv_kunnr
-        into corresponding fields of table @lt_lfa1.
-    endif .
-  endif .
+    APPEND ls_kunnr TO lt_kunnr.
 
 
-  select MANDT
-BTYPE
-UMSKZ
-SPRAS
-UMTXT
- from zem_t024 into table lt_umskz.
-  select umskz as shbkz,
-         umtxt as ltext
-    from zem_t024
-    into corresponding fields of table lt_t074t
-    where btype = 'D'
-      and spras = 'T'
-    order by primary key.
+    IF i_satitems EQ 'X'.
+      SELECT lifnr FROM kna1 INTO CORRESPONDING FIELDS OF TABLE lt_lfa1 WHERE kunnr EQ lv_kunnr .  "#EC CI_NOORDER
+    ENDIF .
+  ENDIF .
 
 
-  if i_waers is not initial.
-    move 'I'  to lr_waers-sign.
-    move 'EQ' to lr_waers-option.
-    move i_waers to lr_waers-low.
-    append lr_waers.
-  endif.
+  SELECT mandt
+btype
+umskz
+spras
+umtxt
+ FROM zem_t024 INTO TABLE lt_umskz.  "#EC CI_NOORDER
+  SELECT * FROM t074t    INTO TABLE lt_t074t WHERE koart EQ 'D' AND spras EQ 'T' ORDER BY PRIMARY KEY. "#EC CI_ALL_FIELDS_NEEDED
 
 
-  move i_datefrom to lv_now.
+  IF i_waers IS NOT INITIAL.
+    MOVE 'I'  TO lr_waers-sign.
+    MOVE 'EQ' TO lr_waers-option.
+    MOVE i_waers TO lr_waers-low.
+    APPEND lr_waers.
+  ENDIF.
+
+
+  MOVE i_datefrom TO lv_now.
   lv_now = lv_now - 1.
-  move lv_now to lv_datefrom.
+  MOVE lv_now TO lv_datefrom.
 
-  select accountingdocumenttype     as blart,
-         AccountingDocumentTypeName as ltext
-    from i_accountingdocumenttypetext
-    where language eq @e_detail-spras
-    order by primary key
-    into corresponding fields of table @lt_t003.
-  select * from tfk003t into table lt_t003k where spras eq e_detail-spras order by primary key . "#EC CI_ALL_FIELDS_NEEDED
+  SELECT * FROM t003t INTO TABLE lt_t003 WHERE spras EQ e_detail-spras    ORDER BY PRIMARY KEY. "#EC CI_ALL_FIELDS_NEEDED
+  SELECT * FROM tfk003t INTO TABLE lt_t003k WHERE spras EQ e_detail-spras ORDER BY PRIMARY KEY . "#EC CI_ALL_FIELDS_NEEDED
 
 
-  if i_extrx eq 'X'. " Devir bakiyesi ..
+  IF i_extrx EQ 'X'. " Devir bakiyesi ..
 
-    loop at lt_kna1 .
+    LOOP AT lt_kna1 .  "#EC CI_NESTED
 
 
 
 
-      call function 'BAPI_AR_ACC_GETKEYDATEBALANCE' "#EC CI_USAGE_OK[2628704]
-        exporting
+      CALL FUNCTION 'BAPI_AR_ACC_GETKEYDATEBALANCE' "#EC CI_USAGE_OK[2628704]
+        EXPORTING
           companycode  = i_bukrs
           customer     = lt_kna1-kunnr
           keydate      = lv_datefrom
           balancespgli = 'X'
-        tables
+        TABLES
           keybalance   = lt_keyblnc_tmp_main.
 
 
 
-      append lines of lt_keyblnc_tmp_main to lt_keyblnc .
-      clear lt_keyblnc_tmp_main[] .
+      APPEND LINES OF lt_keyblnc_tmp_main TO lt_keyblnc .
+      CLEAR lt_keyblnc_tmp_main[] .
 
-    endloop .
+    ENDLOOP .
 
     "Eğer Satıcı Kalemleri Seçildiye ve Devir bakiyesi hesaplanıyorsa satıcıdan da devreden bakiye üstüne eklenir.
-    if i_satitems eq 'X'.
+    IF i_satitems EQ 'X'.
 
-      loop at lt_lfa1 .
+      LOOP AT lt_lfa1 .  "#EC CI_NESTED
 
 
-        call function 'BAPI_AP_ACC_GETKEYDATEBALANCE' "#EC CI_USAGE_OK[2628704]
-          exporting
+        CALL FUNCTION 'BAPI_AP_ACC_GETKEYDATEBALANCE' "#EC CI_USAGE_OK[2628704]
+          EXPORTING
             companycode  = i_bukrs
             vendor       = lt_lfa1-lifnr
             keydate      = lv_datefrom
             balancespgli = 'X'
-          tables
+          TABLES
             keybalance   = lt_satkbln_main.
 
-        append lines of lt_satkbln_main to lt_keyblnc. clear lt_satkbln_main[].
+        APPEND LINES OF lt_satkbln_main TO lt_keyblnc. CLEAR lt_satkbln_main[].
 
-      endloop .
+      ENDLOOP .
 
-    endif.
+    ENDIF.
 
 *    data lv_subitem type char1.
 
     "perform user_exit_transfer_balance(zem_p000)
-                                                 .
+    .
 
-  endif.
+  ENDIF.
 
-  loop at lt_kna1.
+  LOOP AT lt_kna1.  "#EC CI_NESTED
 
 
-    call function 'BAPI_AR_ACC_GETSTATEMENT'  "#EC CI_USAGE_OK[2628704]
-      exporting
+    CALL FUNCTION 'BAPI_AR_ACC_GETSTATEMENT'  "#EC CI_USAGE_OK[2628704]
+      EXPORTING
         companycode = i_bukrs
         customer    = lt_kna1-kunnr
         date_from   = i_datefrom
         date_to     = i_dateto
-      tables
+      TABLES
         lineitems   = lt_bitems_tmp_main.
 
 
 
-    append lines of lt_bitems_tmp_main to lt_bitems .
-    clear lt_bitems_tmp_main[] .
+    APPEND LINES OF lt_bitems_tmp_main TO lt_bitems .
+    CLEAR lt_bitems_tmp_main[] .
 
-  endloop .
+  ENDLOOP .
 
-  if i_satitems eq 'X'.
+  IF i_satitems EQ 'X'.
 
-    loop at lt_lfa1 .
+    LOOP AT lt_lfa1 .  "#EC CI_NESTED
 
 
-      call function 'BAPI_AP_ACC_GETSTATEMENT' "#EC CI_USAGE_OK[2628704]
-        exporting
+      CALL FUNCTION 'BAPI_AP_ACC_GETSTATEMENT' "#EC CI_USAGE_OK[2628704]
+        EXPORTING
           companycode = i_bukrs
           vendor      = lt_lfa1-lifnr
           date_from   = i_datefrom
           date_to     = i_dateto
-        tables
+        TABLES
           lineitems   = lt_satitms_main.
 
 
-FIELD-SYMBOLS:
-  <fs_source> TYPE any,
-  <fs_target> TYPE any.
+      FIELD-SYMBOLS:
+        <fs_source> TYPE any,
+        <fs_target> TYPE any.
 
-LOOP AT lt_satitms_main INTO ls_satitms.
-  CLEAR lls_bitems.
+      LOOP AT lt_satitms_main INTO ls_satitms.  "#EC CI_NESTED
+        CLEAR lls_bitems.
 
-  " Dinamik olarak tüm alanları kopyala
-  DO.
-    ASSIGN COMPONENT sy-index OF STRUCTURE ls_satitms TO <fs_source>.
-    ASSIGN COMPONENT sy-index OF STRUCTURE lls_bitems TO <fs_target>.
-    IF sy-subrc <> 0.
-      EXIT.
-    ENDIF.
-    <fs_target> = <fs_source>.
-  ENDDO.
+        " Dinamik olarak tüm alanları kopyala
+        DO.
+          ASSIGN COMPONENT sy-index OF STRUCTURE ls_satitms TO <fs_source>.
+          ASSIGN COMPONENT sy-index OF STRUCTURE lls_bitems TO <fs_target>.
+          IF sy-subrc <> 0.
+            EXIT.
+          ENDIF.
+          <fs_target> = <fs_source>.
+        ENDDO.
 
-  " Kopyalanan satırı tabloya ekle
-  APPEND lls_bitems TO lt_bitems.
-ENDLOOP.
+        " Kopyalanan satırı tabloya ekle
+        APPEND lls_bitems TO lt_bitems.
+      ENDLOOP.
 
-CLEAR lt_satitms_main[].
+      CLEAR lt_satitms_main[].
 
-    endloop .
+    ENDLOOP .
 
-  endif.
+  ENDIF.
 
 
 
@@ -416,30 +380,30 @@ CLEAR lt_satitms_main[].
 
 
 *- iş alanılı belgeleri siliyorum başlangıc..
-  if i_gsber is not initial .
-    delete lt_bitems where bus_area ne i_gsber .  "#EC CI_STDSEQ
-  endif .
+  IF i_gsber IS NOT INITIAL .
+    DELETE lt_bitems WHERE bus_area NE i_gsber .         "#EC CI_STDSEQ
+  ENDIF .
 *- iş alanlı belgeleri siliyorum bitis..
 
 *harİç belgelerİ siliyorum baslangıc
-  loop at lt_t049 into ls_t049.
-    delete lt_bitems where doc_type = ls_t049-blart.  "#EC CI_STDSEQ
-  endloop.
+  LOOP AT lt_t049 INTO ls_t049.  "#EC CI_NESTED
+    DELETE lt_bitems WHERE doc_type = ls_t049-blart.     "#EC CI_STDSEQ
+  ENDLOOP.
 *harİç belgelerİ siliyorum bitis
 
 
   "ters kayıtlı belgeleri siliyorum
-  if lv_cancellation ne 'X' .
-    data lls_bitems_rev like lls_bitems .
-    if lls_bitems_rev is not INITIAL.
-      endif.
-    loop at lt_bitems into lls_bitems where reversal_doc is not initial .  "#EC CI_STDSEQ
-      loop at lt_bitems into lls_bitems_rev where doc_no eq lls_bitems-reversal_doc and fisc_year = lls_bitems-fisc_year.  "#EC CI_STDSEQ
-        delete lt_bitems . exit .
-      endloop .
-      if sy-subrc eq 0 . delete lt_bitems . endif .
-    endloop .
-  endif .
+  IF lv_cancellation NE 'X' .
+    DATA lls_bitems_rev LIKE lls_bitems .
+    IF lls_bitems_rev IS NOT INITIAL.
+    ENDIF.
+    LOOP AT lt_bitems INTO lls_bitems WHERE reversal_doc IS NOT INITIAL . "#EC CI_STDSEQ
+      LOOP AT lt_bitems INTO lls_bitems_rev WHERE doc_no EQ lls_bitems-reversal_doc AND fisc_year = lls_bitems-fisc_year. "#EC CI_STDSEQ
+        DELETE lt_bitems . EXIT .
+      ENDLOOP .
+      IF sy-subrc EQ 0 . DELETE lt_bitems . ENDIF .
+    ENDLOOP .
+  ENDIF .
   "ters kayıtlı belgeleri siliyorum
 
   "----------------------------------------------------------------------------"
@@ -459,46 +423,46 @@ CLEAR lt_satitms_main[].
 
 
 
-  select * from zem_t004                      "#EC CI_ALL_FIELDS_NEEDED
-     into gs_t004 up to 1 rows.                         "#EC CI_NOORDER
-  endselect.
-  types : begin of ty_tzbseg,
-            kunnr type kunnr,
-            belnr type belnr_d,
-            gjahr type gjahr,
-            umskz type umskz,
-            hkont type saknr,
-            zterm type dzterm,
-            koart type c length 1,
-            dmbe2 type p length 12 decimals 2,
-          end of ty_tzbseg.
+  SELECT * FROM zem_t004                      "#EC CI_ALL_FIELDS_NEEDED
+     INTO gs_t004 UP TO 1 ROWS.                         "#EC CI_NOORDER
+  ENDSELECT.
+  TYPES : BEGIN OF ty_tzbseg,
+            kunnr TYPE kunnr,
+            belnr TYPE belnr_d,
+            gjahr TYPE gjahr,
+            umskz TYPE umskz,
+            hkont TYPE hkont,
+            zterm TYPE dzterm,
+            koart TYPE koart,
+            dmbe2 TYPE dmbe2,
+          END OF ty_tzbseg.
 
-  data : lt_tzbseg type standard table of ty_tzbseg,
-         ls_tzbseg type ty_tzbseg,
-         lv_del   type char1.
+  DATA : lt_tzbseg TYPE STANDARD TABLE OF ty_tzbseg,
+         ls_tzbseg TYPE ty_tzbseg,
+         lv_del    TYPE char1.
 
-  data : begin of lt_c occurs 0 ,
-           waers type waers,
-           wrbtr type p length 12 decimals 2,
-           lwaer type waers,
-           dmbtr type p length 12 decimals 2,
-         end of lt_c .
+  DATA : BEGIN OF lt_c OCCURS 0 ,
+           waers TYPE waers,
+           wrbtr TYPE wrbtr,
+           lwaer TYPE waers,
+           dmbtr TYPE dmbtr,
+         END OF lt_c .
 
-  describe table i_umskz lines lv_umscn.
+  DESCRIBE TABLE i_umskz LINES lv_umscn.
 
-  sort lt_bitems by pstng_date ascending.
-  types : begin of ty_beleg,
-            bukrs type bukrs,
-            belnr type belnr_d,
-            gjahr type gjahr,
-            tcode type sytcode,
-            bktxt type c length 25,
-            kursf type p length 9 decimals 5,
-          end of ty_beleg.
+  SORT lt_bitems BY pstng_date ASCENDING.
+  TYPES : BEGIN OF ty_beleg,
+            bukrs TYPE bukrs,
+            belnr TYPE belnr_d,
+            gjahr TYPE gjahr,
+            tcode TYPE tcode,
+            bktxt TYPE bktxt,
+            kursf TYPE kursf,
+          END OF ty_beleg.
 
-  data : lt_beleg type sorted table of ty_beleg with unique key bukrs belnr gjahr bktxt .
+  DATA : lt_beleg TYPE SORTED TABLE OF ty_beleg WITH UNIQUE KEY bukrs belnr gjahr bktxt .
 
-  field-symbols : <ls_bseg> type ty_beleg.
+  FIELD-SYMBOLS : <ls_bseg> TYPE ty_beleg.
 
 
 
@@ -511,83 +475,83 @@ CLEAR lt_satitms_main[].
   "----------------------------------------------------------------------------"
 
 
-  loop at lt_bitems into lls_bitems .
+  LOOP AT lt_bitems INTO lls_bitems .  "#EC CI_NESTED
 
-    if gs_t004-clear ne 'X' and lls_bitems-comp_code ne 'TR10' .
+    IF gs_t004-clear NE 'X' AND lls_bitems-comp_code NE 'TR10' .
 
-      read table lt_beleg assigning <ls_bseg> with key bukrs = lls_bitems-comp_code
+      READ TABLE lt_beleg ASSIGNING <ls_bseg> WITH KEY bukrs = lls_bitems-comp_code
                                                        belnr = lls_bitems-doc_no
                                                        gjahr = lls_bitems-fisc_year.
 
-      if sy-subrc = 0.
+      IF sy-subrc = 0.
         lv_tcode = <ls_bseg>-tcode.
-      else.
-        continue.
-      endif.
+      ELSE.
+        CONTINUE.
+      ENDIF.
 
-      case lv_tcode .
-        when 'FB1D' or 'FB1S'.
-          if lls_bitems-clr_doc_no is not initial .
-            if lls_bitems-currency ne 'TRY' .
+      CASE lv_tcode .
+        WHEN 'FB1D' OR 'FB1S'.
+          IF lls_bitems-clr_doc_no IS NOT INITIAL .
+            IF lls_bitems-currency NE 'TRY' .
 
-              if lls_bitems-db_cr_ind eq 'H' .
+              IF lls_bitems-db_cr_ind EQ 'H' .
                 lls_bitems-lc_amount  = lls_bitems-lc_amount  * -1 .
                 lls_bitems-amt_doccur = lls_bitems-amt_doccur * -1 .
-              endif .
+              ENDIF .
 
-              move : lls_bitems-currency   to lt_c-waers ,
-                     lls_bitems-loc_currcy to lt_c-lwaer ,
-                     lls_bitems-lc_amount  to lt_c-dmbtr , "#EC CI_FLDEXT_OK[2610650]
-                     lls_bitems-amt_doccur to lt_c-wrbtr . "#EC CI_FLDEXT_OK[2610650]
-              collect lt_c .
-              clear lt_c .
+              MOVE : lls_bitems-currency   TO lt_c-waers ,
+                     lls_bitems-loc_currcy TO lt_c-lwaer ,
+                     lls_bitems-lc_amount  TO lt_c-dmbtr , "#EC CI_FLDEXT_OK[2610650]
+                     lls_bitems-amt_doccur TO lt_c-wrbtr . "#EC CI_FLDEXT_OK[2610650]
+              COLLECT lt_c .
+              CLEAR lt_c .
 
-              delete lt_bitems .
-              if sy-subrc = '0'.
+              DELETE lt_bitems .
+              IF sy-subrc = '0'.
                 lv_del = 'X'.
-              endif.
+              ENDIF.
 
-            else .
-              delete lt_bitems .
-              if sy-subrc = '0'.
+            ELSE .
+              DELETE lt_bitems .
+              IF sy-subrc = '0'.
                 lv_del = 'X'.
-              endif.
-            endif .
-          endif .
-      endcase .
+              ENDIF.
+            ENDIF .
+          ENDIF .
+      ENDCASE .
 
-    endif .
+    ENDIF .
 
-    if  lv_del ne 'X'.
-      move : lls_bitems-comp_code to lt_paytab-bukrs ,
-             lls_bitems-doc_no    to lt_paytab-belnr ,
-             lls_bitems-fisc_year to lt_paytab-gjahr .
+    IF  lv_del NE 'X'.
+      MOVE : lls_bitems-comp_code TO lt_paytab-bukrs ,
+             lls_bitems-doc_no    TO lt_paytab-belnr ,
+             lls_bitems-fisc_year TO lt_paytab-gjahr .
 
       lt_paytab-vadat = lls_bitems-bline_date + lls_bitems-dsct_days1 .
 
-      append lt_paytab .
+      APPEND lt_paytab .
 
-    endif.
-
-
-  endloop.
+    ENDIF.
 
 
-  data lt_items_belnr type range of zem_s026-belnr.
-
-  data ls_items_belnr  like line of lt_items_belnr.
-
-  data: lt_items_belnr_buffer type range of zem_s026-belnr,
-        ls_items              type zem_s026,
-        lt_items_fisc_year    type range of zem_s026-fisc_year,
-        ls_items_fisc_year    like line of lt_items_fisc_year,
-        lt_items_umskz        type range of zem_s026-umskz,
-        ls_items_umskz        like line of lt_items_umskz,
-        lt_items_kunnr        type range of zem_s026-kunnr,
-        ls_items_kunnr        like line of lt_items_kunnr.
+  ENDLOOP.
 
 
-  loop at t_items into ls_items.
+  DATA lt_items_belnr TYPE RANGE OF zem_s026-belnr.
+
+  DATA ls_items_belnr  LIKE LINE OF lt_items_belnr.
+
+  DATA: lt_items_belnr_buffer TYPE RANGE OF zem_s026-belnr,
+        ls_items              TYPE zem_s026,
+        lt_items_fisc_year    TYPE RANGE OF zem_s026-fisc_year,
+        ls_items_fisc_year    LIKE LINE OF lt_items_fisc_year,
+        lt_items_umskz        TYPE RANGE OF zem_s026-umskz,
+        ls_items_umskz        LIKE LINE OF lt_items_umskz,
+        lt_items_kunnr        TYPE RANGE OF zem_s026-kunnr,
+        ls_items_kunnr        LIKE LINE OF lt_items_kunnr.
+
+
+  LOOP AT t_items INTO ls_items.  "#EC CI_NESTED
     ls_items_belnr-low    = ls_items-belnr.
     ls_items_belnr-sign   = 'I'.
     ls_items_belnr-option = 'EQ'.
@@ -602,32 +566,32 @@ CLEAR lt_satitms_main[].
     ls_items_kunnr-sign   = 'I'.
     ls_items_kunnr-option = 'EQ'.
 
-    append ls_items_belnr to lt_items_belnr.
-    append ls_items_fisc_year to lt_items_fisc_year.
-    append ls_items_umskz to lt_items_umskz.
-    append ls_items_kunnr to lt_items_kunnr.
-  endloop.
+    APPEND ls_items_belnr TO lt_items_belnr.
+    APPEND ls_items_fisc_year TO lt_items_fisc_year.
+    APPEND ls_items_umskz TO lt_items_umskz.
+    APPEND ls_items_kunnr TO lt_items_kunnr.
+  ENDLOOP.
 
-  sort lt_items_belnr descending by low.
-  delete adjacent duplicates from lt_items_belnr.
-  sort lt_items_fisc_year descending by low.
-  delete adjacent duplicates from lt_items_fisc_year.
-  sort lt_items_umskz descending by low.
-  delete adjacent duplicates from lt_items_umskz.
-  sort lt_items_kunnr descending by low.
-  delete adjacent duplicates from lt_items_kunnr.
+  SORT lt_items_belnr DESCENDING BY low.
+  DELETE ADJACENT DUPLICATES FROM lt_items_belnr.
+  SORT lt_items_fisc_year DESCENDING BY low.
+  DELETE ADJACENT DUPLICATES FROM lt_items_fisc_year.
+  SORT lt_items_umskz DESCENDING BY low.
+  DELETE ADJACENT DUPLICATES FROM lt_items_umskz.
+  SORT lt_items_kunnr DESCENDING BY low.
+  DELETE ADJACENT DUPLICATES FROM lt_items_kunnr.
 
-  data: lt_belnr_buffer type range of bapi3007_2-doc_no,
-          ls_bitems            type bapi3007_2,
-          lt_bitems_belnr      type range of bapi3007_2-doc_no,
-          lt_bitems_belnr_bs   type range of bapi3007_2-doc_no,
-          ls_bitems_belnr      like line of lt_bitems_belnr,
-          lt_bitems_bukrs      type range of bapi3007_2-comp_code,
-          ls_bitems_bukrs      like line of lt_bitems_bukrs,
-          lt_bitems_gjahr      type range of bapi3007_2-fisc_year,
-          ls_bitems_gjahr      like line of lt_bitems_gjahr.
+  DATA: lt_belnr_buffer    TYPE RANGE OF bapi3007_2-doc_no,
+        ls_bitems          TYPE bapi3007_2,
+        lt_bitems_belnr    TYPE RANGE OF bapi3007_2-doc_no,
+        lt_bitems_belnr_bs TYPE RANGE OF bapi3007_2-doc_no,
+        ls_bitems_belnr    LIKE LINE OF lt_bitems_belnr,
+        lt_bitems_bukrs    TYPE RANGE OF bapi3007_2-comp_code,
+        ls_bitems_bukrs    LIKE LINE OF lt_bitems_bukrs,
+        lt_bitems_gjahr    TYPE RANGE OF bapi3007_2-fisc_year,
+        ls_bitems_gjahr    LIKE LINE OF lt_bitems_gjahr.
 
-  loop at lt_bitems into ls_bitems.
+  LOOP AT lt_bitems INTO ls_bitems.  "#EC CI_NESTED
     ls_bitems_belnr-low    = ls_bitems-doc_no.
     ls_bitems_belnr-sign   = 'I'.
     ls_bitems_belnr-option = 'EQ'.
@@ -638,122 +602,110 @@ CLEAR lt_satitms_main[].
     ls_bitems_gjahr-sign   = 'I'.
     ls_bitems_gjahr-option = 'EQ'.
 
-    append ls_bitems_belnr to lt_bitems_belnr.
-    append ls_bitems_gjahr to lt_bitems_gjahr.
-    append ls_bitems_bukrs to lt_bitems_bukrs.
+    APPEND ls_bitems_belnr TO lt_bitems_belnr.
+    APPEND ls_bitems_gjahr TO lt_bitems_gjahr.
+    APPEND ls_bitems_bukrs TO lt_bitems_bukrs.
 
 
-  endloop.
-  sort lt_bitems_belnr descending by low.
-  delete adjacent duplicates from lt_bitems_belnr.
-  sort lt_bitems_gjahr descending by low.
-  delete adjacent duplicates from lt_bitems_gjahr.
-  sort lt_bitems_bukrs descending by low.
-  delete adjacent duplicates from lt_bitems_bukrs.
+  ENDLOOP.
+  SORT lt_bitems_belnr DESCENDING BY low.
+  DELETE ADJACENT DUPLICATES FROM lt_bitems_belnr.
+  SORT lt_bitems_gjahr DESCENDING BY low.
+  DELETE ADJACENT DUPLICATES FROM lt_bitems_gjahr.
+  SORT lt_bitems_bukrs DESCENDING BY low.
+  DELETE ADJACENT DUPLICATES FROM lt_bitems_bukrs.
 
 
   "----------------------------------------------------------------------------"
   "-------------------listeyi select     -------------------------------------"
   "----------------------------------------------------------------------------"
 
-  if lt_bitems is not initial.
+  IF lt_bitems IS NOT INITIAL.
     lt_bitems_belnr_bs[] = lt_bitems_belnr[] .
-    do.
-      clear lt_belnr_buffer.
-      append lines of lt_bitems_belnr[] from 1 to 3000 to lt_belnr_buffer[].
-      if lt_belnr_buffer[] is initial.
-        exit.
-      endif.
-      select companycode                  as bukrs,
-             accountingdocument           as belnr,
-             fiscalyear                   as gjahr,
-             transactioncode              as tcode,
-             accountingdocumentheadertext as bktxt,
-             exchangerate                 as kursf
-        from i_journalentry
-        appending table @lt_beleg
-        where companycode        in @lt_bitems_bukrs
-          and accountingdocument in @lt_bitems_belnr
-          and fiscalyear         in @lt_bitems_gjahr.
-      delete lt_bitems_belnr from 1 to 3000.
-    enddo.
-    do.
-      clear lt_items_belnr_buffer.
-      append lines of lt_bitems_belnr_bs[] from 1 to 3000 to lt_items_belnr_buffer[].
-      if lt_items_belnr_buffer[] is initial.
-        exit.
-      endif.
-      select customer                    as kunnr,
-             accountingdocument          as belnr,
-             fiscalyear                  as gjahr,
-             specialglcode               as umskz,
-             glaccount                   as hkont,
-             paymentterms                as zterm,
-             financialaccounttype        as koart,
-             amountinsecondlocalcurrency as dmbe2
-        from i_operationalacctgdocitem
-        appending corresponding fields of table @lt_tzbseg
-        where companycode        eq @i_bukrs
-          and accountingdocument in @lt_items_belnr_buffer
-          and fiscalyear         in @lt_items_fisc_year
-          and specialglcode      in @lt_items_umskz
-          and ( customer in @lt_items_kunnr or financialaccounttype eq 'D' or financialaccounttype eq 'K' ).
-      delete lt_bitems_belnr_bs from 1 to 3000.
-    enddo.
-  endif.
+    DO.
+      CLEAR lt_belnr_buffer.
+      APPEND LINES OF lt_bitems_belnr[] FROM 1 TO 3000 TO lt_belnr_buffer[].
+      IF lt_belnr_buffer[] IS INITIAL.
+        EXIT.
+      ENDIF.
+      SELECT bukrs belnr gjahr tcode bktxt kursf FROM bkpf APPENDING TABLE lt_beleg "#EC CI_FAE_LINES_ENSURED
+          WHERE bukrs IN lt_bitems_bukrs
+            AND belnr IN lt_bitems_belnr
+            AND gjahr IN lt_bitems_gjahr.
+      DELETE lt_bitems_belnr FROM 1 TO 3000.
+    ENDDO.
+    DO.
+      CLEAR lt_items_belnr_buffer.
+      APPEND LINES OF lt_bitems_belnr_bs[] FROM 1 TO 3000 TO lt_items_belnr_buffer[].
+      IF lt_items_belnr_buffer[] IS INITIAL.
+        EXIT.
+      ENDIF.
+      SELECT kunnr belnr gjahr umskz hkont zterm koart dmbe2 FROM bseg "#EC CI_NOORDER
+        APPENDING CORRESPONDING FIELDS OF TABLE lt_tzbseg "#EC CI_DB_OPERATION_OK[2431747]
+         WHERE  bukrs EQ i_bukrs
+            AND belnr IN lt_items_belnr_buffer
+            AND gjahr IN lt_items_fisc_year
+            AND umskz IN lt_items_umskz
+            AND ( kunnr IN lt_items_kunnr OR koart EQ 'D' OR koart EQ 'K' )."order by PRIMARY KEY . "#EC CI_DB_OPERATION_OK[2431747]
+      DELETE lt_bitems_belnr_bs FROM 1 TO 3000.
+    ENDDO.
+  ENDIF.
 
-  select mandt blart from zem_t023 into CORRESPONDING FIELDS OF table lt_t023
-    where blart is not initial
-    order by primary key.
+  SELECT mandt,
+        blart
+   FROM zem_t023
+   WHERE blart IS NOT INITIAL
+   ORDER BY PRIMARY KEY
+   INTO CORRESPONDING FIELDS OF TABLE @lt_t023.
 
-  loop at lt_t023 into ls_t023.
+  LOOP AT lt_t023 INTO ls_t023.  "#EC CI_NESTED
     lr_t023-sign = 'I' .
     lr_t023-option = 'EQ' .
     lr_t023-low = ls_t023-blart .
-    append lr_t023 .
-  endloop .
+    APPEND lr_t023 .
+  ENDLOOP .
 
   "----------------------------------------------------------------------------"
   "-------------------listeyi select      -------------------------------------"
   "----------------------------------------------------------------------------"
 
-  sort lt_umskz  by umskz.
-  sort lt_t074t  by shbkz.
-  sort lt_t003   by blart.
-  sort lt_t003k  by blart.
-  sort lt_tzbseg  by belnr gjahr umskz.
+  SORT lt_umskz  BY umskz.
+  SORT lt_t074t  BY shbkz.
+  SORT lt_t003   BY blart.
+  SORT lt_t003k  BY blart.
+  SORT lt_tzbseg  BY belnr gjahr umskz.
 
 ******ab kayıtlarını atıyoruz baskangıc
-  read table lt_bitems into lls_bitems2 index 1 .
-  loop at lt_c .
+  READ TABLE lt_bitems INTO lls_bitems2 INDEX 1 .
+  LOOP AT lt_c .  "#EC CI_NESTED
 
-    move : lls_bitems2-comp_code to lls_bitems-comp_code    ,
-           lls_bitems2-customer  to lls_bitems-customer     ,
-           i_dateto             to lls_bitems-pstng_date   ,
-           i_dateto             to lls_bitems-doc_date     ,
-           'AB'                 to lls_bitems-doc_type     ,
-           lt_c-waers           to lls_bitems-currency     ,
-           lt_c-lwaer           to lls_bitems-loc_currcy   ,
-           lt_c-dmbtr           to lls_bitems-lc_amount    , "#EC CI_FLDEXT_OK[2610650]
-           lt_c-wrbtr           to lls_bitems-amt_doccur   . "#EC CI_FLDEXT_OK[2610650]
+    MOVE : lls_bitems2-comp_code TO lls_bitems-comp_code    ,
+           lls_bitems2-customer  TO lls_bitems-customer     ,
+           i_dateto             TO lls_bitems-pstng_date   ,
+           i_dateto             TO lls_bitems-doc_date     ,
+           'AB'                 TO lls_bitems-doc_type     ,
+           lt_c-waers           TO lls_bitems-currency     ,
+           lt_c-lwaer           TO lls_bitems-loc_currcy   ,
+           lt_c-dmbtr           TO lls_bitems-lc_amount    , "#EC CI_FLDEXT_OK[2610650]
+           lt_c-wrbtr           TO lls_bitems-amt_doccur   . "#EC CI_FLDEXT_OK[2610650]
 
-    if lt_c-dmbtr lt 0 .
+    IF lt_c-dmbtr LT 0 .
       lls_bitems-db_cr_ind = 'H' .
       lls_bitems-lc_amount  = lls_bitems-lc_amount  * -1 .
       lls_bitems-amt_doccur = lls_bitems-amt_doccur * -1 .
-    else .
+    ELSE .
       lls_bitems-db_cr_ind = 'S' .
-    endif .
+    ENDIF .
 
-    append lls_bitems to lt_bitems .
+    APPEND lls_bitems TO lt_bitems .
 
-  endloop .
-  clear:lls_bitems2.
+  ENDLOOP .
+  CLEAR:lls_bitems2.
 ******ab kayıtlarını atıyoruz bitis
 
 
 
-  sort lt_paytab by bukrs belnr gjahr.
+  SORT lt_paytab BY bukrs belnr gjahr.
 
   lv_tabix = 0.
   lv_lpix  = 0.
@@ -767,240 +719,240 @@ CLEAR lt_satitms_main[].
 
 
 
-  if lv_umscn gt 0 or i_oitms eq 'X'.
+  IF lv_umscn GT 0 OR i_oitms EQ 'X'.
 
-    loop at i_umskz into ls_umskz.
+    LOOP AT i_umskz INTO ls_umskz.  "#EC CI_NESTED
 
-      move-corresponding ls_umskz to lr_umskz.
-      translate lr_umskz-option to upper case.
-      translate lr_umskz-sign   to upper case.
-      append lr_umskz.
+      MOVE-CORRESPONDING ls_umskz TO lr_umskz.
+      TRANSLATE lr_umskz-option TO UPPER CASE.
+      TRANSLATE lr_umskz-sign   TO UPPER CASE.
+      APPEND lr_umskz.
 
-    endloop.
+    ENDLOOP.
 
-    if sy-subrc eq 0 .
+    IF sy-subrc EQ 0 .
       lr_umskz-sign = 'I' .
       lr_umskz-option = 'EQ' .
       lr_umskz-low = '' .
-      append lr_umskz .
-    endif .
+      APPEND lr_umskz .
+    ENDIF .
 
-    delete lt_keyblnc where sp_gl_ind not in lr_umskz "#EC CI_STDSEQ
-                      and   sp_gl_ind ne space .
+    DELETE lt_keyblnc WHERE sp_gl_ind NOT IN lr_umskz    "#EC CI_STDSEQ
+                      AND   sp_gl_ind NE space .
 
-    if i_umscs eq 'X'.
+    IF i_umscs EQ 'X'.
       "Ekstre raporlamasında bakiyeden geri düşüldüğü için bakiye çekiliyor.
-      loop at lt_keyblnc into ls_keyblnc where sp_gl_ind in lr_umskz and currency in lr_waers.  "#EC CI_STDSEQ
+      LOOP AT lt_keyblnc INTO ls_keyblnc WHERE sp_gl_ind IN lr_umskz AND currency IN lr_waers. "#EC CI_STDSEQ
 
         e_detail-dntwr = e_detail-dntwr + ls_keyblnc-t_curr_bal. "#EC CI_FLDEXT_OK[2610650]
         e_detail-dntnc = e_detail-dntnc + ls_keyblnc-lc_bal. "#EC CI_FLDEXT_OK[2610650]
 
-      endloop.
+      ENDLOOP.
 
       e_detail-waers = i_waers.
-      if e_detail-dntwr lt 0.
+      IF e_detail-dntwr LT 0.
         e_detail-shkzg = 'H'.
-      elseif e_detail-dntwr gt 0.
+      ELSEIF e_detail-dntwr GT 0.
         e_detail-shkzg = 'S'.
-      endif.
+      ENDIF.
       "Standart Kalemler Seçilmediyse
-      if i_sitms ne 'X'.
+      IF i_sitms NE 'X'.
 
-        loop at lt_bitems into lls_bitems where sp_gl_ind in lr_umskz and currency in lr_waers . "#EC CI_STDSEQ " and  reversal_doc is initial.
+        LOOP AT lt_bitems INTO lls_bitems WHERE sp_gl_ind IN lr_umskz AND currency IN lr_waers . "#EC CI_STDSEQ " and  reversal_doc is initial.
 
-          add 1 to lv_lpix.
+          ADD 1 TO lv_lpix.
 
-          if lv_lpix eq 1 and i_extrx eq 'X'.
+          IF lv_lpix EQ 1 AND i_extrx EQ 'X'.
 
             ls_rtitems-netwr = e_detail-dntwr. "#EC CI_FLDEXT_OK[2610650]
             ls_rtitems-netnc = e_detail-dntnc. "#EC CI_FLDEXT_OK[2610650]
 
-          endif.
+          ENDIF.
 
-          move: lls_bitems-doc_no       to  ls_titems-belnr,
-                lls_bitems-doc_date     to  ls_titems-bldat,
-                lls_bitems-item_num     to  ls_titems-buzei,
-                lls_bitems-sp_gl_ind    to  ls_titems-umskz,
-                lls_bitems-pstng_date   to  ls_titems-budat,
-                lls_bitems-doc_type     to  ls_titems-blart,
-                lls_bitems-currency     to  ls_titems-waers,
-                lls_bitems-ref_doc_no   to  ls_titems-xblnr,
-                lls_bitems-comp_code    to  ls_titems-comp_code,
-                lls_bitems-doc_no       to  ls_titems-belnr,
-                lls_bitems-fisc_year    to  ls_titems-fisc_year,
-                lls_bitems-customer     to  ls_titems-kunnr,
-                lls_bitems-db_cr_ind    to ls_titems-db_cr_ind,
-                lls_bitems-item_text    to  ls_titems-text.
+          MOVE: lls_bitems-doc_no       TO  ls_titems-belnr,
+                lls_bitems-doc_date     TO  ls_titems-bldat,
+                lls_bitems-item_num     TO  ls_titems-buzei,
+                lls_bitems-sp_gl_ind    TO  ls_titems-umskz,
+                lls_bitems-pstng_date   TO  ls_titems-budat,
+                lls_bitems-doc_type     TO  ls_titems-blart,
+                lls_bitems-currency     TO  ls_titems-waers,
+                lls_bitems-ref_doc_no   TO  ls_titems-xblnr,
+                lls_bitems-comp_code    TO  ls_titems-comp_code,
+                lls_bitems-doc_no       TO  ls_titems-belnr,
+                lls_bitems-fisc_year    TO  ls_titems-fisc_year,
+                lls_bitems-customer     TO  ls_titems-kunnr,
+                lls_bitems-db_cr_ind    TO ls_titems-db_cr_ind,
+                lls_bitems-item_text    TO  ls_titems-text.
 
-          read table lt_t003 with key blart = ls_titems-blart binary search.
-          move lt_t003-ltext to ls_titems-ltext .
+          READ TABLE lt_t003 WITH KEY blart = ls_titems-blart BINARY SEARCH.
+          MOVE lt_t003-ltext TO ls_titems-ltext .
 
-          if lls_bitems-bus_area  eq 'ISU' .
+          IF lls_bitems-bus_area  EQ 'ISU' .
 
             ls_titems-hkont = lls_bitems-branch .
             ls_titems-belnr = lls_bitems-ref_key_1 .
 
-            read table lt_t003k with key blart = ls_titems-blart binary search.
-            move lt_t003k-ltext to ls_titems-ltext .
+            READ TABLE lt_t003k WITH KEY blart = ls_titems-blart BINARY SEARCH.
+            MOVE lt_t003k-ltext TO ls_titems-ltext .
 
-          endif.
+          ENDIF.
 
-          translate ls_titems-xblnr to upper case.
-          shift ls_titems-xblnr left deleting leading space.
+          TRANSLATE ls_titems-xblnr TO UPPER CASE.
+          SHIFT ls_titems-xblnr LEFT DELETING LEADING space.
 
           "odk acıklama dolduruyom
-          read table lt_umskz assigning <ls_umskz1> with key umskz = lls_bitems-sp_gl_ind binary search.
-          if sy-subrc = 0 .
+          READ TABLE lt_umskz ASSIGNING <ls_umskz1> WITH KEY umskz = lls_bitems-sp_gl_ind BINARY SEARCH.
+          IF sy-subrc = 0 .
             ls_titems-odktx = <ls_umskz1>-umtxt.
-          else.
-            read table lt_t074t assigning <ls_t074t1>  with key shbkz = lls_bitems-sp_gl_ind binary search.
-            if sy-subrc = 0 .
+          ELSE.
+            READ TABLE lt_t074t ASSIGNING <ls_t074t1>  WITH KEY shbkz = lls_bitems-sp_gl_ind BINARY SEARCH.
+            IF sy-subrc = 0 .
               ls_titems-odktx = <ls_t074t1>-ltext.
-            else.
+            ELSE.
               ls_titems-odktx =''.
-            endif.
-          endif.
+            ENDIF.
+          ENDIF.
 
-          if lls_bitems-db_cr_ind eq 'H'.
+          IF lls_bitems-db_cr_ind EQ 'H'.
 
-            read table t_items into ls_rtitems index lv_tabix.
+            READ TABLE t_items INTO ls_rtitems INDEX lv_tabix.
 
-            move lls_bitems-amt_doccur to ls_titems-credt. "#EC CI_FLDEXT_OK[2610650]
-            move lls_bitems-lc_amount  to ls_titems-crenc. "#EC CI_FLDEXT_OK[2610650]
+            MOVE lls_bitems-amt_doccur TO ls_titems-credt. "#EC CI_FLDEXT_OK[2610650]
+            MOVE lls_bitems-lc_amount  TO ls_titems-crenc. "#EC CI_FLDEXT_OK[2610650]
 
             ls_titems-netwr = ls_rtitems-netwr + ( ls_titems-credt * ( -1 ) ).
             ls_titems-netnc = ls_rtitems-netnc + ( ls_titems-crenc * ( -1 ) ).
 
-          elseif lls_bitems-db_cr_ind eq 'S'.
+          ELSEIF lls_bitems-db_cr_ind EQ 'S'.
 
-            read table t_items into ls_rtitems index lv_tabix.
+            READ TABLE t_items INTO ls_rtitems INDEX lv_tabix.
 
-            move lls_bitems-amt_doccur to ls_titems-debit. "#EC CI_FLDEXT_OK[2610650]
-            move lls_bitems-lc_amount  to ls_titems-debnc. "#EC CI_FLDEXT_OK[2610650]
+            MOVE lls_bitems-amt_doccur TO ls_titems-debit. "#EC CI_FLDEXT_OK[2610650]
+            MOVE lls_bitems-lc_amount  TO ls_titems-debnc. "#EC CI_FLDEXT_OK[2610650]
 
             ls_titems-netwr = ls_rtitems-netwr + ls_titems-debit. "#EC CI_FLDEXT_OK[2610650]
             ls_titems-netnc = ls_rtitems-netnc + ls_titems-debnc. "#EC CI_FLDEXT_OK[2610650]
 
-          endif.
+          ENDIF.
 
-          if ls_titems-netwr lt 0.
-            move 'H' to ls_titems-shkzg.
-          elseif ls_titems-netwr gt 0.
-            move 'S' to ls_titems-shkzg.
-          endif.
+          IF ls_titems-netwr LT 0.
+            MOVE 'H' TO ls_titems-shkzg.
+          ELSEIF ls_titems-netwr GT 0.
+            MOVE 'S' TO ls_titems-shkzg.
+          ENDIF.
 *------------------ekstara alanları burda yapıyorum baslangic
 
           "belge başlık metni
-          clear lv_belnr.
+          CLEAR lv_belnr.
           lv_belnr = ls_titems-belnr.
-          read table lt_beleg assigning <ls_bseg> with key bukrs = ls_titems-comp_code
+          READ TABLE lt_beleg ASSIGNING <ls_bseg> WITH KEY bukrs = ls_titems-comp_code
                                                            belnr = lv_belnr
                                                           gjahr = ls_titems-fisc_year.
 
-          if sy-subrc = 0 .
+          IF sy-subrc = 0 .
             ls_titems-bktxt = <ls_bseg>-bktxt.
             ls_titems-kursf = <ls_bseg>-kursf.
-          endif.
+          ENDIF.
 
-          read table lt_t003 with key blart = ls_titems-blart binary search.
-          move lt_t003-ltext to ls_titems-ltext .
+          READ TABLE lt_t003 WITH KEY blart = ls_titems-blart BINARY SEARCH.
+          MOVE lt_t003-ltext TO ls_titems-ltext .
 
 
           "vade anahesap numarası
 
-          clear:ls_tzbseg.
-          clear lv_belnr.
+          CLEAR:ls_tzbseg.
+          CLEAR lv_belnr.
           lv_belnr = ls_titems-belnr.
-          read table lt_tzbseg into ls_tzbseg with key belnr = lv_belnr gjahr = ls_titems-fisc_year umskz = ls_titems-umskz binary search.
-          if ls_tzbseg is not initial .
+          READ TABLE lt_tzbseg INTO ls_tzbseg WITH KEY belnr = lv_belnr gjahr = ls_titems-fisc_year umskz = ls_titems-umskz BINARY SEARCH.
+          IF ls_tzbseg IS NOT INITIAL .
             ls_titems-hkont = ls_tzbseg-hkont.
             ls_titems-zterm = ls_tzbseg-zterm.
             ls_titems-dmbe2 = ls_tzbseg-dmbe2.
-          endif.
+          ENDIF.
 
 
-          clear lv_belnr.
+          CLEAR lv_belnr.
           lv_belnr = ls_titems-belnr.
 
-          if ls_titems-blart in lr_t023.
+          IF ls_titems-blart IN lr_t023.
 
-            read table lt_paytab with key bukrs = i_bukrs
+            READ TABLE lt_paytab WITH KEY bukrs = i_bukrs
                                     belnr = lv_belnr
-                                    gjahr = ls_titems-budat+0(4) binary search.
-            if sy-subrc eq 0 .
-              write lt_paytab-vadat to ls_titems-pmdat dd/mm/yyyy .
+                                    gjahr = ls_titems-budat+0(4) BINARY SEARCH.
+            IF sy-subrc EQ 0 .
+              WRITE lt_paytab-vadat TO ls_titems-pmdat DD/MM/YYYY .
 ****              modify t_items from ls_titems .
-            endif .
-          endif.
+            ENDIF .
+          ENDIF.
 
 *------------------ekstara alanları burda yapıyorum bitis
 
 
 
-          append ls_titems to t_items.
+          APPEND ls_titems TO t_items.
 
-          add 1 to lv_tabix. clear: lls_bitems, ls_titems.
+          ADD 1 TO lv_tabix. CLEAR: lls_bitems, ls_titems.
 
-        endloop.
+        ENDLOOP.
         "Standart Kalemler Seçildiyse
-      elseif i_sitms eq 'X'.
+      ELSEIF i_sitms EQ 'X'.
 
-        loop at lt_bitems into lls_bitems where  ( sp_gl_ind in lr_umskz or sp_gl_ind is initial )  and currency in lr_waers . "#EC CI_STDSEQ "  and reversal_doc is initial.
-          add 1 to lv_lpix.
+        LOOP AT lt_bitems INTO lls_bitems WHERE  ( sp_gl_ind IN lr_umskz OR sp_gl_ind IS INITIAL )  AND currency IN lr_waers . "#EC CI_STDSEQ "  and reversal_doc is initial.
+          ADD 1 TO lv_lpix.
 
-          if lv_lpix eq 1 and i_extrx eq 'X'.
+          IF lv_lpix EQ 1 AND i_extrx EQ 'X'.
 
             ls_rtitems-netwr = e_detail-dntwr.
             ls_rtitems-netnc = e_detail-dntnc.
 
-          endif.
+          ENDIF.
 
-          move: lls_bitems-doc_no       to   ls_titems-belnr,
-                lls_bitems-doc_date     to   ls_titems-bldat,
-                lls_bitems-item_num     to   ls_titems-buzei,
-                lls_bitems-sp_gl_ind    to   ls_titems-umskz,
-                lls_bitems-pstng_date   to   ls_titems-budat,
-                lls_bitems-doc_type     to   ls_titems-blart,
-                lls_bitems-currency     to   ls_titems-waers,
-                lls_bitems-ref_doc_no   to   ls_titems-xblnr,
-                lls_bitems-comp_code    to   ls_titems-comp_code,
-                lls_bitems-fisc_year    to   ls_titems-fisc_year,
-                lls_bitems-customer     to   ls_titems-kunnr,
-                lls_bitems-db_cr_ind    to   ls_titems-db_cr_ind,
-                lls_bitems-item_text    to   ls_titems-text.
+          MOVE: lls_bitems-doc_no       TO   ls_titems-belnr,
+                lls_bitems-doc_date     TO   ls_titems-bldat,
+                lls_bitems-item_num     TO   ls_titems-buzei,
+                lls_bitems-sp_gl_ind    TO   ls_titems-umskz,
+                lls_bitems-pstng_date   TO   ls_titems-budat,
+                lls_bitems-doc_type     TO   ls_titems-blart,
+                lls_bitems-currency     TO   ls_titems-waers,
+                lls_bitems-ref_doc_no   TO   ls_titems-xblnr,
+                lls_bitems-comp_code    TO   ls_titems-comp_code,
+                lls_bitems-fisc_year    TO   ls_titems-fisc_year,
+                lls_bitems-customer     TO   ls_titems-kunnr,
+                lls_bitems-db_cr_ind    TO   ls_titems-db_cr_ind,
+                lls_bitems-item_text    TO   ls_titems-text.
 
-          read table lt_t003 with key blart = ls_titems-blart binary search.
-          move lt_t003-ltext to ls_titems-ltext .
+          READ TABLE lt_t003 WITH KEY blart = ls_titems-blart BINARY SEARCH.
+          MOVE lt_t003-ltext TO ls_titems-ltext .
 
-          if lls_bitems-bus_area  eq 'ISU' .
+          IF lls_bitems-bus_area  EQ 'ISU' .
 
             ls_titems-hkont = lls_bitems-branch .
             ls_titems-belnr = lls_bitems-ref_key_1 .
 
-            read table lt_t003k with key blart = ls_titems-blart binary search.
-            move lt_t003k-ltext to ls_titems-ltext .
+            READ TABLE lt_t003k WITH KEY blart = ls_titems-blart BINARY SEARCH.
+            MOVE lt_t003k-ltext TO ls_titems-ltext .
 
-          endif.
+          ENDIF.
 
-          translate ls_titems-xblnr to upper case.
-          shift ls_titems-xblnr left deleting leading space.
+          TRANSLATE ls_titems-xblnr TO UPPER CASE.
+          SHIFT ls_titems-xblnr LEFT DELETING LEADING space.
 *                ls_titems-TEXT = 'Metin'.
           "odk acıklama dolduruyom
-          read table lt_umskz assigning <ls_umskz2> with key umskz = lls_bitems-sp_gl_ind binary search.
-          if sy-subrc = 0 .
+          READ TABLE lt_umskz ASSIGNING <ls_umskz2> WITH KEY umskz = lls_bitems-sp_gl_ind BINARY SEARCH.
+          IF sy-subrc = 0 .
             ls_titems-odktx = <ls_umskz2>-umtxt.
-          else.
-            read table lt_t074t assigning <ls_t074t2>  with key shbkz = lls_bitems-sp_gl_ind binary search.
-            if sy-subrc = 0 .
+          ELSE.
+            READ TABLE lt_t074t ASSIGNING <ls_t074t2>  WITH KEY shbkz = lls_bitems-sp_gl_ind BINARY SEARCH.
+            IF sy-subrc = 0 .
               ls_titems-odktx = <ls_t074t2>-ltext.
-            else.
+            ELSE.
               ls_titems-odktx =''.
-            endif.
-          endif.
+            ENDIF.
+          ENDIF.
 
-          if lls_bitems-db_cr_ind eq 'H'.
+          IF lls_bitems-db_cr_ind EQ 'H'.
 
-            read table t_items into ls_rtitems index lv_tabix.
+            READ TABLE t_items INTO ls_rtitems INDEX lv_tabix.
 
 *            move lls_bitems-amt_doccur to ls_titems-credt. "#EC CI_FLDEXT_OK[2610650]
 *            move lls_bitems-lc_amount  to ls_titems-crenc. "#EC CI_FLDEXT_OK[2610650]
@@ -1021,9 +973,9 @@ CLEAR lt_satitms_main[].
             ls_titems-netwr = ls_rtitems-netwr + ( ls_titems-credt * ( -1 ) ).
             ls_titems-netnc = ls_rtitems-netnc + ( ls_titems-crenc * ( -1 ) ).
 
-          elseif lls_bitems-db_cr_ind eq 'S'.
+          ELSEIF lls_bitems-db_cr_ind EQ 'S'.
 
-            read table t_items into ls_rtitems index lv_tabix.
+            READ TABLE t_items INTO ls_rtitems INDEX lv_tabix.
 
 *            move lls_bitems-amt_doccur to ls_titems-debit. "#EC CI_FLDEXT_OK[2610650]
             ls_temp = lls_bitems-amt_doccur.
@@ -1033,7 +985,7 @@ CLEAR lt_satitms_main[].
 
 
 
-            move lls_bitems-lc_amount to ls_titems-debnc. "#EC CI_FLDEXT_OK[2610650]
+            MOVE lls_bitems-lc_amount TO ls_titems-debnc. "#EC CI_FLDEXT_OK[2610650]
             ls_temp = lls_bitems-lc_amount.
             ls_leng = strlen( ls_temp ).
             ls_leng = ls_leng - 3.
@@ -1042,142 +994,142 @@ CLEAR lt_satitms_main[].
             ls_titems-netwr = ls_rtitems-netwr + ls_titems-debit. "#EC CI_FLDEXT_OK[2610650]
             ls_titems-netnc = ls_rtitems-netnc + ls_titems-debnc. "#EC CI_FLDEXT_OK[2610650]
 
-          endif.
+          ENDIF.
 
-          if ls_titems-netwr lt 0.
-            move 'H' to ls_titems-shkzg.
-          elseif ls_titems-netwr gt 0.
-            move 'S' to ls_titems-shkzg.
-          endif.
+          IF ls_titems-netwr LT 0.
+            MOVE 'H' TO ls_titems-shkzg.
+          ELSEIF ls_titems-netwr GT 0.
+            MOVE 'S' TO ls_titems-shkzg.
+          ENDIF.
 *------------------ekstara alanları burda yapıyorum baslangic
 
           "belge başlık metni
-          clear lv_belnr.
+          CLEAR lv_belnr.
           lv_belnr = ls_titems-belnr.
-          read table lt_beleg assigning <ls_bseg> with key bukrs = ls_titems-comp_code
+          READ TABLE lt_beleg ASSIGNING <ls_bseg> WITH KEY bukrs = ls_titems-comp_code
                                                            belnr = lv_belnr
                                                           gjahr = ls_titems-fisc_year.
 
-          if sy-subrc = 0 .
+          IF sy-subrc = 0 .
             ls_titems-bktxt = <ls_bseg>-bktxt.
             ls_titems-kursf = <ls_bseg>-kursf.
-          endif.
+          ENDIF.
 
-          read table lt_t003 with key blart = ls_titems-blart binary search.
-          move lt_t003-ltext to ls_titems-ltext .
+          READ TABLE lt_t003 WITH KEY blart = ls_titems-blart BINARY SEARCH.
+          MOVE lt_t003-ltext TO ls_titems-ltext .
 
 
           "vade anahesap numarası
 
-          clear:ls_tzbseg.
-          clear lv_belnr.
-         lv_belnr = ls_titems-belnr.
-          read table lt_tzbseg into ls_tzbseg with key belnr = lv_belnr gjahr = ls_titems-fisc_year umskz = ls_titems-umskz binary search.
-          if ls_tzbseg is not initial .
+          CLEAR:ls_tzbseg.
+          CLEAR lv_belnr.
+          lv_belnr = ls_titems-belnr.
+          READ TABLE lt_tzbseg INTO ls_tzbseg WITH KEY belnr = lv_belnr gjahr = ls_titems-fisc_year umskz = ls_titems-umskz BINARY SEARCH.
+          IF ls_tzbseg IS NOT INITIAL .
             ls_titems-hkont = ls_tzbseg-hkont.
             ls_titems-zterm = ls_tzbseg-zterm.
             ls_titems-dmbe2 = ls_tzbseg-dmbe2.
-          endif.
+          ENDIF.
 
-          clear lv_belnr.
+          CLEAR lv_belnr.
 
 
-          if ls_titems-blart in lr_t023.
+          IF ls_titems-blart IN lr_t023.
             lv_belnr = ls_titems-belnr.
-            read table lt_paytab with key bukrs = i_bukrs
+            READ TABLE lt_paytab WITH KEY bukrs = i_bukrs
                                     belnr = lv_belnr
-                                    gjahr = ls_titems-budat+0(4) binary search.
-            if sy-subrc eq 0 .
-              write lt_paytab-vadat to ls_titems-pmdat dd/mm/yyyy .
+                                    gjahr = ls_titems-budat+0(4) BINARY SEARCH.
+            IF sy-subrc EQ 0 .
+              WRITE lt_paytab-vadat TO ls_titems-pmdat DD/MM/YYYY .
 ****              modify t_items from ls_titems .
-            endif .
-          endif.
+            ENDIF .
+          ENDIF.
 
 *------------------ekstara alanları burda yapıyorum bitis
 
-          append ls_titems to t_items.
+          APPEND ls_titems TO t_items.
 
-          add 1 to lv_tabix. clear: lls_bitems, ls_titems.
+          ADD 1 TO lv_tabix. CLEAR: lls_bitems, ls_titems.
 
-        endloop.
+        ENDLOOP.
 
-      endif.
+      ENDIF.
 
-      clear: lv_tabix, lv_lpix.
+      CLEAR: lv_tabix, lv_lpix.
 
 
-    elseif i_umscs ne 'X'.
+    ELSEIF i_umscs NE 'X'.
 
-      loop at lt_keyblnc into ls_keyblnc where sp_gl_ind not in lr_umskz and currency in lr_waers . "#EC CI_STDSEQ
+      LOOP AT lt_keyblnc INTO ls_keyblnc WHERE sp_gl_ind NOT IN lr_umskz AND currency IN lr_waers . "#EC CI_STDSEQ
 
         e_detail-dntwr = e_detail-dntwr + ls_keyblnc-t_curr_bal. "#EC CI_FLDEXT_OK[2610650]
         e_detail-dntnc = e_detail-dntnc + ls_keyblnc-lc_bal. "#EC CI_FLDEXT_OK[2610650]
 
-      endloop.
+      ENDLOOP.
 
       e_detail-waers = i_waers.
-      if e_detail-dntwr lt 0.
+      IF e_detail-dntwr LT 0.
         e_detail-shkzg = 'H'.
-      elseif e_detail-dntwr gt 0.
+      ELSEIF e_detail-dntwr GT 0.
         e_detail-shkzg = 'S'.
-      endif.
+      ENDIF.
 
-      loop at lt_bitems into lls_bitems where sp_gl_ind not in lr_umskz and currency in lr_waers . "#EC CI_STDSEQ "  and reversal_doc is initial.
+      LOOP AT lt_bitems INTO lls_bitems WHERE sp_gl_ind NOT IN lr_umskz AND currency IN lr_waers . "#EC CI_STDSEQ "  and reversal_doc is initial.
 
-        add 1 to lv_lpix.
+        ADD 1 TO lv_lpix.
 
-        if lv_lpix eq 1 and i_extrx eq 'X'.
+        IF lv_lpix EQ 1 AND i_extrx EQ 'X'.
 
           ls_rtitems-netwr = e_detail-dntwr.
           ls_rtitems-netnc = e_detail-dntnc.
 
-        endif.
+        ENDIF.
 
-        move: lls_bitems-doc_no       to  ls_titems-belnr,
-              lls_bitems-doc_date     to  ls_titems-bldat,
-              lls_bitems-item_num     to  ls_titems-buzei,
-              lls_bitems-sp_gl_ind    to  ls_titems-umskz,
-              lls_bitems-pstng_date   to  ls_titems-budat,
-              lls_bitems-doc_type     to  ls_titems-blart,
-              lls_bitems-currency     to  ls_titems-waers,
-              lls_bitems-ref_doc_no   to  ls_titems-xblnr,
-              lls_bitems-item_text    to  ls_titems-text,
-              lls_bitems-comp_code    to  ls_titems-comp_code,
-              lls_bitems-fisc_year    to  ls_titems-fisc_year,
-              lls_bitems-customer     to  ls_titems-kunnr,
-              lls_bitems-db_cr_ind    to ls_titems-db_cr_ind,
-              lls_bitems-db_cr_ind    to  ls_titems-shkzg.
+        MOVE: lls_bitems-doc_no       TO  ls_titems-belnr,
+              lls_bitems-doc_date     TO  ls_titems-bldat,
+              lls_bitems-item_num     TO  ls_titems-buzei,
+              lls_bitems-sp_gl_ind    TO  ls_titems-umskz,
+              lls_bitems-pstng_date   TO  ls_titems-budat,
+              lls_bitems-doc_type     TO  ls_titems-blart,
+              lls_bitems-currency     TO  ls_titems-waers,
+              lls_bitems-ref_doc_no   TO  ls_titems-xblnr,
+              lls_bitems-item_text    TO  ls_titems-text,
+              lls_bitems-comp_code    TO  ls_titems-comp_code,
+              lls_bitems-fisc_year    TO  ls_titems-fisc_year,
+              lls_bitems-customer     TO  ls_titems-kunnr,
+              lls_bitems-db_cr_ind    TO ls_titems-db_cr_ind,
+              lls_bitems-db_cr_ind    TO  ls_titems-shkzg.
 
-        read table lt_t003 with key blart = ls_titems-blart binary search.
-        move lt_t003-ltext to ls_titems-ltext .
+        READ TABLE lt_t003 WITH KEY blart = ls_titems-blart BINARY SEARCH.
+        MOVE lt_t003-ltext TO ls_titems-ltext .
 
-        if lls_bitems-bus_area  eq 'ISU' .
+        IF lls_bitems-bus_area  EQ 'ISU' .
 
           ls_titems-hkont = lls_bitems-branch .
           ls_titems-belnr = lls_bitems-ref_key_1 .
 
-          read table lt_t003k with key blart = ls_titems-blart binary search.
-          move lt_t003k-ltext to ls_titems-ltext .
+          READ TABLE lt_t003k WITH KEY blart = ls_titems-blart BINARY SEARCH.
+          MOVE lt_t003k-ltext TO ls_titems-ltext .
 
-        endif.
+        ENDIF.
 
-        translate ls_titems-xblnr to upper case.
-        shift ls_titems-xblnr left deleting leading space.
+        TRANSLATE ls_titems-xblnr TO UPPER CASE.
+        SHIFT ls_titems-xblnr LEFT DELETING LEADING space.
 *              ls_titems-TEXT = 'Metin'.
         "odk acıklama dolduruyom
-        read table lt_umskz assigning <ls_umskz3> with key umskz = lls_bitems-sp_gl_ind binary search.
-        if sy-subrc = 0 .
+        READ TABLE lt_umskz ASSIGNING <ls_umskz3> WITH KEY umskz = lls_bitems-sp_gl_ind BINARY SEARCH.
+        IF sy-subrc = 0 .
           ls_titems-odktx = <ls_umskz3>-umtxt.
-        else.
-          read table lt_t074t assigning <ls_t074t3>  with key shbkz = lls_bitems-sp_gl_ind binary search.
-          if sy-subrc = 0.
+        ELSE.
+          READ TABLE lt_t074t ASSIGNING <ls_t074t3>  WITH KEY shbkz = lls_bitems-sp_gl_ind BINARY SEARCH.
+          IF sy-subrc = 0.
             ls_titems-odktx = <ls_t074t3>-ltext.
-          endif.
-        endif.
+          ENDIF.
+        ENDIF.
 
-        if lls_bitems-db_cr_ind eq 'H'.
+        IF lls_bitems-db_cr_ind EQ 'H'.
 
-          read table t_items into ls_rtitems index lv_tabix.
+          READ TABLE t_items INTO ls_rtitems INDEX lv_tabix.
 **
 **          move lls_bitems-amt_doccur to ls_titems-credt. "#EC CI_FLDEXT_OK[2610650]
 **          move lls_bitems-lc_amount  to ls_titems-crenc. "#EC CI_FLDEXT_OK[2610650]
@@ -1195,9 +1147,9 @@ CLEAR lt_satitms_main[].
           ls_titems-netwr = ls_rtitems-netwr + ( ls_titems-credt * ( -1 ) ).
           ls_titems-netnc = ls_rtitems-netnc + ( ls_titems-crenc * ( -1 ) ).
 
-        elseif lls_bitems-db_cr_ind eq 'S'.
+        ELSEIF lls_bitems-db_cr_ind EQ 'S'.
 
-          read table t_items into ls_rtitems index lv_tabix.
+          READ TABLE t_items INTO ls_rtitems INDEX lv_tabix.
 
 **          move lls_bitems-amt_doccur to ls_titems-debit. "#EC CI_FLDEXT_OK[2610650]
 **          move lls_bitems-lc_amount  to ls_titems-debnc. "#EC CI_FLDEXT_OK[2610650]
@@ -1216,147 +1168,147 @@ CLEAR lt_satitms_main[].
           ls_titems-netwr = ls_rtitems-netwr + ls_titems-debit. "#EC CI_FLDEXT_OK[2610650]
           ls_titems-netnc = ls_rtitems-netnc + ls_titems-debnc. "#EC CI_FLDEXT_OK[2610650]
 
-        endif.
+        ENDIF.
 
-        if ls_titems-netwr lt 0.
-          move 'H' to ls_titems-shkzg.
-        elseif ls_titems-netwr gt 0.
-          move 'S' to ls_titems-shkzg.
-        endif.
+        IF ls_titems-netwr LT 0.
+          MOVE 'H' TO ls_titems-shkzg.
+        ELSEIF ls_titems-netwr GT 0.
+          MOVE 'S' TO ls_titems-shkzg.
+        ENDIF.
 
 
 *------------------ekstara alanları burda yapıyorum baslangic
 
         "belge başlık metni
-        clear lv_belnr.
+        CLEAR lv_belnr.
         lv_belnr = ls_titems-belnr.
-        read table lt_beleg assigning <ls_bseg> with key bukrs = ls_titems-comp_code
+        READ TABLE lt_beleg ASSIGNING <ls_bseg> WITH KEY bukrs = ls_titems-comp_code
                                                          belnr = lv_belnr
                                                         gjahr = ls_titems-fisc_year.
 
-        if sy-subrc = 0 .
+        IF sy-subrc = 0 .
           ls_titems-bktxt = <ls_bseg>-bktxt.
           ls_titems-kursf = <ls_bseg>-kursf.
-        endif.
+        ENDIF.
 
-        read table lt_t003 with key blart = ls_titems-blart binary search.
-        move lt_t003-ltext to ls_titems-ltext .
+        READ TABLE lt_t003 WITH KEY blart = ls_titems-blart BINARY SEARCH.
+        MOVE lt_t003-ltext TO ls_titems-ltext .
 
 
         "vade anahesap numarası
 
-        clear:ls_tzbseg.
-        clear lv_belnr.
+        CLEAR:ls_tzbseg.
+        CLEAR lv_belnr.
         lv_belnr = ls_titems-belnr.
-        read table lt_tzbseg into ls_tzbseg with key belnr = lv_belnr gjahr = ls_titems-fisc_year umskz = ls_titems-umskz binary search.
-        if ls_tzbseg is not initial .
+        READ TABLE lt_tzbseg INTO ls_tzbseg WITH KEY belnr = lv_belnr gjahr = ls_titems-fisc_year umskz = ls_titems-umskz BINARY SEARCH.
+        IF ls_tzbseg IS NOT INITIAL .
           ls_titems-hkont = ls_tzbseg-hkont.
           ls_titems-zterm = ls_tzbseg-zterm.
           ls_titems-dmbe2 = ls_tzbseg-dmbe2.
-        endif.
+        ENDIF.
 
 
-          clear lv_belnr.
-          lv_belnr = ls_titems-belnr.
-        if ls_titems-blart in lr_t023.
-          read table lt_paytab with key bukrs = i_bukrs
+        CLEAR lv_belnr.
+        lv_belnr = ls_titems-belnr.
+        IF ls_titems-blart IN lr_t023.
+          READ TABLE lt_paytab WITH KEY bukrs = i_bukrs
                                   belnr = lv_belnr
-                                  gjahr = ls_titems-budat+0(4) binary search.
-          if sy-subrc eq 0 .
-            write lt_paytab-vadat to ls_titems-pmdat dd/mm/yyyy .
+                                  gjahr = ls_titems-budat+0(4) BINARY SEARCH.
+          IF sy-subrc EQ 0 .
+            WRITE lt_paytab-vadat TO ls_titems-pmdat DD/MM/YYYY .
 ****            modify t_items from ls_titems .
-          endif .
-        endif.
+          ENDIF .
+        ENDIF.
 
 *------------------ekstara alanları burda yapıyorum bitis
 
 
-        append ls_titems to t_items.
+        APPEND ls_titems TO t_items.
 
-        add 1 to lv_tabix. clear: lls_bitems, ls_titems.
+        ADD 1 TO lv_tabix. CLEAR: lls_bitems, ls_titems.
 
-      endloop.
+      ENDLOOP.
 
-      clear: lv_tabix, lv_lpix.
+      CLEAR: lv_tabix, lv_lpix.
 
-    endif.
+    ENDIF.
 
-  elseif lv_umscn eq 0 or i_oitms ne 'X'.
+  ELSEIF lv_umscn EQ 0 OR i_oitms NE 'X'.
 
-    if i_umscs eq 'X'.
+    IF i_umscs EQ 'X'.
 
-      loop at lt_keyblnc into ls_keyblnc where currency in lr_waers.  "#EC CI_STDSEQ
+      LOOP AT lt_keyblnc INTO ls_keyblnc WHERE currency IN lr_waers. "#EC CI_STDSEQ
 
         e_detail-dntwr = e_detail-dntwr + ls_keyblnc-t_curr_bal. "#EC CI_FLDEXT_OK[2610650]
         e_detail-dntnc = e_detail-dntnc + ls_keyblnc-lc_bal. "#EC CI_FLDEXT_OK[2610650]
 
-      endloop.
+      ENDLOOP.
 
       e_detail-waers = i_waers.
-      if e_detail-dntwr lt 0.
+      IF e_detail-dntwr LT 0.
         e_detail-shkzg = 'H'.
-      elseif e_detail-dntwr gt 0.
+      ELSEIF e_detail-dntwr GT 0.
         e_detail-shkzg = 'S'.
-      endif.
+      ENDIF.
 
-      loop at lt_bitems into lls_bitems where currency in lr_waers and sp_gl_ind is initial .  "#EC CI_STDSEQ " and reversal_doc is initial .
+      LOOP AT lt_bitems INTO lls_bitems WHERE currency IN lr_waers AND sp_gl_ind IS INITIAL . "#EC CI_STDSEQ " and reversal_doc is initial .
 
-        add 1 to lv_lpix.
+        ADD 1 TO lv_lpix.
 
-        if lv_lpix eq 1 and i_extrx eq 'X'.
+        IF lv_lpix EQ 1 AND i_extrx EQ 'X'.
 
           ls_rtitems-netwr = e_detail-dntwr. "#EC CI_FLDEXT_OK[2610650]
           ls_rtitems-netnc = e_detail-dntnc. "#EC CI_FLDEXT_OK[2610650]
 
-        endif.
+        ENDIF.
 
-        move: lls_bitems-doc_no      to   ls_titems-belnr,
-              lls_bitems-doc_date    to   ls_titems-bldat,
-              lls_bitems-item_num     to  ls_titems-buzei,
-              lls_bitems-sp_gl_ind   to   ls_titems-umskz,
-              lls_bitems-pstng_date  to   ls_titems-budat,
-              lls_bitems-doc_type    to   ls_titems-blart,
-              lls_bitems-currency    to   ls_titems-waers,
-              lls_bitems-ref_doc_no  to   ls_titems-xblnr,
-              lls_bitems-item_text   to   ls_titems-text,
-              lls_bitems-comp_code   to   ls_titems-comp_code,
-              lls_bitems-fisc_year   to   ls_titems-fisc_year,
-              lls_bitems-customer    to   ls_titems-kunnr,
-              lls_bitems-db_cr_ind    to ls_titems-db_cr_ind,
-              lls_bitems-db_cr_ind   to   ls_titems-shkzg.
+        MOVE: lls_bitems-doc_no      TO   ls_titems-belnr,
+              lls_bitems-doc_date    TO   ls_titems-bldat,
+              lls_bitems-item_num     TO  ls_titems-buzei,
+              lls_bitems-sp_gl_ind   TO   ls_titems-umskz,
+              lls_bitems-pstng_date  TO   ls_titems-budat,
+              lls_bitems-doc_type    TO   ls_titems-blart,
+              lls_bitems-currency    TO   ls_titems-waers,
+              lls_bitems-ref_doc_no  TO   ls_titems-xblnr,
+              lls_bitems-item_text   TO   ls_titems-text,
+              lls_bitems-comp_code   TO   ls_titems-comp_code,
+              lls_bitems-fisc_year   TO   ls_titems-fisc_year,
+              lls_bitems-customer    TO   ls_titems-kunnr,
+              lls_bitems-db_cr_ind    TO ls_titems-db_cr_ind,
+              lls_bitems-db_cr_ind   TO   ls_titems-shkzg.
 
-        read table lt_t003 with key blart = ls_titems-blart binary search.
-        move lt_t003-ltext to ls_titems-ltext .
+        READ TABLE lt_t003 WITH KEY blart = ls_titems-blart BINARY SEARCH.
+        MOVE lt_t003-ltext TO ls_titems-ltext .
 
-        if lls_bitems-bus_area  eq 'ISU' .
+        IF lls_bitems-bus_area  EQ 'ISU' .
 
           ls_titems-hkont = lls_bitems-branch .
           ls_titems-belnr = lls_bitems-ref_key_1 .
 
-          read table lt_t003k with key blart = ls_titems-blart binary search.
-          move lt_t003k-ltext to ls_titems-ltext .
+          READ TABLE lt_t003k WITH KEY blart = ls_titems-blart BINARY SEARCH.
+          MOVE lt_t003k-ltext TO ls_titems-ltext .
 
-        endif.
+        ENDIF.
 
-        translate ls_titems-xblnr to upper case.
-        shift ls_titems-xblnr left deleting leading space.
+        TRANSLATE ls_titems-xblnr TO UPPER CASE.
+        SHIFT ls_titems-xblnr LEFT DELETING LEADING space.
 *              ls_titems-TEXT = 'Metin'.
         "odk alanını doldurdum
-        read table lt_umskz assigning <ls_umskz4> with key umskz = lls_bitems-sp_gl_ind binary search.
-        if sy-subrc = 0 .
+        READ TABLE lt_umskz ASSIGNING <ls_umskz4> WITH KEY umskz = lls_bitems-sp_gl_ind BINARY SEARCH.
+        IF sy-subrc = 0 .
           ls_titems-odktx = <ls_umskz4>-umtxt.
-        else.
-          read table lt_t074t assigning <ls_t074t4>  with key shbkz = lls_bitems-sp_gl_ind binary search.
-          if sy-subrc = 0 .
+        ELSE.
+          READ TABLE lt_t074t ASSIGNING <ls_t074t4>  WITH KEY shbkz = lls_bitems-sp_gl_ind BINARY SEARCH.
+          IF sy-subrc = 0 .
             ls_titems-odktx = <ls_t074t4>-ltext.
-          else.
+          ELSE.
             ls_titems-odktx =''.
-          endif.
-        endif.
+          ENDIF.
+        ENDIF.
 
-        if lls_bitems-db_cr_ind eq 'H'.
+        IF lls_bitems-db_cr_ind EQ 'H'.
 
-          read table t_items into ls_rtitems index lv_tabix.
+          READ TABLE t_items INTO ls_rtitems INDEX lv_tabix.
 
 ****          move lls_bitems-amt_doccur to ls_titems-credt. "#EC CI_FLDEXT_OK[2610650]
 ****          move lls_bitems-lc_amount  to ls_titems-crenc. "#EC CI_FLDEXT_OK[2610650]
@@ -1374,9 +1326,9 @@ CLEAR lt_satitms_main[].
           ls_titems-netwr = ls_rtitems-netwr + ( ls_titems-credt * ( -1 ) ).
           ls_titems-netnc = ls_rtitems-netnc + ( ls_titems-crenc * ( -1 ) ).
 
-        elseif lls_bitems-db_cr_ind eq 'S'.
+        ELSEIF lls_bitems-db_cr_ind EQ 'S'.
 
-          read table t_items into ls_rtitems index lv_tabix.
+          READ TABLE t_items INTO ls_rtitems INDEX lv_tabix.
 
 ***          move lls_bitems-amt_doccur to ls_titems-debit. "#EC CI_FLDEXT_OK[2610650]
 ***          move lls_bitems-lc_amount  to ls_titems-debnc. "#EC CI_FLDEXT_OK[2610650]
@@ -1395,142 +1347,142 @@ CLEAR lt_satitms_main[].
           ls_titems-netwr = ls_rtitems-netwr + ls_titems-debit. "#EC CI_FLDEXT_OK[2610650]
           ls_titems-netnc = ls_rtitems-netnc + ls_titems-debnc. "#EC CI_FLDEXT_OK[2610650]
 
-        endif.
+        ENDIF.
 
-        if ls_titems-netwr lt 0.
-          move 'H' to ls_titems-shkzg.
-        elseif ls_titems-netwr gt 0.
-          move 'S' to ls_titems-shkzg.
-        endif.
+        IF ls_titems-netwr LT 0.
+          MOVE 'H' TO ls_titems-shkzg.
+        ELSEIF ls_titems-netwr GT 0.
+          MOVE 'S' TO ls_titems-shkzg.
+        ENDIF.
 
 
 *------------------ekstara alanları burda yapıyorum baslangic
 
         "belge başlık metni
 
-        clear lv_belnr.
+        CLEAR lv_belnr.
         lv_belnr = ls_titems-belnr.
-        read table lt_beleg assigning <ls_bseg> with key bukrs = ls_titems-comp_code
+        READ TABLE lt_beleg ASSIGNING <ls_bseg> WITH KEY bukrs = ls_titems-comp_code
                                                          belnr = lv_belnr
                                                         gjahr = ls_titems-fisc_year.
 
-        if sy-subrc = 0 .
+        IF sy-subrc = 0 .
           ls_titems-bktxt = <ls_bseg>-bktxt.
           ls_titems-kursf = <ls_bseg>-kursf.
-        endif.
+        ENDIF.
 
-        read table lt_t003 with key blart = ls_titems-blart binary search.
-        move lt_t003-ltext to ls_titems-ltext .
+        READ TABLE lt_t003 WITH KEY blart = ls_titems-blart BINARY SEARCH.
+        MOVE lt_t003-ltext TO ls_titems-ltext .
 
 
         "vade anahesap numarası
 
-        clear:ls_tzbseg.
-        clear lv_belnr.
+        CLEAR:ls_tzbseg.
+        CLEAR lv_belnr.
         lv_belnr =  ls_titems-belnr.
-        read table lt_tzbseg into ls_tzbseg with key belnr = lv_belnr gjahr = ls_titems-fisc_year umskz = ls_titems-umskz binary search.
-        if ls_tzbseg is not initial .
+        READ TABLE lt_tzbseg INTO ls_tzbseg WITH KEY belnr = lv_belnr gjahr = ls_titems-fisc_year umskz = ls_titems-umskz BINARY SEARCH.
+        IF ls_tzbseg IS NOT INITIAL .
           ls_titems-hkont = ls_tzbseg-hkont.
           ls_titems-zterm = ls_tzbseg-zterm.
-        endif.
+        ENDIF.
 
-          clear lv_belnr.
-        if ls_titems-blart in lr_t023.
+        CLEAR lv_belnr.
+        IF ls_titems-blart IN lr_t023.
           lv_belnr = ls_titems-belnr.
-          read table lt_paytab with key bukrs = i_bukrs
+          READ TABLE lt_paytab WITH KEY bukrs = i_bukrs
                                   belnr = lv_belnr
-                                  gjahr = ls_titems-budat+0(4) binary search.
-          if sy-subrc eq 0 .
-            write lt_paytab-vadat to ls_titems-pmdat dd/mm/yyyy .
+                                  gjahr = ls_titems-budat+0(4) BINARY SEARCH.
+          IF sy-subrc EQ 0 .
+            WRITE lt_paytab-vadat TO ls_titems-pmdat DD/MM/YYYY .
 ***            modify t_items from ls_titems .
-          endif .
-        endif.
+          ENDIF .
+        ENDIF.
 
 *------------------ekstara alanları burda yapıyorum bitis
 
-        append ls_titems to t_items.
+        APPEND ls_titems TO t_items.
 
-        add 1 to lv_tabix. clear: lls_bitems, ls_titems.
+        ADD 1 TO lv_tabix. CLEAR: lls_bitems, ls_titems.
 
-      endloop.
+      ENDLOOP.
 
-      clear: lv_tabix, lv_lpix.
+      CLEAR: lv_tabix, lv_lpix.
 
-    elseif i_umscs ne 'X'.
+    ELSEIF i_umscs NE 'X'.
 
-      loop at lt_keyblnc into ls_keyblnc where sp_gl_ind is initial and currency in lr_waers. "#EC CI_STDSEQ
+      LOOP AT lt_keyblnc INTO ls_keyblnc WHERE sp_gl_ind IS INITIAL AND currency IN lr_waers. "#EC CI_STDSEQ
 
         e_detail-dntwr = e_detail-dntwr + ls_keyblnc-t_curr_bal. "#EC CI_FLDEXT_OK[2610650]
         e_detail-dntnc = e_detail-dntnc + ls_keyblnc-lc_bal. "#EC CI_FLDEXT_OK[2610650]
 
-      endloop.
+      ENDLOOP.
 
       e_detail-waers = i_waers.
-      if e_detail-dntwr lt 0.
+      IF e_detail-dntwr LT 0.
         e_detail-shkzg = 'H'.
-      elseif e_detail-dntwr gt 0.
+      ELSEIF e_detail-dntwr GT 0.
         e_detail-shkzg = 'S'.
-      endif.
+      ENDIF.
 
-      loop at lt_bitems into lls_bitems where sp_gl_ind is initial and currency in lr_waers .  "#EC CI_STDSEQ " and reversal_doc is initial .
+      LOOP AT lt_bitems INTO lls_bitems WHERE sp_gl_ind IS INITIAL AND currency IN lr_waers . "#EC CI_STDSEQ " and reversal_doc is initial .
 
-        add 1 to lv_lpix.
+        ADD 1 TO lv_lpix.
 
-        if lv_lpix eq 1 and i_extrx eq 'X'.
+        IF lv_lpix EQ 1 AND i_extrx EQ 'X'.
 
           ls_rtitems-netwr = e_detail-dntwr. "#EC CI_FLDEXT_OK[2610650]
           ls_rtitems-netnc = e_detail-dntnc. "#EC CI_FLDEXT_OK[2610650]
 
-        endif.
+        ENDIF.
 
-        move: lls_bitems-doc_no       to   ls_titems-belnr,
-              lls_bitems-doc_date     to   ls_titems-bldat,
-              lls_bitems-item_num     to  ls_titems-buzei,
-              lls_bitems-sp_gl_ind    to   ls_titems-umskz,
-              lls_bitems-pstng_date   to   ls_titems-budat,
-              lls_bitems-doc_type     to   ls_titems-blart,
-              lls_bitems-currency     to   ls_titems-waers,
-              lls_bitems-ref_doc_no   to   ls_titems-xblnr,
-              lls_bitems-item_text    to   ls_titems-text,
-              lls_bitems-comp_code    to   ls_titems-comp_code,
-              lls_bitems-fisc_year    to   ls_titems-fisc_year,
-              lls_bitems-customer     to   ls_titems-kunnr,
-              lls_bitems-db_cr_ind    to ls_titems-db_cr_ind,
-              lls_bitems-db_cr_ind    to   ls_titems-shkzg.
+        MOVE: lls_bitems-doc_no       TO   ls_titems-belnr,
+              lls_bitems-doc_date     TO   ls_titems-bldat,
+              lls_bitems-item_num     TO  ls_titems-buzei,
+              lls_bitems-sp_gl_ind    TO   ls_titems-umskz,
+              lls_bitems-pstng_date   TO   ls_titems-budat,
+              lls_bitems-doc_type     TO   ls_titems-blart,
+              lls_bitems-currency     TO   ls_titems-waers,
+              lls_bitems-ref_doc_no   TO   ls_titems-xblnr,
+              lls_bitems-item_text    TO   ls_titems-text,
+              lls_bitems-comp_code    TO   ls_titems-comp_code,
+              lls_bitems-fisc_year    TO   ls_titems-fisc_year,
+              lls_bitems-customer     TO   ls_titems-kunnr,
+              lls_bitems-db_cr_ind    TO ls_titems-db_cr_ind,
+              lls_bitems-db_cr_ind    TO   ls_titems-shkzg.
 
 
-        read table lt_t003 with key blart = ls_titems-blart binary search.
-        move lt_t003-ltext to ls_titems-ltext .
+        READ TABLE lt_t003 WITH KEY blart = ls_titems-blart BINARY SEARCH.
+        MOVE lt_t003-ltext TO ls_titems-ltext .
 
-        if lls_bitems-bus_area  eq 'ISU' .
+        IF lls_bitems-bus_area  EQ 'ISU' .
 
           ls_titems-hkont = lls_bitems-branch .
           ls_titems-belnr = lls_bitems-ref_key_1 .
 
-          read table lt_t003k with key blart = ls_titems-blart binary search.
-          move lt_t003k-ltext to ls_titems-ltext .
+          READ TABLE lt_t003k WITH KEY blart = ls_titems-blart BINARY SEARCH.
+          MOVE lt_t003k-ltext TO ls_titems-ltext .
 
-        endif.
+        ENDIF.
 
-        translate ls_titems-xblnr to upper case.
-        shift ls_titems-xblnr left deleting leading space.
+        TRANSLATE ls_titems-xblnr TO UPPER CASE.
+        SHIFT ls_titems-xblnr LEFT DELETING LEADING space.
 
-        read table lt_umskz assigning <ls_umskz5> with key umskz = lls_bitems-sp_gl_ind binary search.
+        READ TABLE lt_umskz ASSIGNING <ls_umskz5> WITH KEY umskz = lls_bitems-sp_gl_ind BINARY SEARCH.
 
-        if sy-subrc = 0 .
+        IF sy-subrc = 0 .
           ls_titems-odktx = <ls_umskz5>-umtxt.
-        else.
-          read table lt_t074t assigning <ls_t074t5>  with key shbkz = lls_bitems-sp_gl_ind binary search.
-          if sy-subrc = 0.
+        ELSE.
+          READ TABLE lt_t074t ASSIGNING <ls_t074t5>  WITH KEY shbkz = lls_bitems-sp_gl_ind BINARY SEARCH.
+          IF sy-subrc = 0.
             ls_titems-odktx = <ls_t074t5>-ltext.
-          else.
+          ELSE.
             ls_titems-odktx =''.
-          endif.
-        endif.
+          ENDIF.
+        ENDIF.
 
-        if lls_bitems-db_cr_ind eq 'H'.
+        IF lls_bitems-db_cr_ind EQ 'H'.
 
-          read table t_items into ls_rtitems index lv_tabix.
+          READ TABLE t_items INTO ls_rtitems INDEX lv_tabix.
 
 ***          move lls_bitems-amt_doccur to ls_titems-credt. "#EC CI_FLDEXT_OK[2610650]
 ***          move lls_bitems-lc_amount  to ls_titems-crenc. "#EC CI_FLDEXT_OK[2610650]
@@ -1548,9 +1500,9 @@ CLEAR lt_satitms_main[].
           ls_titems-netwr = ls_rtitems-netwr + ( ls_titems-credt * ( -1 ) ).
           ls_titems-netnc = ls_rtitems-netnc + ( ls_titems-crenc * ( -1 ) ).
 
-        elseif lls_bitems-db_cr_ind eq 'S'.
+        ELSEIF lls_bitems-db_cr_ind EQ 'S'.
 
-          read table t_items into ls_rtitems index lv_tabix.
+          READ TABLE t_items INTO ls_rtitems INDEX lv_tabix.
 
 **          move lls_bitems-amt_doccur to ls_titems-debit. "#EC CI_FLDEXT_OK[2610650]
 **          move lls_bitems-lc_amount  to ls_titems-debnc. "#EC CI_FLDEXT_OK[2610650]
@@ -1568,70 +1520,70 @@ CLEAR lt_satitms_main[].
           ls_titems-netwr = ls_rtitems-netwr + ls_titems-debit.
           ls_titems-netnc = ls_rtitems-netnc + ls_titems-debnc.
 
-        endif.
+        ENDIF.
 
-        if ls_titems-netwr lt 0.
-          move 'H' to ls_titems-shkzg.
-        elseif ls_titems-netwr gt 0.
-          move 'S' to ls_titems-shkzg.
-        endif.
+        IF ls_titems-netwr LT 0.
+          MOVE 'H' TO ls_titems-shkzg.
+        ELSEIF ls_titems-netwr GT 0.
+          MOVE 'S' TO ls_titems-shkzg.
+        ENDIF.
 
 
 *------------------ekstara alanları burda yapıyorum baslangic
 
-      clear lv_belnr.
-      lv_belnr = ls_items-BELNR.
+        CLEAR lv_belnr.
+        lv_belnr = ls_items-belnr.
         "belge başlık metni
-        read table lt_beleg assigning <ls_bseg> with key bukrs = ls_titems-comp_code
+        READ TABLE lt_beleg ASSIGNING <ls_bseg> WITH KEY bukrs = ls_titems-comp_code
                                                          belnr = lv_belnr
                                                          gjahr = ls_titems-fisc_year.
 
-        if sy-subrc = 0 .
+        IF sy-subrc = 0 .
           ls_titems-bktxt = <ls_bseg>-bktxt.
           ls_titems-kursf = <ls_bseg>-kursf.
-        endif.
+        ENDIF.
 
-        read table lt_t003 with key blart = ls_titems-blart binary search.
-        move lt_t003-ltext to ls_titems-ltext .
+        READ TABLE lt_t003 WITH KEY blart = ls_titems-blart BINARY SEARCH.
+        MOVE lt_t003-ltext TO ls_titems-ltext .
 
 
         "vade anahesap numarası
 
-        clear:ls_tzbseg.
-        clear lv_belnr.
+        CLEAR:ls_tzbseg.
+        CLEAR lv_belnr.
         lv_belnr = ls_titems-belnr.
-        read table lt_tzbseg into ls_tzbseg with key belnr = lv_belnr gjahr = ls_titems-fisc_year umskz = ls_titems-umskz binary search.
-        if ls_tzbseg is not initial .
+        READ TABLE lt_tzbseg INTO ls_tzbseg WITH KEY belnr = lv_belnr gjahr = ls_titems-fisc_year umskz = ls_titems-umskz BINARY SEARCH.
+        IF ls_tzbseg IS NOT INITIAL .
           ls_titems-hkont = ls_tzbseg-hkont.
           ls_titems-zterm = ls_tzbseg-zterm.
           ls_titems-dmbe2 = ls_tzbseg-dmbe2.
-        endif.
+        ENDIF.
 
 
-          clear lv_belnr.
-          lv_belnr = ls_titems-belnr.
-        if ls_titems-blart in lr_t023.
-          read table lt_paytab with key bukrs = i_bukrs
+        CLEAR lv_belnr.
+        lv_belnr = ls_titems-belnr.
+        IF ls_titems-blart IN lr_t023.
+          READ TABLE lt_paytab WITH KEY bukrs = i_bukrs
                                   belnr = lv_belnr
-                                  gjahr = ls_titems-budat+0(4) binary search.
-          if sy-subrc eq 0 .
-            write lt_paytab-vadat to ls_titems-pmdat dd/mm/yyyy .
+                                  gjahr = ls_titems-budat+0(4) BINARY SEARCH.
+          IF sy-subrc EQ 0 .
+            WRITE lt_paytab-vadat TO ls_titems-pmdat DD/MM/YYYY .
 ****            modify t_items from ls_titems .
-          endif .
-        endif.
+          ENDIF .
+        ENDIF.
 
 *------------------ekstara alanları burda yapıyorum bitis
-        append ls_titems to t_items.
+        APPEND ls_titems TO t_items.
 
-        add 1 to lv_tabix. clear: lls_bitems, ls_titems.
+        ADD 1 TO lv_tabix. CLEAR: lls_bitems, ls_titems.
 
-      endloop.
+      ENDLOOP.
 
-      clear: lv_tabix, lv_lpix.
+      CLEAR: lv_tabix, lv_lpix.
 
-    endif.
+    ENDIF.
 
-  endif.
+  ENDIF.
 
   "----------------------------------------------------------------------------"
   "-------------------listeyi düzenleme   -------------------------------------"
@@ -1640,14 +1592,14 @@ CLEAR lt_satitms_main[].
 
 
 
-  select  tplmx into lv_tplmx from zem_t005  up to 1 rows where bukrs eq i_bukrs .endselect.
+  SELECT  tplmx INTO lv_tplmx FROM zem_t005  UP TO 1 ROWS WHERE bukrs EQ i_bukrs .ENDSELECT.  "#EC CI_NOORDER
 
-  data lv_upb   type waers.
-  if lv_tplmx eq 'X' and i_toplam = 'X' .
-    perform subtotal tables t_items lt_keyblnc i_umskz
-                     using  i_oitms lv_upb .
+  DATA lv_upb   TYPE t001-waers.
+  IF lv_tplmx EQ 'X' AND i_toplam = 'X' .
+    PERFORM subtotal TABLES t_items lt_keyblnc i_umskz
+                     USING  i_oitms lv_upb .
 
-  endif .
+  ENDIF .
 
 *
 *  loop at lt_keyblnc into ls_keyblnc.
@@ -1669,9 +1621,8 @@ CLEAR lt_satitms_main[].
 *  endloop.
 
   e_keybl_cus[] = lt_keyblnc[].
-  perform user_exit_account_name(zem_p000) using   'D'    "#EC PF_NUM_ARG
+  PERFORM user_exit_account_name(zem_p000) USING   'D'  "#EC PF_NUM_ARG
                                                     e_detail-kunnr
-                                           changing e_detail-name1 .
+                                           CHANGING e_detail-name1 .
 
-endfunction.
-
+ENDFUNCTION.

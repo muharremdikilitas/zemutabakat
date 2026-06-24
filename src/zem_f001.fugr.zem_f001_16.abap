@@ -29,7 +29,7 @@ function zem_f001_16.
 
   select seqnr textl from zem_t001 into corresponding fields of ls_t001
           where spras eq i_spras
-            and seqnr gt 142.
+            and seqnr gt 142.  "#EC CI_NOORDER
     append ls_t001 to lt_t001.
   endselect.
   clear: ls_t001.
@@ -82,7 +82,7 @@ select accno budat dcoun ernam formn gjahr mstat mtype netwr perio seqno shkzg w
   where accno = ls_003-accno
     and bukrs = ls_003-bukrs
     and mtype = ls_003-mtype
-    and mstat ne 1 and mstat ne 7.
+    and mstat ne 1 and mstat ne 7.  "#EC CI_NOORDER
 
 "--- Hedef tabloya aktar ---
 clear lt_t003_compat.
@@ -108,7 +108,7 @@ select accno budat dcoun ernam formn gjahr mstat mtype netwr perio seqno shkzg w
   where accno = ls_003-accno
     and bukrs = ls_003-bukrs
     and mtype = ls_003-mtype
-    and mstat ne 1 and mstat ne 7.
+    and mstat ne 1 and mstat ne 7.  "#EC CI_NOORDER
 
 
 clear ls_t003_compat.
@@ -212,7 +212,7 @@ WAERS
     uzeit ls_minfo-appuz ls_minfo-appuz.
 
     select NAME1
-      NAMEV from zem_t015 into CORRESPONDING FIELDS OF zem_t015 where parnr eq zem_t010-parnr .
+      NAMEV from zem_t015 into CORRESPONDING FIELDS OF zem_t015 where parnr eq zem_t010-parnr .  "#EC CI_NOORDER
       ENDSELECT.
 
     concatenate zem_t015-name1 zem_t015-namev into ls_minfo-appnm separated by space.

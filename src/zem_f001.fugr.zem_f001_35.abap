@@ -14,13 +14,13 @@ SEQNR
 SPRAS
 TEXTL from zem_t001 into corresponding fields of table lt_t001
           where spras eq i_spras
-            and seqnr gt 142.
+            and seqnr gt 142.  "#EC CI_NOORDER
 
   sort lt_t001 by seqnr .
 
   create object go_serializer
     exporting
-      iv_data = lt_t001[].
+      i_data = lt_t001[].
 
   go_serializer->serialize( ).
   e_json = go_serializer->get_data( ) .

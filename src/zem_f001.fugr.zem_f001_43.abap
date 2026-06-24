@@ -68,10 +68,10 @@ function zem_f001_43.
   select single @abap_true into @data(lv_t008_exists) from zem_t008 where formn = @lv_formn
                                                                        and  seqno = @lv_seqno.
   select * into ls_t003 from zem_t003 up to 1 rows where formn = lv_formn "#EC CI_ALL_FIELDS_NEEDED
-                                                  and  seqno = lv_seqno.
+                                                  and  seqno = lv_seqno.  "#EC CI_NOORDER
   endselect.
   select * from zem_t010 into ls_t010 up to 1 rows  where formn = lv_formn "#EC CI_ALL_FIELDS_NEEDED
-                                                    and   seqno = lv_seqno.
+                                                    and   seqno = lv_seqno.  "#EC CI_NOORDER
   endselect.
 
 

@@ -2,38 +2,37 @@ function zem_f002_03.
 *"----------------------------------------------------------------------
 *"*"Local Interface:
 *"  IMPORTING
-*"     VALUE(FORMN) TYPE  ZEM_DE_001 OPTIONAL
-*"     VALUE(GUID) TYPE  SYSUUID_C OPTIONAL
-*"     VALUE(PARNR) TYPE  PARNR OPTIONAL
-*"     VALUE(SEQNO) TYPE  SEQNO OPTIONAL
-*"     VALUE(STATU) TYPE  ZEM_DE_023 OPTIONAL
-*"     VALUE(LV_NETWR) TYPE  STRING OPTIONAL
-*"     VALUE(LV_WAERS) TYPE  STRING OPTIONAL
-*"     VALUE(REASN) TYPE  CHAR255 OPTIONAL
-*"     VALUE(DCOUN) TYPE  ZEM_DE_025 OPTIONAL
-*"     VALUE(PAGEREQUEST) TYPE  STRING OPTIONAL
-*"     VALUE(EXBUDAT) TYPE  CHAR10 OPTIONAL
-*"     VALUE(EXBUDAT2) TYPE  CHAR10 OPTIONAL
-*"     VALUE(EXWAERS) TYPE  WAERS OPTIONAL
-*"     VALUE(RPLYN) TYPE  ZEM_T010-RPLYN OPTIONAL
-*"     VALUE(LV_IPADR) TYPE  IPADDRESS OPTIONAL
-*"     VALUE(FIELDS) TYPE  TIHTTPNVP OPTIONAL
-*"     VALUE(REMOTE_IP) TYPE  STRING OPTIONAL
-*"     VALUE(LV_CLIENT_IP) TYPE  STRING OPTIONAL
-*"     VALUE(LV_UNAME) TYPE  STRING OPTIONAL
-*"     VALUE(LT_FIELDS) TYPE  TIHTTPNVP OPTIONAL
+*"     VALUE(I_FORMN) TYPE  ZEM_DE_001 OPTIONAL
+*"     VALUE(I_GUID) TYPE  SYSUUID_C OPTIONAL
+*"     VALUE(I_PARNR) TYPE  PARNR OPTIONAL
+*"     VALUE(I_SEQNO) TYPE  SEQNO OPTIONAL
+*"     VALUE(I_STATU) TYPE  ZEM_DE_023 OPTIONAL
+*"     VALUE(IV_NETWR) TYPE  STRING OPTIONAL
+*"     VALUE(IV_WAERS) TYPE  STRING OPTIONAL
+*"     VALUE(I_REASN) TYPE  CHAR255 OPTIONAL
+*"     VALUE(I_DCOUN) TYPE  ZEM_DE_025 OPTIONAL
+*"     VALUE(I_PAGEREQUEST) TYPE  STRING OPTIONAL
+*"     VALUE(I_EXBUDAT) TYPE  CHAR10 OPTIONAL
+*"     VALUE(I_EXBUDAT2) TYPE  CHAR10 OPTIONAL
+*"     VALUE(I_EXWAERS) TYPE  WAERS OPTIONAL
+*"     VALUE(I_RPLYN) TYPE  ZEM_T010-RPLYN OPTIONAL
+*"     VALUE(IV_IPADR) TYPE  IPADDRESS OPTIONAL
+*"     VALUE(I_FIELDS) TYPE  TIHTTPNVP OPTIONAL
+*"     VALUE(I_REMOTE_IP) TYPE  STRING OPTIONAL
+*"     VALUE(IV_CLIENT_IP) TYPE  STRING OPTIONAL
+*"     VALUE(IV_UNAME) TYPE  STRING OPTIONAL
+*"     VALUE(IT_FIELDS) TYPE  TIHTTPNVP OPTIONAL
 *"  EXPORTING
-*"     VALUE(NETWR) TYPE  CHAR20
-*"     VALUE(WAERS) TYPE  WAERS
-*"     VALUE(RESPONSEAJAX) TYPE  STRING
-*"     VALUE(MINFO) TYPE  ZEM_TT015
-*"     VALUE(INVDTL) TYPE  ZEM_TT005
-*"     VALUE(SUBRC) TYPE  SY-SUBRC
-*"     VALUE(INVDTLBF) TYPE  ZEM_TT005
-*"     VALUE(S_ACCDTL) TYPE  ZEM_S022
-*"     VALUE(SIRKOD) TYPE  BUKRS
-*"     VALUE(MUSKOD) TYPE  KUNNR
-*"     VALUE(SATKOD) TYPE  LIFNR
+*"     VALUE(E_NETWR) TYPE  CHAR20
+*"     VALUE(E_WAERS) TYPE  WAERS
+*"     VALUE(E_RESPONSEAJAX) TYPE  STRING
+*"     VALUE(E_MINFO) TYPE  ZEM_TT015
+*"     VALUE(E_SUBRC) TYPE  SY-SUBRC
+*"     VALUE(E_INVDTLBF) TYPE  ZEM_TT005
+*"     VALUE(E_ACCDTL) TYPE  ZEM_S022
+*"     VALUE(E_SIRKOD) TYPE  BUKRS
+*"     VALUE(E_MUSKOD) TYPE  KUNNR
+*"     VALUE(E_SATKOD) TYPE  LIFNR
 *"     VALUE(E_INVDTL) TYPE  ZEM_TT005
 *"     VALUE(E_T003) TYPE  ZEM_T003
 *"     VALUE(E_EXTRELIST) TYPE  ZEM_TT043
@@ -46,15 +45,10 @@ function zem_f002_03.
 
   types  : begin of t_c ,
              waers type waers,
-             wrbtr type p length 12 decimals 2,
+             wrbtr type wrbtr,
              lwaer type waers,
-             dmbtr type p length 12 decimals 2,
+             dmbtr type dmbtr,
            end of t_c .
-
-  types: begin of ty_tline,
-           tdformat type c length 2,
-           tdline   type c length 132,
-         end of ty_tline.
 
   types :begin of ty_bpid_accno,
            accno type kunnr,
@@ -69,6 +63,19 @@ function zem_f002_03.
            kitms type zem_de_063,
            litms type zem_de_064,
          end of ls_mumskz.
+
+         types: BEGIN OF ty_text_line,
+           tdformat type tdformat,
+           tdline type tdline,
+           END OF ty_text_line.
+
+           types tt_text_line type STANDARD TABLE OF ty_text_line WITH DEFAULT KEY.
+
+           types: BEGIN OF ty_t003t,
+             blart type blart,
+             ltext type c length 50,
+             END OF ty_t003t.
+
 
 *  data : begin of ls_stcd2,
 *           kunnr type kunnr,
@@ -128,11 +135,8 @@ function zem_f002_03.
          ls_titems          type zem_s026,
          lt_titems          type zem_tt025,
          ls_exdtl           type zem_s027,
-         begin of ls_t003t,
-           blart type blart,
-           ltext type c length 50,
-         end of ls_t003t,
-         lt_t003t like standard table of ls_t003t,
+         lt_t003t           type STANDARD TABLE OF ty_t003t,
+         ls_t003t           type ty_t003t,
          ls_t003            type zem_t003,
          ls_t010            type zem_t010,
          lv_accno           type zem_de_020,
@@ -159,7 +163,7 @@ function zem_f002_03.
          lv_shkzgx          type char3,
          lv_budat           type char10,
         " lv_name1              type text100,
-         lcl_serializer     type ref to ZCL_CL_JSON_SERIALIZER,
+         lv_serializer     type ref to ZCL_CL_JSON_SERIALIZER,
          ls_fields          type ihttpnvp,
          lt_kunnr           type standard table of ty_bpid_cari,
          ls_kunnr           type  ty_bpid_cari,
@@ -179,8 +183,8 @@ function zem_f002_03.
          lv_senet           type string,
 "         lv_begda           type begda,
 "         lv_endda           type endda,
-         lt_toplam          type standard table of ty_tline,
-         lt_toplam_bpid     type standard table of ty_tline,
+         lt_toplam          type tt_text_line,
+         lt_toplam_bpid     type tt_text_line,
          lt_keyblnc         type zem_tt047,
          lt_keyblnc_bpid    type zem_tt047,
          ls_exdtl_bpid      type zem_s027,
@@ -201,23 +205,30 @@ function zem_f002_03.
          lv_netnc_txt       type char20.
 
 
-  if lv_client_ip is not initial.
-    lv_ipadr = lv_client_ip.
+  if iv_client_ip is not initial.
+    iv_ipadr = iv_client_ip.
   else.
-    lv_ipadr = remote_ip.
+    iv_ipadr = i_remote_ip.
   endif.
 
 
-  translate exwaers to upper case.
-  select accno from zem_t003 into lv_accno up to 1 rows  where formn eq formn and seqno eq seqno.
+  translate i_exwaers to upper case.
+  select accno from zem_t003 into lv_accno up to 1 rows  where formn eq i_formn and seqno eq i_seqno.  "#EC CI_NOORDER
   endselect.
 
 
 
   if lv_accno is not initial.
-    select single country from i_customer where customer eq @lv_accno into @lv_land1.
+  SELECT SINGLE
+       Country
+  FROM I_Customer
+  WHERE Customer = @lv_accno
+  INTO @lv_land1.
     if lv_land1 is initial.
-      select single country from i_supplier where supplier eq @lv_accno into @lv_land1.
+      SELECT SINGLE Country
+  FROM I_Supplier
+  WHERE Supplier = @lv_accno
+  INTO @lv_land1.
     endif.
     if lv_land1 is not initial.
       if lv_land1 eq 'TR'.
@@ -229,96 +240,96 @@ function zem_f002_03.
   endif.
 
 
-  if pagerequest eq 'confirm'.
+  if i_pagerequest eq 'confirm'.
 
-    netwr = lv_netwr.
-    waers = lv_waers.
+    e_netwr = iv_netwr.
+    e_waers = iv_waers.
 
-    replace all occurrences of cl_abap_char_utilities=>horizontal_tab in reasn with space.
-    replace all occurrences of cl_abap_char_utilities=>newline        in reasn with space.
-    replace all occurrences of cl_abap_char_utilities=>cr_lf          in reasn with space.
-    replace all occurrences of cl_abap_char_utilities=>horizontal_tab in reasn with space.
-    replace all occurrences of cl_abap_char_utilities=>newline        in reasn with space.
-    replace all occurrences of cl_abap_char_utilities=>cr_lf          in reasn with space.
+    replace all occurrences of cl_abap_char_utilities=>horizontal_tab in i_reasn with space.
+    replace all occurrences of cl_abap_char_utilities=>newline        in i_reasn with space.
+    replace all occurrences of cl_abap_char_utilities=>cr_lf          in i_reasn with space.
+    replace all occurrences of cl_abap_char_utilities=>horizontal_tab in i_reasn with space.
+    replace all occurrences of cl_abap_char_utilities=>newline        in i_reasn with space.
+    replace all occurrences of cl_abap_char_utilities=>cr_lf          in i_reasn with space.
 
-    replace all occurrences of cl_abap_char_utilities=>horizontal_tab in dcoun with space.
-    replace all occurrences of cl_abap_char_utilities=>newline        in dcoun with space.
-    replace all occurrences of cl_abap_char_utilities=>cr_lf          in dcoun with space.
-    replace all occurrences of cl_abap_char_utilities=>horizontal_tab in dcoun with space.
-    replace all occurrences of cl_abap_char_utilities=>newline        in dcoun with space.
-    replace all occurrences of cl_abap_char_utilities=>cr_lf          in dcoun with space.
+    replace all occurrences of cl_abap_char_utilities=>horizontal_tab in i_dcoun with space.
+    replace all occurrences of cl_abap_char_utilities=>newline        in i_dcoun with space.
+    replace all occurrences of cl_abap_char_utilities=>cr_lf          in i_dcoun with space.
+    replace all occurrences of cl_abap_char_utilities=>horizontal_tab in i_dcoun with space.
+    replace all occurrences of cl_abap_char_utilities=>newline        in i_dcoun with space.
+    replace all occurrences of cl_abap_char_utilities=>cr_lf          in i_dcoun with space.
 
-    replace all occurrences of cl_abap_char_utilities=>horizontal_tab in rplyn with space.
-    replace all occurrences of cl_abap_char_utilities=>newline        in rplyn with space.
-    replace all occurrences of cl_abap_char_utilities=>cr_lf          in rplyn with space.
-    replace all occurrences of cl_abap_char_utilities=>horizontal_tab in rplyn with space.
-    replace all occurrences of cl_abap_char_utilities=>newline        in rplyn with space.
-    replace all occurrences of cl_abap_char_utilities=>cr_lf          in rplyn with space.
+    replace all occurrences of cl_abap_char_utilities=>horizontal_tab in i_rplyn with space.
+    replace all occurrences of cl_abap_char_utilities=>newline        in i_rplyn with space.
+    replace all occurrences of cl_abap_char_utilities=>cr_lf          in i_rplyn with space.
+    replace all occurrences of cl_abap_char_utilities=>horizontal_tab in i_rplyn with space.
+    replace all occurrences of cl_abap_char_utilities=>newline        in i_rplyn with space.
+    replace all occurrences of cl_abap_char_utilities=>cr_lf          in i_rplyn with space.
 
 *begin SAPECC-454 cbastaci 19.02.2018
-    move rplyn to ls_ccds.
+    move i_rplyn to ls_ccds.
     call function 'ZEM_F001_33'
       changing
         c_utf8 = ls_ccds.
-    move ls_ccds to rplyn.
+    move ls_ccds to i_rplyn.
     clear ls_ccds.
 
 
-    if rplyn is initial.
-      rplyn = lv_uname.
+    if i_rplyn is initial.
+      i_rplyn = iv_uname.
     endif.
 
-    move reasn to ls_ccds.
+    move i_reasn to ls_ccds.
     call function 'ZEM_F001_33'
       changing
         c_utf8 = ls_ccds.
-    move ls_ccds to reasn.
+    move ls_ccds to i_reasn.
 
 ***  lv_uname = request->get_form_field('uname').
-    read table lt_fields into ls_fields with  key name = 'denetim'. "#EC CI_STDSEQ
+    read table it_fields into ls_fields with  key name = 'denetim'. "#EC CI_STDSEQ
     lv_denetim =  ls_fields-value.clear: ls_fields.
 
 
     call function 'ZEM_F001_08'
       exporting
-        i_formn   = formn
-        i_guuid   = guid
-        i_parnr   = parnr
-        i_seqno   = seqno
-        i_statu   = statu
-        i_netwr   = netwr
-        i_waers   = waers
-        i_reasn   = reasn
-        i_dcoun   = dcoun
-        i_ipadr   = lv_ipadr
-        i_rplyn   = rplyn
-        t_fields  = lt_fields
+        i_formn   = i_formn
+        i_guuid   = i_guid
+        i_parnr   = i_parnr
+        i_seqno   = i_seqno
+        i_statu   = i_statu
+        i_netwr   = e_netwr
+        i_waers   = e_waers
+        i_reasn   = i_reasn
+        i_dcoun   = i_dcoun
+        i_ipadr   = iv_ipadr
+        i_rplyn   = i_rplyn
+        t_fields  = it_fields
         i_denetim = lv_denetim
       importing
         e_subrc   = lv_subrc.
 
-    select bukrs from zem_t003 into sirkod up to 1 rows  where formn eq formn   and seqno eq seqno.endselect.
-    select single tplmx from zem_t005 into ls_t005 where  bukrs = sirkod.
+    select bukrs from zem_t003 into e_sirkod up to 1 rows  where formn eq i_formn   and seqno eq i_seqno.endselect.  "#EC CI_NOORDER
+    select single tplmx from zem_t005 into ls_t005 where  bukrs = e_sirkod.
 
     data lt_t003 type standard table of zem_t003.
-    select * from zem_t003 into table lt_t003 where  formn = formn and  seqno = seqno. "#EC CI_ALL_FIELDS_NEEDED
-    loop at lt_t003 into ls_t003.
+    select * from zem_t003 into table lt_t003 where  formn = i_formn and  seqno = i_seqno. "#EC CI_ALL_FIELDS_NEEDED
+    loop at lt_t003 into ls_t003.  "#EC CI_NOORDER
       if ls_t003-mtype = '01' or ls_t003-mtype = '02'.
         data : lv_query(100), lv_index_(1).
         lv_index_ =  sy-tabix - 1.
 
-        select zfrmt from zem_t039 into ls_t039 where bukrs = sirkod and mtype = ls_t003-mtype.
+        select zfrmt from zem_t039 into ls_t039 where bukrs = e_sirkod and mtype = ls_t003-mtype.  "#EC CI_NOORDER
         endselect.
 
         clear:lv_query,ls_fields.
         concatenate 'rejbk[' lv_index_ '][netdr]' into   lv_query.
-        read table lt_fields into ls_fields with key name = lv_query. "#EC CI_STDSEQ
+        read table it_fields into ls_fields with key name = lv_query. "#EC CI_STDSEQ
         ls_t003-shkzgr = ls_fields-value.
 
 
         clear:lv_query,ls_fields.
         concatenate 'rejbk[' lv_index_ '][nettr]' into   lv_query.
-        read table lt_fields into ls_fields with key name = lv_query. "#EC CI_STDSEQ
+        read table it_fields into ls_fields with key name = lv_query. "#EC CI_STDSEQ
 
 
         if ls_fields-value is not initial .
@@ -348,7 +359,7 @@ function zem_f002_03.
 
         clear:lv_query,ls_fields.
         concatenate 'rejbk[' lv_index_ '][netwr]' into   lv_query.
-        read table lt_fields into ls_fields with key name = lv_query. "#EC CI_STDSEQ
+        read table it_fields into ls_fields with key name = lv_query. "#EC CI_STDSEQ
 ***        call function 'HRCM_STRING_TO_AMOUNT_CONVERT'
 ***          exporting
 ***            string              = ls_fields-value
@@ -382,20 +393,21 @@ function zem_f002_03.
     endloop.
 *    endif.
 
-    responseajax = lv_subrc.
 
-  elseif pagerequest eq 'eimza'.
+    e_responseajax = lv_subrc.
+
+  elseif i_pagerequest eq 'eimza'.
 
     data : lv_mstat type zem_t003-mstat.
 
     clear:ls_t010.
-    select mstat from zem_t003 into lv_mstat up to 1 rows where formn = formn and seqno = seqno.
+    select mstat from zem_t003 into lv_mstat up to 1 rows where formn = i_formn and seqno = i_seqno.  "#EC CI_NOORDER
     endselect.
     if lv_mstat = '3' or lv_mstat = '2' .
       select * from zem_t010 into ls_t010 up to 1 rows "#EC CI_ALL_FIELDS_NEEDED
-            where formn eq formn
-              and seqno eq seqno
-              and parnr eq parnr.
+            where formn eq i_formn
+              and seqno eq i_seqno
+              and parnr eq i_parnr.  "#EC CI_NOORDER
       endselect.
 
       if ls_t010-eimza eq '1'.
@@ -408,45 +420,45 @@ function zem_f002_03.
     endif.
 
 
-  elseif pagerequest eq 'errorcontact'.
+  elseif i_pagerequest eq 'errorcontact'.
 
-    responseajax = '1'.
+    e_responseajax = '1'.
 
-  elseif pagerequest eq 'confirmMail'.
+  elseif i_pagerequest eq 'confirmMail'.
 
     call function 'ZEM_F001_11'
       exporting
-        i_parnr = parnr
-        i_guuid = guid
-        i_formn = formn
-        i_seqno = seqno
+        i_parnr = i_parnr
+        i_guuid = i_guid
+        i_formn = i_formn
+        i_seqno = i_seqno
         i_spras = lv_spras
       importing
         e_subrc = lv_subrc.
 
-    responseajax = lv_subrc.
+    e_responseajax = lv_subrc.
 
-  elseif pagerequest eq 'oldPeriodRec'.
+  elseif i_pagerequest eq 'oldPeriodRec'.
 
     call function 'ZEM_F001_16'
       exporting
-        i_formn = formn
-        i_guuid = guid
-        i_seqno = seqno
-        i_parnr = parnr
+        i_formn = i_formn
+        i_guuid = i_guid
+        i_seqno = i_seqno
+        i_parnr = i_parnr
         i_spras = lv_spras
       tables
-        e_minfo = minfo.
+        e_minfo = e_minfo.
 
-    select textl from zem_t001 into lv_debtx up to 1 rows where spras eq lv_spras  and seqnr eq 152.
+    select textl from zem_t001 into lv_debtx up to 1 rows where spras eq lv_spras  and seqnr eq 152.  "#EC CI_NOORDER
     endselect.
 
-    select textl from zem_t001 into lv_cretx up to 1 rows where spras eq lv_spras  and seqnr eq 153.
+    select textl from zem_t001 into lv_cretx up to 1 rows where spras eq lv_spras  and seqnr eq 153.  "#EC CI_NOORDER
     endselect.
 
-    describe table minfo lines lv_count.
+    describe table e_minfo lines lv_count.
 
-    loop at  minfo into ls_minfo.
+    loop at  e_minfo into ls_minfo.  "#EC CI_NESTED
 
       replace all occurrences of cl_abap_char_utilities=>horizontal_tab in ls_minfo-appnm with space.
       replace all occurrences of cl_abap_char_utilities=>newline        in ls_minfo-appnm with space.
@@ -567,39 +579,39 @@ function zem_f002_03.
     endloop.
 
     if lv_str1 is not initial.
-      concatenate  '[' lv_str1 ']' into responseajax.
+      concatenate  '[' lv_str1 ']' into e_responseajax.
     else.
-      responseajax = ''.
+      e_responseajax = ''.
     endif.
 
     clear lv_count.
 
-  elseif pagerequest = 'getInvoiceDetail'.
+  elseif i_pagerequest = 'getInvoiceDetail'.
 
-    clear : invdtl[] , invdtl .
+    clear : e_invdtl[] , e_invdtl .
 
     call function 'ZEM_F001_23'
       exporting
-        i_formn = formn
-        i_guuid = guid
-        i_parnr = parnr
-        i_seqno = seqno
+        i_formn = i_formn
+        i_guuid = i_guid
+        i_parnr = i_parnr
+        i_seqno = i_seqno
       importing
-        e_subrc = subrc.
+        e_subrc = e_subrc.
 
-    check subrc ne 1 .
+    check e_subrc ne 1 .
 
-    select  * from zem_t003 into ls_t003 up to 1 rows where formn eq formn and seqno eq seqno.endselect.
+    select  * from zem_t003 into ls_t003 up to 1 rows where formn eq i_formn and seqno eq i_seqno.endselect.  "#EC CI_NOORDER
 
     e_t003 = ls_t003.
 
-    select customer as accno
-      from i_customer
-      where taxnumber2 eq @ls_t003-stcd2
-      into table @data(lt_accno).
+   SELECT SINGLE
+       Customer
+  FROM I_Customer
+  INTO @lv_accno
+  WHERE TaxNumber2 = @ls_t003-stcd2.
 
-    loop at lt_accno into data(ls_accno).
-      lv_accno = ls_accno-accno.
+
       if lv_accno is not initial.
 
         call function 'ZEM_F001_05'
@@ -611,27 +623,26 @@ function zem_f002_03.
             i_stcd2  = ls_t003-stcd2
             i_accno  = lv_accno
           tables
-            e_detail = invdtlbf.
+            e_detail = e_invdtlbf.
 
-        append lines of invdtlbf to invdtl.
+        append lines of e_invdtlbf to e_invdtl.
 
       endif.
 
-      clear : invdtlbf[],
+      clear : e_invdtlbf[],
               lv_accno.
 
-    endloop.
 
-    if lt_accno is initial.
 
-      select customer as accno
-        from i_customer
-        where taxnumber1 eq @ls_t003-stcd2
-          and taxnumber2 eq @space
-        into table @lt_accno.
+    if sy-subrc ne 0 .
 
-      loop at lt_accno into ls_accno.
-        lv_accno = ls_accno-accno.
+     SELECT SINGLE
+       Customer
+  FROM I_Customer
+  WHERE TaxNumber1 = @ls_t003-stcd2
+    AND TaxNumber2 IS INITIAL
+  INTO @lv_accno.
+
         if lv_accno is not initial.
 
           call function 'ZEM_F001_05'
@@ -643,85 +654,24 @@ function zem_f002_03.
               i_stcd2  = ls_t003-stcd2
               i_accno  = lv_accno
             tables
-              e_detail = invdtlbf.
+              e_detail = e_invdtlbf.
 
-          append lines of invdtlbf to invdtl.
-
-        endif.
-
-        clear : invdtlbf[],
-                lv_accno.
-
-      endloop.
-
-    endif .
-
-    clear lt_accno.
-    select supplier as accno
-      from i_supplier
-      where taxnumber2 eq @ls_t003-stcd2
-      into table @lt_accno.
-
-    loop at lt_accno into ls_accno.
-      lv_accno = ls_accno-accno.
-      if lv_accno is not initial.
-
-        call function 'ZEM_F001_05'
-          exporting
-            i_mtype  = ls_t003-mtype
-            i_bukrs  = ls_t003-bukrs
-            i_gjahr  = ls_t003-gjahr
-            i_perio  = ls_t003-perio
-            i_stcd2  = ls_t003-stcd2
-            i_accno  = lv_accno
-          tables
-            e_detail = invdtlbf.
-
-        append lines of invdtlbf to invdtl.
-
-      endif.
-
-      clear: invdtlbf[], lv_accno.
-
-    endloop.
-
-    if lt_accno is initial.
-
-      select supplier as accno
-        from i_supplier
-        where taxnumber1 eq @ls_t003-stcd2
-          and taxnumber2 eq @space
-        into table @lt_accno.
-
-      loop at lt_accno into ls_accno.
-        lv_accno = ls_accno-accno.
-        if lv_accno is not initial.
-
-          call function 'ZEM_F001_05'
-            exporting
-              i_mtype  = ls_t003-mtype
-              i_bukrs  = ls_t003-bukrs
-              i_gjahr  = ls_t003-gjahr
-              i_perio  = ls_t003-perio
-              i_stcd2  = ls_t003-stcd2
-              i_accno  = lv_accno
-            tables
-              e_detail = invdtlbf.
-
-          append lines of invdtlbf to invdtl.
+          append lines of e_invdtlbf to e_invdtl.
 
         endif.
 
-        clear : invdtlbf[],
+        clear : e_invdtlbf[],
                 lv_accno.
 
-      endloop.
+
 
     endif .
 
-    if sy-subrc ne 0 or invdtlbf[] is initial .
-
-      select  accno from zem_t050 into lv_accno up to 1 rows where stcd2 eq ls_t003-stcd2 .endselect.
+  SELECT SINGLE
+       Supplier
+  FROM I_Supplier
+  WHERE TaxNumber2 = @ls_t003-stcd2
+  INTO @lv_accno.
 
       if lv_accno is not initial.
 
@@ -734,22 +684,80 @@ function zem_f002_03.
             i_stcd2  = ls_t003-stcd2
             i_accno  = lv_accno
           tables
-            e_detail = invdtlbf.
+            e_detail = e_invdtlbf.
 
-        append lines of invdtlbf to invdtl.
+        append lines of e_invdtlbf to e_invdtl.
 
       endif.
 
-      clear : invdtlbf[],
+      clear: e_invdtlbf[], lv_accno.
+
+
+
+    if sy-subrc ne 0 .
+
+     SELECT SINGLE
+       Supplier
+  FROM I_Supplier
+  WHERE TaxNumber1 = @ls_t003-stcd2
+    AND TaxNumber2 = @space
+  INTO @lv_accno.
+
+        if lv_accno is not initial.
+
+          call function 'ZEM_F001_05'
+            exporting
+              i_mtype  = ls_t003-mtype
+              i_bukrs  = ls_t003-bukrs
+              i_gjahr  = ls_t003-gjahr
+              i_perio  = ls_t003-perio
+              i_stcd2  = ls_t003-stcd2
+              i_accno  = lv_accno
+            tables
+              e_detail = e_invdtlbf.
+
+          append lines of e_invdtlbf to e_invdtl.
+
+        endif.
+
+        clear : e_invdtlbf[],
+                lv_accno.
+
+
+
+    endif .
+
+    if sy-subrc ne 0 or e_invdtlbf[] is initial .
+
+      select  accno from zem_t050 into lv_accno up to 1 rows where stcd2 eq ls_t003-stcd2 .endselect.  "#EC CI_NOORDER
+
+      if lv_accno is not initial.
+
+        call function 'ZEM_F001_05'
+          exporting
+            i_mtype  = ls_t003-mtype
+            i_bukrs  = ls_t003-bukrs
+            i_gjahr  = ls_t003-gjahr
+            i_perio  = ls_t003-perio
+            i_stcd2  = ls_t003-stcd2
+            i_accno  = lv_accno
+          tables
+            e_detail = e_invdtlbf.
+
+        append lines of e_invdtlbf to e_invdtl.
+
+      endif.
+
+      clear : e_invdtlbf[],
               lv_accno .
 
 
     endif .
 
-    sort invdtl by bukrs belnr gjahr .
-    delete adjacent duplicates from invdtl comparing bukrs belnr gjahr. "#EC NEEDED
+    sort e_invdtl by bukrs belnr gjahr .
+    delete adjacent duplicates from e_invdtl comparing bukrs belnr gjahr. "#EC NEEDED
 
-    describe table invdtl lines lv_count.
+    describe table e_invdtl lines lv_count.
 
     if lv_count eq 0.
 
@@ -769,18 +777,18 @@ function zem_f002_03.
           i_stcd2  = ls_t003-stcd2
           i_accno  = lv_accno
         tables
-          e_detail = invdtlbf.
+          e_detail = e_invdtlbf.
 
-      append lines of invdtlbf to invdtl.
+      append lines of e_invdtlbf to e_invdtl.
 
     endif.
 
 
-    sort invdtl.
-    delete adjacent duplicates from invdtl comparing all fields. "#EC NEEDED
-    describe table invdtl lines lv_count.
+    sort e_invdtl.
+    delete adjacent duplicates from e_invdtl comparing all fields. "#EC NEEDED
+    describe table e_invdtl lines lv_count.
 
-    loop at  invdtl into ls_invdtl.
+    loop at  e_invdtl into ls_invdtl.  "#EC CI_NESTED
 
       replace all occurrences of cl_abap_char_utilities=>horizontal_tab in ls_invdtl-name1 with space.
       replace all occurrences of cl_abap_char_utilities=>newline        in ls_invdtl-name1 with space.
@@ -867,9 +875,9 @@ function zem_f002_03.
 
     endloop.
 
-    concatenate  '[' lv_str1 ']' into responseajax.
+    concatenate  '[' lv_str1 ']' into e_responseajax.
 
-  elseif pagerequest eq 'caridetailrequest'.
+  elseif i_pagerequest eq 'caridetailrequest'.
 
     clear:ls_t003.
 
@@ -886,10 +894,10 @@ MUMSK
 OITMS
 SITMS
 STCD2
-UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where seqno eq seqno and formn eq formn.
+UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where seqno eq i_seqno and formn eq i_formn.  "#EC CI_NOORDER
     endselect.
 
-    move-corresponding ls_t003 to s_accdtl.
+    move-corresponding ls_t003 to e_accdtl.
     move-corresponding ls_t003 to ls_mumskz.
 
     clear: ls_s016,
@@ -899,7 +907,7 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
 
       split ls_mumskz-mumsk  at '|-|'  into table lt_split.
 
-      loop at  lt_split into ls_split .
+      loop at  lt_split into ls_split .  "#EC CI_NESTED
         ls_s016-sign = 'I'.
         ls_s016-option = ls_split+1(2).
         ls_s016-low = ls_split+0(1).
@@ -922,43 +930,46 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
 
     lv_extrx = 'X'.
 
-    if exbudat is not initial.
-      concatenate exbudat+6(4) exbudat+3(2) exbudat+0(2) into lv_frmdt.
+    if i_exbudat is not initial.
+      concatenate i_exbudat+6(4) i_exbudat+3(2) i_exbudat+0(2) into lv_frmdt.
     else.
       lv_frmdt = '19700101'.
     endif.
 
-    if exbudat2 is not initial.
-      concatenate exbudat2+6(4) exbudat2+3(2) exbudat2+0(2) into lv_tdate.
+    if i_exbudat2 is not initial.
+      concatenate i_exbudat2+6(4) i_exbudat2+3(2) i_exbudat2+0(2) into lv_tdate.
     else.
       lv_tdate = '99990101'.
     endif.
 
 
-     select zfrmt from zem_t039 into ls_t039 where bukrs = s_accdtl-bukrs and mtype = s_accdtl-mtype.
+     select zfrmt from zem_t039 into ls_t039 where bukrs = e_accdtl-bukrs and mtype = e_accdtl-mtype.  "#EC CI_NOORDER
        endselect.
 
 
-    if s_accdtl-mtype eq '01'."or s_accdtl-mtype eq '08' .
+    if e_accdtl-mtype eq '01'."or s_accdtl-mtype eq '08' .
 
-      sirkod = s_accdtl-bukrs.
-      select single language from i_customer where customer eq @s_accdtl-accno into @lv_spras.
+      e_sirkod = e_accdtl-bukrs.
+      select language from i_customer
+         where customer = @e_accdtl-accno
+        into @lv_spras.  "#EC CI_NOORDER
+        ENDSELECT.
 
       call function 'ZEM_F001_30'
         exporting
-          i_bukrs    = s_accdtl-bukrs
-          i_kunnr    = s_accdtl-accno
+          i_bukrs    = e_accdtl-bukrs
+          i_kunnr    = e_accdtl-accno
           i_umskz    = lt_s016
           i_datefrom = lv_frmdt
           i_dateto   = lv_tdate
-          i_waers    = exwaers
+          i_waers    = i_exwaers
           i_umscs    = ls_mumskz-umscs
           i_extrx    = lv_extrx
           i_sitms    = ls_mumskz-sitms
           i_oitms    = ls_mumskz-oitms
           i_satitems = ls_mumskz-litms
-          i_formn    = formn
-          i_seqno    = seqno
+          i_formn    = i_formn
+          i_seqno    = i_seqno
           i_toplam   = 'X'
           i_lang     = lv_spras
         importing
@@ -968,8 +979,8 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
 
       call function 'ZEM_F001_38'
         exporting
-          i_bukrs = s_accdtl-bukrs
-          i_kunnr = s_accdtl-accno
+          i_bukrs = e_accdtl-bukrs
+          i_kunnr = e_accdtl-accno
           i_begda = lv_frmdt
           i_endda = lv_tdate
         tables
@@ -978,31 +989,35 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
 
       call function 'CONVERSION_EXIT_ALPHA_INPUT'
         exporting
-          input  = muskod
+          input  = e_muskod
         importing
-          output = muskod.
+          output = e_muskod.
 
       call function 'CONVERSION_EXIT_ALPHA_INPUT'
         exporting
-          input  = s_accdtl-accno
+          input  = e_accdtl-accno
         importing
-          output = s_accdtl-accno.
+          output = e_accdtl-accno.
 
     endif.
 
 
-    if s_accdtl-mtype eq '02'.
+    if e_accdtl-mtype eq '02'.
 
-      select single supplierLanguage from i_supplier where supplier eq @s_accdtl-accno into @lv_spras.
+  SELECT SINGLE
+       SupplierLanguage
+  FROM I_Supplier
+  WHERE Supplier = @e_accdtl-accno
+  INTO @lv_spras.
 
       call function 'ZEM_F001_29'
         exporting
-          i_bukrs    = s_accdtl-bukrs
-          i_lifnr    = s_accdtl-accno
+          i_bukrs    = e_accdtl-bukrs
+          i_lifnr    = e_accdtl-accno
           i_umskz    = lt_s016
           i_datefrom = lv_frmdt
           i_dateto   = lv_tdate
-          i_waers    = exwaers
+          i_waers    = i_exwaers
           i_umscs    = ls_mumskz-umscs
           i_extrx    = lv_extrx
           i_sitms    = ls_mumskz-sitms
@@ -1017,8 +1032,8 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
 
       call function 'ZEM_F001_38'
         exporting
-          i_bukrs = s_accdtl-bukrs
-          i_kunnr = s_accdtl-accno
+          i_bukrs = e_accdtl-bukrs
+          i_kunnr = e_accdtl-accno
           i_begda = lv_frmdt
           i_endda = lv_tdate
         tables
@@ -1027,53 +1042,57 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
 
       call function 'CONVERSION_EXIT_ALPHA_INPUT'
         exporting
-          input  = satkod
+          input  = e_satkod
         importing
-          output = satkod.
+          output = e_satkod.
 
 
       call function 'CONVERSION_EXIT_ALPHA_INPUT'
         exporting
-          input  = s_accdtl-accno
+          input  = e_accdtl-accno
         importing
-          output = s_accdtl-accno.
+          output = e_accdtl-accno.
 
     endif.
 
 
-    if  s_accdtl-mtype eq '08'..
+    if  e_accdtl-mtype eq '08'..
 
 
 
-      if s_accdtl-accno is  initial .
-        select customer   as kunnr,
-               supplier   as lifnr,
-               taxnumber2 as stcd2
-          from i_customer
-          where taxnumber2 eq @s_accdtl-stcd2
-          appending corresponding fields of table @lt_kunnr.
+     IF e_accdtl-accno IS INITIAL.
 
-        select supplier   as lifnr,
-               customer   as kunnr,
-               taxnumber2 as stcd2
-          from i_supplier
-          where taxnumber2 eq @s_accdtl-stcd2
-          appending corresponding fields of table @lt_lifnr.
-      else.
-        select customer   as kunnr,
-               supplier   as lifnr,
-               taxnumber2 as stcd2
-          from i_customer
-          where customer eq @s_accdtl-accno
-          appending corresponding fields of table @lt_kunnr.
+  SELECT
+         Customer   AS kunnr,
+         TaxNumber2 AS stcd2
+    FROM I_Customer
+    APPENDING CORRESPONDING FIELDS OF TABLE @lt_kunnr
+    WHERE TaxNumber2 = @e_accdtl-stcd2.
 
-        select supplier   as lifnr,
-               customer   as kunnr,
-               taxnumber2 as stcd2
-          from i_supplier
-          where supplier eq @s_accdtl-accno
-          appending corresponding fields of table @lt_lifnr.
-      endif.
+  SELECT
+         Supplier   AS lifnr,
+         TaxNumber2 AS stcd2
+    FROM I_Supplier
+    APPENDING CORRESPONDING FIELDS OF TABLE @lt_lifnr
+    WHERE TaxNumber2 = @e_accdtl-stcd2.
+
+ELSE.
+
+  SELECT
+         Customer   AS kunnr,
+         TaxNumber2 AS stcd2
+    FROM I_Customer
+    APPENDING CORRESPONDING FIELDS OF TABLE @lt_kunnr
+    WHERE Customer = @e_accdtl-accno.
+
+  SELECT
+         Supplier   AS lifnr,
+         TaxNumber2 AS stcd2
+    FROM I_Supplier
+    APPENDING CORRESPONDING FIELDS OF TABLE @lt_lifnr
+    WHERE Supplier = @e_accdtl-accno.
+
+ENDIF.
 
       sort lt_kunnr ascending by kunnr.
       delete adjacent duplicates from lt_kunnr .
@@ -1081,7 +1100,7 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
       delete adjacent duplicates from lt_lifnr .
 
 
-      loop at lt_kunnr into ls_kunnr.
+      loop at lt_kunnr into ls_kunnr.  "#EC CI_NESTED
         clear : ls_lifnr.
         ls_lifnr-lifnr = ls_kunnr-kunnr.
         ls_lifnr-stcd2 = ls_kunnr-stcd2.
@@ -1089,7 +1108,7 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
       endloop.
 
 
-      loop at lt_lifnr into ls_lifnr.
+      loop at lt_lifnr into ls_lifnr.  "#EC CI_NESTED
         clear : ls_kunnr.
         ls_kunnr-kunnr = ls_lifnr-lifnr.
         ls_kunnr-stcd2 = ls_lifnr-stcd2.
@@ -1102,7 +1121,7 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
       delete adjacent duplicates from lt_lifnr comparing lifnr.
       delete adjacent duplicates from lt_kunnr comparing kunnr.
 
-      loop at lt_kunnr into ls_kunnr.
+      loop at lt_kunnr into ls_kunnr.  "#EC CI_NESTED
 
         call function 'CONVERSION_EXIT_ALPHA_INPUT'
           exporting
@@ -1118,7 +1137,7 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
 
       endloop.
 
-      loop at lt_lifnr into ls_lifnr.
+      loop at lt_lifnr into ls_lifnr.  "#EC CI_NESTED
 
         call function 'CONVERSION_EXIT_ALPHA_INPUT'
           exporting
@@ -1138,28 +1157,28 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
       sort lt_bpid_accno ascending by accno.
       delete adjacent duplicates from lt_bpid_accno comparing accno.
 
-      sirkod = s_accdtl-bukrs.
+      e_sirkod = e_accdtl-bukrs.
 
 
-      loop at lt_bpid_accno into ls_bpid_accno.
+      loop at lt_bpid_accno into ls_bpid_accno.  "#EC CI_NESTED
 
-        s_accdtl-accno = ls_bpid_accno-accno.
+        e_accdtl-accno = ls_bpid_accno-accno.
 
         call function 'ZEM_F001_30'
           exporting
-            i_bukrs     = s_accdtl-bukrs
-            i_kunnr     = s_accdtl-accno
+            i_bukrs     = e_accdtl-bukrs
+            i_kunnr     = e_accdtl-accno
             i_umskz     = lt_s016
             i_datefrom  = lv_frmdt
             i_dateto    = lv_tdate
-            i_waers     = exwaers
+            i_waers     = i_exwaers
             i_umscs     = ls_mumskz-umscs
             i_extrx     = lv_extrx
             i_sitms     = ls_mumskz-sitms
             i_oitms     = ls_mumskz-oitms
             i_satitems  = ls_mumskz-litms
-            i_formn     = formn
-            i_seqno     = seqno
+            i_formn     = i_formn
+            i_seqno     = i_seqno
           importing
             t_items     = lt_titems
             e_keybl_cus = lt_keyblnc
@@ -1169,8 +1188,8 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
 
         call function 'ZEM_F001_38'
           exporting
-            i_bukrs = s_accdtl-bukrs
-            i_kunnr = s_accdtl-accno
+            i_bukrs = e_accdtl-bukrs
+            i_kunnr = e_accdtl-accno
             i_begda = lv_frmdt
             i_endda = lv_tdate
           tables
@@ -1210,12 +1229,12 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
 
         call function 'ZEM_F001_29'
           exporting
-            i_bukrs     = s_accdtl-bukrs
-            i_lifnr     = s_accdtl-accno
+            i_bukrs     = e_accdtl-bukrs
+            i_lifnr     = e_accdtl-accno
             i_umskz     = lt_s016
             i_datefrom  = lv_frmdt
             i_dateto    = lv_tdate
-            i_waers     = exwaers
+            i_waers     = i_exwaers
             i_umscs     = ls_mumskz-umscs
             i_extrx     = lv_extrx
             i_sitms     = ls_mumskz-sitms
@@ -1229,8 +1248,8 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
         "lv_name1 = ls_exdtl-name1 .
         call function 'ZEM_F001_38'
           exporting
-            i_bukrs = s_accdtl-bukrs
-            i_kunnr = s_accdtl-accno
+            i_bukrs = e_accdtl-bukrs
+            i_kunnr = e_accdtl-accno
             i_begda = lv_frmdt
             i_endda = lv_tdate
 
@@ -1272,7 +1291,7 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
       sort lt_titems_bpid_ven ascending by budat.
       ls_exdtl = ls_exdtl_bpid.
 
-      loop at lt_titems_bpid_ven into ls_titems.
+      loop at lt_titems_bpid_ven into ls_titems.  "#EC CI_NESTED
 
         clear :ls_titems-netwr.
         clear :ls_titems-netnc.
@@ -1312,27 +1331,28 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
         add 1 to lv_tabix.
       endloop.
 
+      TYPES: BEGIN OF ty_tline,
+         tdformat TYPE tdformat,
+         tdline   TYPE tdline,
+       END OF ty_tline.
 
       data ls_check_bpid type zem_s031.
-      loop at lt_check_bpid into ls_check_bpid.
+      loop at lt_check_bpid into ls_check_bpid.  "#EC CI_NESTED
         append ls_check_bpid to lt_check.
       endloop.
 
 
-      loop at lt_senet_bpid into ls_check_bpid.
+      loop at lt_senet_bpid into ls_check_bpid.  "#EC CI_NESTED
         append ls_check_bpid to lt_senet.
       endloop.
 
 
-      data: begin of ls_tline,
-              tdformat type c length 2,
-              tdline   type c length 132,
-            end of ls_tline.
-      loop at lt_toplam_bpid into ls_tline.
+      data ls_tline type ty_tline.
+      loop at lt_toplam_bpid into ls_tline.  "#EC CI_NESTED
         append ls_tline to lt_toplam.
       endloop.
 
-      loop at lt_titems into ls_titems .
+      loop at lt_titems into ls_titems .  "#EC CI_NESTED
 
         move : ls_titems-waers  to ls_t_c-waers ,
               'TRY'             to ls_t_c-lwaer ,
@@ -1360,7 +1380,7 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
         delete lt_keyblnc_bpid where sp_gl_ind not in lt_s016  and sp_gl_ind ne space . "#EC CI_STDSEQ
       endif .
 
-      loop at lt_keyblnc_bpid into ls_keyblnc_bpid.
+      loop at lt_keyblnc_bpid into ls_keyblnc_bpid.  "#EC CI_NESTED
 
         move :  ls_keyblnc_bpid-currency     to ls_t_c-waers ,
                 ls_keyblnc_bpid-t_curr_bal   to ls_t_c-wrbtr ,
@@ -1372,7 +1392,7 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
       endloop .
 
 
-      loop at lt_c into ls_t_c .
+      loop at lt_c into ls_t_c .  "#EC CI_NESTED
         clear ls_titems .
 
         move : '10000101'   to  ls_titems-bldat ,
@@ -1423,31 +1443,33 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
 
 
 
-    create object lcl_serializer
+    create object lv_serializer
       exporting
-        iv_data = lt_check[].
+        i_data = lt_check[].
 
-    lcl_serializer->serialize( ).
-    lv_check = lcl_serializer->get_data( ) .
+    lv_serializer->serialize( ).
+    lv_check = lv_serializer->get_data( ) .
 
 *
-    create object lcl_serializer
+    create object lv_serializer
       exporting
-        iv_data = lt_senet[].
+        i_data = lt_senet[].
 
-    lcl_serializer->serialize( ).
-    lv_senet = lcl_serializer->get_data( ) .
+    lv_serializer->serialize( ).
+    lv_senet = lv_serializer->get_data( ) .
 
-    select accountingdocumenttype     as blart,
-           AccountingDocumentTypeName as ltext
-      from i_accountingdocumenttypetext
+    select accountingdocumenttype as blart,
+           accountingdocumenttypename as ltext
+       from i_accountingdocumenttypetext
       where language = @lv_spras
-      order by primary key
-      into corresponding fields of table @lt_t003t.
+      ORDER BY PRIMARY KEY
+      into CORRESPONDING FIELDS OF TABLE @lt_t003t.
+
+
 
     describe table lt_titems lines lv_count.
     clear:lv_tabix.
-    loop at lt_titems into ls_titems.
+    loop at lt_titems into ls_titems.  "#EC CI_NESTED
 
       replace all occurrences of cl_abap_char_utilities=>horizontal_tab in ls_titems-text with space.
       replace all occurrences of cl_abap_char_utilities=>newline        in ls_titems-text with space.
@@ -1509,12 +1531,12 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
       if ls_titems-netwr lt 0 . ls_titems-netwr = ls_titems-netwr * -1. endif .
 *
 
-      lv_netwr = ls_titems-netwr.
+      iv_netwr = ls_titems-netwr.
       lv_netnc = ls_titems-netnc.
 
       condense: lv_debit no-gaps,
                 lv_credt no-gaps,
-                lv_netwr no-gaps,
+                iv_netwr no-gaps,
                 lv_debnc no-gaps,
                 lv_crenc no-gaps.
 
@@ -1546,7 +1568,7 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
 
 
       clear:lv_webtr.
-      lv_webtr = lv_netwr.
+      lv_webtr = iv_netwr.
       call function 'ZEM_F001_49'
         exporting
           i_webtr  = lv_webtr
@@ -1616,7 +1638,7 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
                            '","zterm":"'    ls_titems-zterm
                            '","debit":"'    lv_debit
                            '","credt":"'    lv_credt
-                           '","netwr":"'    lv_netwr
+                           '","netwr":"'    iv_netwr
                            '","debnc":"'    lv_debnc
                            '","crenc":"'    lv_crenc
                            '","netnc":"'    lv_netnc
@@ -1651,7 +1673,7 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
                             '","zterm":"'   ls_titems-zterm
                            '","debit":"'    lv_debit
                            '","credt":"'    lv_credt
-                           '","netwr":"'    lv_netwr
+                           '","netwr":"'    iv_netwr
                            '","debnc":"'    lv_debnc
                            '","crenc":"'    lv_crenc
                            '","netnc":"'    lv_netnc
@@ -1673,7 +1695,7 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
                            '","shkzg":"'    lv_shkzgx '"}' into lv_str1.
       endif.
 
-      clear: lv_debit, lv_credt, lv_netwr, lv_debnc, lv_crenc, lv_netnc, lv_bldat, lv_budat, lv_shkzgx, lv_shkzx.
+      clear: lv_debit, lv_credt, iv_netwr, lv_debnc, lv_crenc, lv_netnc, lv_bldat, lv_budat, lv_shkzgx, lv_shkzx.
 
     endloop.
 
@@ -1718,16 +1740,16 @@ UMSCS from zem_t003 into CORRESPONDING FIELDS OF ls_t003  up to 1 rows  where se
 
     endif.
 
-    select  tplmx from zem_t005 into corresponding fields of ls_t005 up to 1 rows where bukrs eq s_accdtl-bukrs.
+    select  tplmx from zem_t005 into corresponding fields of ls_t005 up to 1 rows where bukrs eq e_accdtl-bukrs.  "#EC CI_NOORDER
 endselect.
 
     if ls_t005-tplmx eq 'X'.
-      concatenate  '[[' lv_str1 ']' ',[' lv_str2 '],[' lv_str3 '],[' lv_check '],[' lv_senet '],[{"code":"1"}]]' into responseajax.
+      concatenate  '[[' lv_str1 ']' ',[' lv_str2 '],[' lv_str3 '],[' lv_check '],[' lv_senet '],[{"code":"1"}]]' into e_responseajax.
     else.
-      concatenate  '[[' lv_str1 ']' ',[' lv_str2 '],[' lv_str3 '],[' lv_check '],[' lv_senet '],[{"code":"0"}]]' into responseajax.
+      concatenate  '[[' lv_str1 ']' ',[' lv_str2 '],[' lv_str3 '],[' lv_check '],[' lv_senet '],[{"code":"0"}]]' into e_responseajax.
     endif.
 
-  elseif  pagerequest eq 'attacreq'.
+  elseif  i_pagerequest eq 'attacreq'.
 
     data : lt_t014     type standard table of zem_t014,
            lv_attcount type i value 0.
@@ -1745,53 +1767,53 @@ FLENG
 ERDAT
 ERZET
 PLACE
- from zem_t014 into CORRESPONDING FIELDS OF table lt_t014 where formn = formn.
+ from zem_t014 into CORRESPONDING FIELDS OF table lt_t014 where formn = i_formn.  "#EC CI_NOORDER
     describe table lt_t014 lines lv_attcount.
     data lv_txt type string.
     lv_txt = lv_attcount.
 
-    responseajax = lv_txt.
+    e_responseajax = lv_txt.
 
-  elseif  pagerequest eq 'getvariant' or pagerequest eq 'addvariant' or pagerequest eq 'delvariant'.
+  elseif  i_pagerequest eq 'getvariant' or i_pagerequest eq 'addvariant' or i_pagerequest eq 'delvariant'.
 
     clear:ls_t035.
     select ACCNO
 BUKRS
 MTYPE
-       from zem_t003 into ls_t003 up to 1 rows where  formn = formn.
+       from zem_t003 into ls_t003 up to 1 rows where  formn = i_formn.  "#EC CI_NOORDER
       endselect.
 
-    if pagerequest eq 'delvariant'.
+    if i_pagerequest eq 'delvariant'.
       delete from zem_t035 where bukrs = ls_t003-bukrs and mtype = ls_t003-mtype and accno = ls_t003-accno.
-      responseajax = 0.
-    elseif pagerequest eq 'getvariant'.
+      e_responseajax = 0.
+    elseif i_pagerequest eq 'getvariant'.
       select * from zem_t035 into ls_t035 up to 1 rows where bukrs = ls_t003-bukrs and mtype = ls_t003-mtype and accno = ls_t003-accno.endselect. "#EC CI_ALL_FIELDS_NEEDED
 
-      clear:responseajax.
-      concatenate responseajax  '["' ls_t035-col1 '"'  into responseajax.
-      concatenate responseajax  ',"' ls_t035-col2 '"'  into responseajax.
-      concatenate responseajax  ',"' ls_t035-col3 '"'  into responseajax.
-      concatenate responseajax  ',"' ls_t035-col4 '"'  into responseajax.
-      concatenate responseajax  ',"' ls_t035-col5 '"]' into responseajax.
+      clear:e_responseajax.  "#EC CI_NOORDER
+      concatenate  e_responseajax '["' ls_t035-col1 '"'  into e_responseajax.
+      concatenate e_responseajax  ',"' ls_t035-col2 '"'  into e_responseajax.
+      concatenate e_responseajax  ',"' ls_t035-col3 '"'  into e_responseajax.
+      concatenate e_responseajax  ',"' ls_t035-col4 '"'  into e_responseajax.
+      concatenate e_responseajax  ',"' ls_t035-col5 '"]' into e_responseajax.
 
-    elseif pagerequest eq 'addvariant'.
+    elseif i_pagerequest eq 'addvariant'.
 
       ls_t035-bukrs =  ls_t003-bukrs .
       ls_t035-mtype =  ls_t003-mtype.
       ls_t035-accno =  ls_t003-accno.
 
-      read table lt_fields into ls_fields with  key name = 'col1'. ls_t035-col1 =  ls_fields-value. "#EC CI_STDSEQ
-      read table lt_fields into ls_fields with  key name = 'col2'. ls_t035-col2 =  ls_fields-value. "#EC CI_STDSEQ
-      read table lt_fields into ls_fields with  key name = 'col3'. ls_t035-col3 =  ls_fields-value. "#EC CI_STDSEQ
-      read table lt_fields into ls_fields with  key name = 'col4'. ls_t035-col4 =  ls_fields-value. "#EC CI_STDSEQ
-      read table lt_fields into ls_fields with  key name = 'col5'. ls_t035-col5 =  ls_fields-value. "#EC CI_STDSEQ
+      read table it_fields into ls_fields with  key name = 'col1'. ls_t035-col1 =  ls_fields-value. "#EC CI_STDSEQ
+      read table it_fields into ls_fields with  key name = 'col2'. ls_t035-col2 =  ls_fields-value. "#EC CI_STDSEQ
+      read table it_fields into ls_fields with  key name = 'col3'. ls_t035-col3 =  ls_fields-value. "#EC CI_STDSEQ
+      read table it_fields into ls_fields with  key name = 'col4'. ls_t035-col4 =  ls_fields-value. "#EC CI_STDSEQ
+      read table it_fields into ls_fields with  key name = 'col5'. ls_t035-col5 =  ls_fields-value. "#EC CI_STDSEQ
 
       modify zem_t035 from ls_t035.
-      responseajax = 0.
+      e_responseajax = 0.
 
     endif.
 
-  elseif  pagerequest eq 'fileupload'.
+  elseif i_pagerequest eq 'fileupload'.
 
     data : lv_sonuc type  char1,
            lv_i_guid  type  guid_32.
@@ -1799,31 +1821,31 @@ MTYPE
 
     call function 'ZEM_F001_51'   "#EC ARGCHECKED
       exporting
-        t_fields = lt_fields
+        t_fields = it_fields
       importing
         e_subrc  = lv_sonuc
         i_guid   = lv_i_guid.
 
-    concatenate '{"sonuc":"' lv_sonuc '","guid":"' lv_i_guid '"}' into responseajax.
+    concatenate '{"sonuc":"' lv_sonuc '","guid":"' lv_i_guid '"}' into e_responseajax.
 
 
-  elseif  pagerequest eq 'delfile'.
+  elseif  i_pagerequest eq 'delfile'.
 
 
     data : lv_fileguid  type  guid_32.
 
     clear :lv_fileguid,ls_fields.
-    read table lt_fields into ls_fields with  key name = 'fileguid'.  "#EC CI_STDSEQ
+    read table it_fields into ls_fields with  key name = 'fileguid'.  "#EC CI_STDSEQ
     lv_fileguid =  ls_fields-value.
     clear: ls_fields.
     delete from  zem_t014 where fguid = lv_fileguid.
 
-  elseif pagerequest eq  'caridetailrequest2'.
+  elseif i_pagerequest eq  'caridetailrequest2'.
 
 
     call function 'ZEM_F001_47'
       exporting
-        i_fields  = lt_fields
+        i_fields  = it_fields
         i_process = '8'
       importing
         e_list    = e_extrelist.

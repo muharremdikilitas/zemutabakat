@@ -15,13 +15,13 @@ function zem_f001_05 .
 *
 
   data : begin of lt_kunnr occurs 0 ,
-           kunnr type kunnr,
-           name1 type c length 35,
+           kunnr like kna1-kunnr,
+           name1 like kna1-name1,
          end of lt_kunnr            .
 *
   data : begin of lt_lifnr occurs 0 ,
-           lifnr type lifnr,
-           name1 type c length 35,
+           lifnr like lfa1-lifnr,
+           name1 like lfa1-name1,
          end of lt_lifnr            .
 
   data : lv_dntam(20) type c,
@@ -50,7 +50,7 @@ function zem_f001_05 .
           and   perio eq i_perio
           and   stcd2 eq i_stcd2
           and   accno eq i_accno
-          and   btype eq i_btype .
+          and   btype eq i_btype .  "#EC CI_NOORDER
       when '04' . " BS
         select * from zem_t050 into table lt_itab "#EC CI_ALL_FIELDS_NEEDED
           where bukrs eq i_bukrs
@@ -58,7 +58,7 @@ function zem_f001_05 .
           and   perio eq i_perio
           and   stcd2 eq i_stcd2
           and   accno eq i_accno
-          and   btype eq i_btype .
+          and   btype eq i_btype .  "#EC CI_NOORDER
     endcase .
   else .
     case i_mtype .
@@ -68,31 +68,25 @@ function zem_f001_05 .
           and   gjahr eq i_gjahr
           and   perio eq i_perio
           and   stcd2 eq i_stcd2
-          and   accno eq i_accno .
+          and   accno eq i_accno .  "#EC CI_NOORDER
       when '04' . " BS
         select * from zem_t050 into table lt_itab "#EC CI_ALL_FIELDS_NEEDED
           where bukrs eq i_bukrs
           and   gjahr eq i_gjahr
           and   perio eq i_perio
           and   stcd2 eq i_stcd2
-          and   accno eq i_accno .
+          and   accno eq i_accno .  "#EC CI_NOORDER
     endcase .
   endif .
 
   if lt_itab[] is not initial.
-    select supplier     as lifnr,
-           suppliername as name1
-      from i_supplier
+    select supplier as lifnr, suppliername as name1 from i_supplier into corresponding fields of table @lt_lifnr
       for all entries in @lt_itab
-      where supplier = @lt_itab-accno
-      into corresponding fields of table @lt_lifnr.
+      where supplier = @lt_itab-accno.  "#EC CI_NOORDER
 
-    select customer     as kunnr,
-           customername as name1
-      from i_customer
+    select customer as kunnr, customername as name1 from i_customer into corresponding fields of table @lt_kunnr
       for all entries in @lt_itab
-      where customer = @lt_itab-accno
-      into corresponding fields of table @lt_kunnr.
+      where customer = @lt_itab-accno.  "#EC CI_NOORDER
   endif.
 
 *
@@ -123,10 +117,10 @@ function zem_f001_05 .
                                                       lt_itab-accno
                                              changing e_detail-name1  .
 
-    select single documentreferenceid from i_journalentry into e_detail-xblnr
-                       where companycode       eq e_detail-bukrs
-                         and accountingdocument eq e_detail-belnr
-                         and fiscalyear        eq e_detail-gjahr.
+    select single documentreferenceid from i_journalentry into @e_detail-xblnr
+                       where companycode       eq @e_detail-bukrs
+                         and accountingdocument eq @e_detail-belnr
+                         and fiscalyear        eq @e_detail-gjahr.
 
     lv_dntam = e_detail-dntam.
     lv_dtxam = e_detail-dtxam.

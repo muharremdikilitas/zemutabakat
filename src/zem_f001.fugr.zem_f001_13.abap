@@ -22,27 +22,27 @@ function zem_f001_13 .
          ls_data     type zem_s014,
 
          begin of lt_stdc_mut occurs 0 ,
-           stcd2 type c length 11,
-           dntam type p length 12 decimals 2,
-           dnetm type p length 12 decimals 2,
+           stcd2 type kna1-stcd2,
+           dntam type bseg-dmbtr,
+           dnetm type bseg-dmbtr,
            invcn type i,
          end of lt_stdc_mut          ,
 
          begin of lt_stdc_bey occurs 0 ,
-           stcd2 type c length 11,
-           dntam type p length 12 decimals 2,
-           dnetm type p length 12 decimals 2,
+           stcd2 type kna1-stcd2,
+           dntam type bseg-dmbtr,
+           dnetm type bseg-dmbtr,
            invcn type i,
          end of lt_stdc_bey      ,
 
          begin of lt_kunnr occurs 0 ,
-           kunnr type kunnr,
-           name1 type c length 35,
+           kunnr like kna1-kunnr,
+           name1 like kna1-name1,
          end of lt_kunnr           ,
 
          begin of lt_lifnr occurs 0 ,
-           lifnr type lifnr,
-           name1 type c length 35,
+           lifnr like lfa1-lifnr,
+           name1 like lfa1-name1,
          end of lt_lifnr            ,
 
          lv_seqno type zem_t003-seqno.
@@ -87,19 +87,16 @@ function zem_f001_13 .
     endcase .
 
     if lt_itab_mut[] is not initial.
-      select supplier     as lifnr,
-             suppliername as name1
-        from i_supplier
+      select supplier as lifnr, suppliername as name1 from i_supplier into corresponding fields of table @lt_lifnr
         for all entries in @lt_itab_mut
-        where supplier = @lt_itab_mut-accno
-        into corresponding fields of table @lt_lifnr.
+        where supplier = @lt_itab_mut-accno.  "#EC CI_NOORDER
 
-      select customer     as kunnr,
-             customername as name1
-        from i_customer
-        for all entries in @lt_itab_mut
-        where customer = @lt_itab_mut-accno
-        into corresponding fields of table @lt_kunnr.
+select customer     as kunnr,
+       customername as name1
+  from i_customer
+  for all entries in @lt_itab_mut
+  where customer = @lt_itab_mut-accno
+  into corresponding fields of table @lt_kunnr.  "#EC CI_NOORDER
     endif.
 
 
@@ -274,22 +271,22 @@ NETWR
         select * from zem_t054 into corresponding fields of table lte_data "#EC CI_ALL_FIELDS_NEEDED
                 where bukrs eq i_bukrs
                   and gjahr eq i_gjahr
-                  and perio eq i_perio  .
+                  and perio eq i_perio  .  "#EC CI_NOORDER
       when '04' .
         select * from zem_t055 into corresponding fields of table lte_data "#EC CI_ALL_FIELDS_NEEDED
                 where bukrs eq i_bukrs
                   and   gjahr eq i_gjahr
-                  and   perio eq i_perio.
+                  and   perio eq i_perio.  "#EC CI_NOORDER
     endcase .
 
-    loop at lte_data into lse_data.
+    loop at lte_data into lse_data.  "#EC CI_NESTED
       clear ls_data.
       MOVE-CORRESPONDING lse_data to ls_data.
       append ls_data to e_data.
       ENDLOOP.
 
     clear ls_data.
-    loop at e_data into ls_data.
+    loop at e_data into ls_data.  "#EC CI_NESTED
 
       select max( seqno ) from zem_t003 into lv_seqno
                          where stcd2 eq ls_data-stcd2

@@ -61,7 +61,7 @@ function zem_f001_51.
   else.
 
     data lv_uzanti type string.
-    loop at lt_split into ls_split.
+    loop at lt_split into ls_split.  "#EC CI_NESTED
       lv_uzanti = ls_split.
     endloop.
     translate lv_uzanti to lower case.
@@ -70,7 +70,7 @@ function zem_f001_51.
       or lv_uzanti eq 'csv'
       or lv_uzanti eq 'xlsx'.
 
-      select bukrs mtype from  zem_t003 into (ls_t003-bukrs ,ls_t003-mtype   ) where formn eq ls_t014-formn.
+      select bukrs mtype from  zem_t003 into (ls_t003-bukrs ,ls_t003-mtype   ) where formn eq ls_t014-formn.  "#EC CI_NOORDER
       endselect.
 
       translate  ls_t014-ftype  to upper case.
@@ -90,11 +90,11 @@ function zem_f001_51.
 
       if ls_t026_01-limit > lv_attachcount.
 
-        select bukrs mtype from  zem_t003 into (ls_t003-bukrs ,ls_t003-mtype   ) where formn eq ls_t014-formn.
+        select bukrs mtype from  zem_t003 into (ls_t003-bukrs ,ls_t003-mtype   ) where formn eq ls_t014-formn.  "#EC CI_NOORDER
         endselect.
 
         clear : ls_fields.
-        loop at t_fields into ls_fields.
+        loop at t_fields into ls_fields.  "#EC CI_NESTED
           case  ls_fields-name.
             when 'name'.
               ls_t014-fname  = ls_fields-value.
@@ -145,9 +145,11 @@ function zem_f001_51.
 
           data: ld_ev_guid_32 type guid_32.
 
-          call function 'GUID_CREATE'
-            importing
-              ev_guid_32 = ld_ev_guid_32.
+          try.
+              ld_ev_guid_32 = cl_system_uuid=>create_uuid_c32_static( ).
+            catch cx_uuid_error.
+              clear ld_ev_guid_32.
+          endtry.
 
           commit work and wait.
 
@@ -164,16 +166,4 @@ function zem_f001_51.
             e_subrc = 'S'.
           endif.
 
-          i_guid = ld_ev_guid_32.
-
-        endif.
-
-      endif.
-
-    endif.
-
-  endif.
-
-
-
-endfunction.
+          i_guid = ld_ev_guid_

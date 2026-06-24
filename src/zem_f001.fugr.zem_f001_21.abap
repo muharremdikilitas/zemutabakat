@@ -21,7 +21,7 @@ FUNCTION ZEM_F001_21.
     select count( * ) from zem_t017 into lv_count where accno eq i_kunnr
                                                     and bukrs eq i_bukrs
                                                     and btype eq 'D'.
-    select count( * ) from i_customer into lv_count2 where customer eq i_kunnr.
+    select count( * ) from i_customer into @lv_count2 where customer eq @i_kunnr.
 
     if lv_count eq 0 and lv_count2 gt 0.
 
@@ -76,7 +76,7 @@ FUNCTION ZEM_F001_21.
     select count( * ) from zem_t017 into lv_count where accno eq i_lifnr
                                                     and bukrs eq i_bukrs
                                                     and btype eq 'K'.
-    select count( * ) from i_supplier into lv_count2 where supplier eq i_lifnr.
+    select count( * ) from i_supplier into @lv_count2 where supplier eq @i_lifnr.
 
     if lv_count eq 0 and lv_count2 gt 0.
 

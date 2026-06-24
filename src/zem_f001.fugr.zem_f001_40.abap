@@ -125,7 +125,7 @@ function zem_f001_40.
                   gjahr in gr_gjahr_opt and
                   bukrs in i_bukrs     and
                   mtype in gr_mtype_opt and
-                  ernam in gr_suser_opt.
+                  ernam in gr_suser_opt.  "#EC CI_NOORDER
 
       select max( seqno ) into lv_seqno from zem_t003 where formn eq zem_t003-formn.
 
@@ -177,7 +177,7 @@ function zem_f001_40.
                 gjahr in gr_gjahr_opt and
                 bukrs in i_bukrs and
                 mtype in gr_mtype_opt and
-                ernam in gr_suser_opt.
+                ernam in gr_suser_opt.  "#EC CI_NOORDER
 
       select max( seqno ) into lv_seqno from zem_t003 where formn eq zem_t003-formn.
 
@@ -242,7 +242,7 @@ function zem_f001_40.
               gjahr in gr_gjahr_opt and
               bukrs in i_bukrs and
               mtype in gr_mtype_opt and
-              ernam in gr_suser_opt.
+              ernam in gr_suser_opt.  "#EC CI_NOORDER
 
   else.
     select
@@ -256,7 +256,7 @@ function zem_f001_40.
             gjahr in gr_gjahr_opt and
             bukrs in i_bukrs and
             mtype in gr_mtype_opt and
-            ernam in gr_suser_opt.
+            ernam in gr_suser_opt.  "#EC CI_NOORDER
 
 
   endif.
@@ -270,7 +270,7 @@ function zem_f001_40.
 
   lv_expct  = 0. lv_refct  = 0. lv_acpct  = 0.
 
-  loop at lv_mdata into ls_lv_mdata.
+  loop at lv_mdata into ls_lv_mdata.  "#EC CI_NESTED
     case ls_lv_mdata-mstat.
       when '1'.
         lv_expct = lv_expct + 1.

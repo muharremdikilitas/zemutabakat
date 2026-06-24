@@ -19,44 +19,44 @@ class lcl_report definition.
     types : begin of ty_vendor,
               lifnr  type lifnr,
               kunnr  type kunnr,
-              name1  type c length 35,
+              name1  type name1,
               land1  type land1,
-              loevm  type c length 1,
-              sperr  type c length 1,
-              bloevm type c length 1,
-              bsperr type c length 1,
+              loevm  type loevm,
+              sperr  type sperr,
+              bloevm type loevm,
+              bsperr type sperr,
             end of ty_vendor .
 
     types : begin of ty_list ,
-              icon   type c length 4,
+              icon   type c LENGTH 4,
               lifnr  type lifnr,
               kunnr  type kunnr,
-              name1  type c length 35,
+              name1  type name1,
               land1  type land1,
               cstxt  type txt50     , " Satıcı Cari Durumu
-              cicon  type c length 4,
+              cicon  type c LENGTH 4,
               dstxt  type txt50     , " Silme Göstergesi
-              dicon  type c length 4,
+              dicon  type c LENGTH 4,
               pstxt  type txt50     , " Hareket Durumu
-              picon  type c length 4,
+              picon  type c LENGTH 4,
               ostxt  type txt50     , " ÖDK durumu
-              oicon  type c length 4,
+              oicon  type c LENGTH 4,
               mstxt  type txt50     , " Mail durumu
-              micon  type c length 4,
+              micon  type c LENGTH 4,
               umskz  type umskz,
-            "  wrbtr  type p length 12 decimals 2,
-              wrbtr  type p length 12 decimals 2,
+            "  wrbtr  type bseg-wrbtr,
+              wrbtr  type p length 12 DECIMALS 2 ,
               waers  type waers,
-           "   dmbtr  type p length 12 decimals 2,
-              dmbtr  type p length 12 decimals 2,
+           "   dmbtr  type bseg-dmbtr,
+              dmbtr  type  p length 12 DECIMALS 2 ,
               waerd  type waers,
               gsber  type gsber,
               uname  type text200,
-              loevm  type c length 1,
-              sperr  type c length 1,
-              bloevm type c length 1,
-              bsperr type c length 1,
-              btype  type pa0001-ename,
+              loevm  type loevm,
+              sperr  type sperr,
+              bloevm type loevm,
+              bsperr type sperr,
+              btype  type emnam,
             end of ty_list .
 
     data : mt_list  type standard table of ty_list,
@@ -68,14 +68,14 @@ class lcl_report definition.
       initialization,
       set_first_status,
       at_selection_screen,
-      get_data returning value(rv_subrc) type sy-subrc,
+      get_data returning value(r_subrc) type sy-subrc,
       set_data,
-      progress_indicator importing iv_text type any,
+      progress_indicator importing i_text type any,
       check_fields,
       start_report,
       prepare_report,
       prepare_alv,
-      counter returning value(rv_count) type i,
+      counter returning value(r_count) type i,
       no_send_vendor,
       no_send_umskz,
       vendor_statu,
@@ -101,7 +101,7 @@ class lcl_report definition.
 "           mo_agg       type ref to cl_salv_aggregations,
 "           mo_exp_msg   type ref to cx_salv_msg.
 
-    data : ms_key   type ty_salv_layout_key.
+    data : ms_key   type salv_s_layout_key.
 "           ms_color type lvc_s_colo.
 
   private section.
@@ -113,8 +113,8 @@ class lcl_report definition.
       set_top_of_page,
       set_alv_properties,
       set_column_text
-        importing iv_fname type lvc_fname
-                  iv_text  type any,
+        importing i_fname type lvc_fname
+                  i_text  type any,
 *      set_sort
 *        importing value(iv_col)  type lvc_fname
 *                  value(iv_seq)  type salv_de_sort_sequence
@@ -143,6 +143,19 @@ return.
   endmethod.
 
   method at_selection_screen.
+
+        types: BEGIN OF ty_char1_range,
+      sign type c LENGTH 1,
+      option type c LENGTH 2,
+      low type c LENGTH 1,
+      high type c LENGTH 1,
+      END OF ty_char1_range.
+
+      types  tt_char1_range type STANDARD TABLE OF ty_char1_range WITH EMPTY KEY.
+      data: lv_loevm type tt_char1_range,
+            lv_sperr type tt_char1_range,
+            lv_bloevm type tt_char1_range,
+            lv_bsperr type tt_char1_range.
 *-
     if p_loevm ne 'X' .
       data(ls_loevm) = value ty_char1_range(
@@ -161,37 +174,37 @@ return.
   method get_data.
 *-
     data lt_vendor type table of ty_vendor .
-    rv_subrc = 0.
+    r_subrc = 0.
     progress_indicator( text-p01 ).
 
 *-
-    select ka~supplier           as lifnr,
-           ka~customer           as kunnr,
-           ka~suppliername       as name1,
-           ka~country            as land1,
-           ka~deletionindicator  as loevm,
-           ka~postingisblocked   as sperr,
-           kb~deletionindicator  as bloevm,
-           kb~supplierisblockedforposting   as bsperr
-      from i_supplier as ka
-      inner join i_suppliercompany as kb
-        on kb~supplier eq ka~supplier
-      where ka~supplier in @s_lifnr
-        and ka~deletionindicator in @gr_loevm
-        and ka~postingisblocked in @gr_sperr
-        and kb~deletionindicator in @gr_bloevm
-        and kb~supplierisblockedforposting in @gr_bsperr
-        and kb~companycode eq @p_bukrs
-        and kb~reconciliationaccount in @s_akont
-        and ka~supplieraccountgroup in @s_ktokk
-      into table @lt_vendor.
+  select ka~supplier              as lifnr,
+       ka~customer              as kunnr,
+       ka~suppliername          as name1,
+       ka~country               as land1,
+       ka~deletionindicator     as loevm,
+       ka~postingisblocked      as sperr,
+       kb~deletionindicator     as bloevm
+       "kb~postingisblocked      as bsperr
+  from i_supplier as ka
+  inner join i_suppliercompany as kb
+    on kb~supplier eq ka~supplier
+  where ka~supplier in @s_lifnr
+    and ka~deletionindicator in @gr_loevm
+    and ka~postingisblocked in @gr_sperr
+    and kb~deletionindicator in @gr_bloevm
+    "and kb~postingisblocked in @gr_bsperr
+    and kb~companycode eq @p_bukrs
+    and kb~reconciliationaccount in @s_akont
+    and ka~supplieraccountgroup in @s_ktokk
+  into table @lt_vendor.  "#EC CI_NOORDER
 
     loop at lt_vendor into data(ls_vendor) .
       append initial line to mt_list assigning field-symbol(<fs_vendor>) .
       move-corresponding ls_vendor to <fs_vendor> .
     endloop .
 
-    if sy-subrc <> 0. rv_subrc = 4. return. endif.
+    if sy-subrc <> 0. r_subrc = 4. return. endif.
 
   endmethod.
 
@@ -235,7 +248,7 @@ return.
     if mt_list is not initial .
       select accno from zem_t018 into table @data(lt_t018)
          where bukrs eq @p_bukrs
-         and   mtype eq '02' .
+         and   mtype eq '02' .  "#EC CI_NOORDER
 
       loop at lt_t018 into data(ls_t018) where accno is not initial . "#EC CI_STDSEQ
         ls_accno_r-sign = 'I' .
@@ -322,7 +335,7 @@ BTYPE
 ODK
 DURUM from zem_t029 into CORRESPONDING FIELDS OF table lt_t029
        where btype eq 'K'
-       and   bukrs eq p_bukrs .
+       and   bukrs eq p_bukrs .  "#EC CI_NOORDER
 
     ls_umskz-sign = 'I' .
     ls_umskz-option = 'EQ' .
@@ -388,7 +401,7 @@ DURUM from zem_t029 into CORRESPONDING FIELDS OF table lt_t029
         where bukrs eq p_bukrs
         and   monat in s_monat
         and   gjahr eq p_datum+0(4)
-        and   lifnr eq mt_list-lifnr.
+        and   lifnr eq mt_list-lifnr.  "#EC CI_NOORDER
 
         IF sy-subrc IS INITIAL.
           SORT lt_vend.
@@ -436,7 +449,7 @@ DURUM from zem_t029 into CORRESPONDING FIELDS OF table lt_t029
         for all entries in mt_list
         where bukrs eq p_bukrs
         and   budat in lr_budat
-        and   lifnr eq mt_list-lifnr.
+        and   lifnr eq mt_list-lifnr.  "#EC CI_NOORDER
 
         IF sy-subrc IS INITIAL.
           SORT lt_vend.
@@ -485,7 +498,7 @@ DURUM from zem_t029 into CORRESPONDING FIELDS OF table lt_t029
         where bukrs eq @p_bukrs
         and   accno eq @mt_list-lifnr
         and   mtype eq '02'
-        and   budat eq @p_datum .
+        and   budat eq @p_datum .  "#EC CI_NOORDER
 
       loop at lt_t003 into data(ls_t003).
         delete mt_list where lifnr eq ls_t003-accno . "#EC CI_STDSEQ
@@ -499,7 +512,7 @@ endif.
     select accno from zem_t015 into table @data(lt_t015)
       where btype eq 'K'
       and  bukrs eq @p_bukrs
-      and ( pafkt eq '99' or  pafkt eq '97' ).
+      and ( pafkt eq '99' or  pafkt eq '97' ).  "#EC CI_NOORDER
 
     loop at mt_list assigning field-symbol(<fs_list>) .
       read table lt_t015 TRANSPORTING NO FIELDS with key accno = <fs_list>-lifnr .  "#EC CI_STDSEQ
@@ -537,7 +550,7 @@ endif.
 
 *- Caride sadece gönderilmeyecek ÖDK varsa kırmızıya dönmesi..
     loop at mt_list assigning <fs_list> where icon  eq icon_led_yellow .  "#EC CI_STDSEQ
-      loop at mt_list into ms_list where lifnr eq <fs_list>-lifnr "#EC CI_STDSEQ
+      loop at mt_list into ms_list where lifnr eq <fs_list>-lifnr "#EC CI_STDSEQ "#EC CI_NESTED
                                    and   umskz ne <fs_list>-umskz
                                    and   oicon ne icon_failure .
       endloop .
@@ -591,13 +604,13 @@ endif.
 
       if p_umskz ne 'X' . delete lt_balance where sp_gl_ind is not initial . endif .  "#EC CI_STDSEQ
 
-      loop at lt_balance into data(ls_balance)
+      loop at lt_balance into data(ls_balance)  "#EC CI_NESTED
         where sp_gl_ind is not initial  "#EC CI_STDSEQ
         and   sp_gl_ind not in s_umskz .
         delete lt_balance .
       endloop.
 
-      loop at lt_balance into ls_balance .
+      loop at lt_balance into ls_balance .  "#EC CI_NESTED
         append initial line to mt_list assigning field-symbol(<fs_list>) .
         move-corresponding <fs_list_tmp> to <fs_list> .
         move : ls_balance-sp_gl_ind   to <fs_list>-umskz ,
@@ -628,13 +641,13 @@ endif.
 
         if p_umskz ne 'X' . delete lt_cust_balance where sp_gl_ind is not initial . endif . "#EC CI_STDSEQ
 
-        loop at lt_cust_balance into data(ls_cust_balance)
+        loop at lt_cust_balance into data(ls_cust_balance)  "#EC CI_NESTED
           where sp_gl_ind is not initial  "#EC CI_STDSEQ
           and   sp_gl_ind not in s_umskz .
           delete lt_cust_balance .
         endloop.
 
-        loop at lt_cust_balance into ls_cust_balance .
+        loop at lt_cust_balance into ls_cust_balance .  "#EC CI_NESTED
           append initial line to mt_list assigning <fs_list> .
           move-corresponding <fs_list_tmp> to <fs_list> .
           move : ls_cust_balance-sp_gl_ind   to <fs_list>-umskz ,
@@ -657,8 +670,8 @@ endif.
     data lv_lifnr type lifnr .
     data lv_begda type begda .
 *    data : begin of ls_bsiak ,
-*             gsber type gsber,
-*             shkzg type shkzg,
+*             gsber type bseg-gsber,
+*             shkzg type bseg-shkzg,
 *             db    type i,
 *           end of ls_bsiak .
 
@@ -746,6 +759,14 @@ endif.
     endloop .
   endmethod .
   method send_mail .
+
+    TYPES: BEGIN OF ty_t074t,
+         financialaccounttype   TYPE koart,
+         specialglcode         TYPE c LENGTH 4,
+         language              TYPE spras,
+         specialglcodename     TYPE ktext,
+         specialglcodelongname TYPE ltext,
+       END OF ty_t074t.
 *-
     data ls_accdata type zem_s018 .
     data lv_umscs    type xfeld.
@@ -778,11 +799,8 @@ endif.
     data lt_t024e     type standard table of zem_t024.
     data ls_t024      type zem_t024.
     data lt_t024      type standard table of zem_t024.
-    data: begin of ls_t074t,
-            shbkz type umskz,
-            ltext type c length 50,
-          end of ls_t074t,
-          lt_t074t like standard table of ls_t074t.
+    data ls_t074t     type ty_t074t.
+    data lt_t074t     type standard table of ty_t074t.
 "    data ls_t074te    type t074t.
   "  data lt_t074te    type standard table of t074t.
     data lv_gtxttr    type string.
@@ -840,11 +858,8 @@ endif.
       select * from zem_t024 into table lt_t024 "#EC CI_ALL_FIELDS_NEEDED
         where btype = 'K'
         order by primary key.
-      select umskz as shbkz,
-             umtxt as ltext
-        from zem_t024
-        where btype = 'K'
-        into corresponding fields of table @lt_t074t.
+      select * from t074t into table lt_t074t "#EC CI_ALL_FIELDS_NEEDED
+        where koart = 'K' order by primary key.
 
       "lv_tabix = sy-tabix.
       replace all occurrences of cl_abap_char_utilities=>horizontal_tab in ls_list_tmp-name1 with ''.
@@ -894,7 +909,7 @@ endif.
         "lv_rowodk = ls_list_tmp-umskz.
         clear: ls_t024 , lv_gtxttr , lv_gtxten.
 
-        loop at lt_t024 into ls_t024 where umskz =  ls_list_tmp-umskz.  "#EC CI_STDSEQ
+        loop at lt_t024 into ls_t024 where umskz =  ls_list_tmp-umskz.  "#EC CI_STDSEQ  "#EC CI_NESTED
           append ls_t024 to lt_t024e. clear: ls_t024.
         endloop.
 
@@ -915,7 +930,7 @@ endif.
 
         if lv_gtxten  is initial or  lv_gtxttr  is initial.
           clear: lv_gtxttr ,lv_gtxten.
-          loop at lt_t074t into ls_t074t where shbkz =  "#EC CI_STDSEQ
+          loop at lt_t074t into ls_t074t where specialglcode =  "#EC CI_STDSEQ  "#EC CI_NESTED
           ls_list_tmp-umskz.
           "  append ls_t074t to "lt_t074te.
             clear: ls_t074t.
@@ -923,9 +938,9 @@ endif.
           clear: ls_t074t.
           if  lv_gtxttr is initial.
             read table lt_t074t into ls_t074t "#EC CI_STDSEQ
-            with  key shbkz = ls_list_tmp-umskz spras  = 'T'.
+            with  key specialglcode = ls_list_tmp-umskz language  = 'T'.
 
-            concatenate ls_list_tmp-umskz  '-' ls_t074t-ltext
+            concatenate ls_list_tmp-umskz  '-' ls_t074t-specialglcodelongname
             into lv_gtxttr separated by space.
           endif.
 
@@ -933,8 +948,8 @@ endif.
 
           if  lv_gtxten is initial.
             read table lt_t074t into ls_t074t "#EC CI_STDSEQ
-            with  key shbkz = ls_list_tmp-umskz spras  = 'E'.
-            concatenate ls_list_tmp-umskz  '-' ls_t074t-ltext
+            with  key specialglcode = ls_list_tmp-umskz language  = 'E'.
+            concatenate ls_list_tmp-umskz  '-' ls_t074t-specialglcodelongname
             into lv_gtxten separated by space.
           endif.
         endif.
@@ -1064,7 +1079,7 @@ endif.
     call function 'SAPGUI_PROGRESS_INDICATOR'
       exporting
         percentage = 75
-        text       = iv_text.
+        text       = i_text.
 
   endmethod.
 
@@ -1234,18 +1249,18 @@ return.
     set handler go_report->on_link_click for mo_events.
 
 * Set Column Text..
-    me->set_column_text( iv_fname = 'CSTXT' iv_text = text-h01 ).
-    me->set_column_text( iv_fname = 'PSTXT' iv_text = text-h02 ).
-    me->set_column_text( iv_fname = 'OSTXT' iv_text = text-h03 ).
-    me->set_column_text( iv_fname = 'MSTXT' iv_text = text-h04 ).
-    me->set_column_text( iv_fname = 'DSTXT' iv_text = text-h05 ).
-    me->set_column_text( iv_fname = 'BTYPE' iv_text = text-h06 ).
+    me->set_column_text( i_fname = 'CSTXT' i_text = text-h01 ).
+    me->set_column_text( i_fname = 'PSTXT' i_text = text-h02 ).
+    me->set_column_text( i_fname = 'OSTXT' i_text = text-h03 ).
+    me->set_column_text( i_fname = 'MSTXT' i_text = text-h04 ).
+    me->set_column_text( i_fname = 'DSTXT' i_text = text-h05 ).
+    me->set_column_text( i_fname = 'BTYPE' i_text = text-h06 ).
 
-    me->set_column_text( iv_fname = 'CICON' iv_text = text-h01 ).
-    me->set_column_text( iv_fname = 'PICON' iv_text = text-h02 ).
-    me->set_column_text( iv_fname = 'OICON' iv_text = text-h03 ).
-    me->set_column_text( iv_fname = 'MICON' iv_text = text-h04 ).
-    me->set_column_text( iv_fname = 'DICON' iv_text = text-h05 ).
+    me->set_column_text( i_fname = 'CICON' i_text = text-h01 ).
+    me->set_column_text( i_fname = 'PICON' i_text = text-h02 ).
+    me->set_column_text( i_fname = 'OICON' i_text = text-h03 ).
+    me->set_column_text( i_fname = 'MICON' i_text = text-h04 ).
+    me->set_column_text( i_fname = 'DICON' i_text = text-h05 ).
 
 * Icon
     try.
@@ -1288,10 +1303,10 @@ try.
            lv_textm type scrtext_m,
            lv_texts type scrtext_s.
 
-    lv_texts = lv_textm = lv_textl = iv_text.
+    lv_texts = lv_textm = lv_textl = i_text.
 
     try.
-        mo_column ?= mo_columns->get_column( iv_fname ).
+        mo_column ?= mo_columns->get_column( i_fname ).
         mo_column->set_long_text( lv_textl ).
         mo_column->set_medium_text( lv_textm ).
         mo_column->set_short_text( lv_texts ).
@@ -1376,7 +1391,7 @@ try.
     lt_mt_list[] = mt_list[] .
     sort lt_mt_list by lifnr .
     delete adjacent duplicates from lt_mt_list comparing lifnr .
-    describe table lt_mt_list lines rv_count .
+    describe table lt_mt_list lines r_count .
 
   endmethod.
 endclass.

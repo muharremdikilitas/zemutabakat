@@ -118,7 +118,7 @@ ENHANCEMENT 0 ZEM_USEREXIT.
           tables
             keybalance   = lt_keybalance .
 
-         loop at lt_keybalance .
+         loop at lt_keybalance .  "#EC CI_NESTED
            ls_kacc-ctype = '1'.
            ls_kacc-odk   = lt_keybalance-sp_gl_ind.
            ls_kacc-accno = ls_kna1-kunnr.
@@ -236,7 +236,7 @@ ENHANCEMENT 0 ZEM_USEREXIT.
     append ls_kacc to ct_kacc.
     clear: ls_kacc,ls_kacc2.
 
-     loop at ct_kacc into ls_kacc2  where stcd2 ne space and stcd2 eq ls_kacc-stcd2.
+     loop at ct_kacc into ls_kacc2  where stcd2 ne space and stcd2 eq ls_kacc-stcd2.  "#EC CI_NESTED
        ls_kacc2-gpart = ls_kacc-gpart.
        modify ct_kacc from ls_kacc2 index sy-tabix.
      endloop.

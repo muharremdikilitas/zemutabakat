@@ -10,15 +10,15 @@ ENHANCEMENT 0 ZEM_USEREXIT.
            stcd2  type  stcd2  ,
          end of ls_info .
 
-  if iv_type eq 'A' or ( cv_aname is initial and iv_type eq 'D' ) .
+  if i_type eq 'A' or ( c_aname is initial and i_type eq 'D' ) .
     select single httph from zem_t004 into lv_dest .
-    lv_gpart = iv_accno .
+    lv_gpart = i_accno .
     call function 'ZFI_FG_EMUTABAKAT_02' destination lv_dest
       exporting
         i_gpart = lv_gpart
       importing
         e_info =  ls_info .
-     move :  ls_info-name1 to cv_aname .
+     move :  ls_info-name1 to c_aname .
   endif .
 
 ENDENHANCEMENT.

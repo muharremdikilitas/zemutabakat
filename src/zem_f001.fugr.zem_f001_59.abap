@@ -154,7 +154,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_required.
+      i_data = ls_required.
 
   go_serializer->serialize( ).
 
@@ -171,7 +171,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_errorhandler.
+      i_data = ls_errorhandler.
   go_serializer->serialize( ).
 
 
@@ -182,7 +182,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_raptar.
+      i_data = ls_raptar.
   go_serializer->serialize( ).
 
 
@@ -194,7 +194,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = lv_kdat1.
+      i_data = lv_kdat1.
   go_serializer->serialize( ).
 
 
@@ -207,7 +207,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_ekxwr.
+      i_data = ls_ekxwr.
   go_serializer->serialize( ).
 
   lv_veri = go_serializer->get_data( ).
@@ -219,7 +219,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_imza.
+      i_data = ls_imza.
   go_serializer->serialize( ).
 
 
@@ -234,7 +234,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_chktx.
+      i_data = ls_chktx.
   go_serializer->serialize( ).
 
   lv_veri = go_serializer->get_data( ).
@@ -245,7 +245,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = lt_toplam.
+      i_data = lt_toplam.
   go_serializer->serialize( ).
 
   lv_veri = go_serializer->get_data( ).
@@ -256,7 +256,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_accno.
+      i_data = ls_accno.
   go_serializer->serialize( ).
 
 
@@ -268,7 +268,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_extrc.
+      i_data = ls_extrc.
   go_serializer->serialize( ).
 
   lv_veri = go_serializer->get_data( ).
@@ -279,7 +279,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_extrx.
+      i_data = ls_extrx.
   go_serializer->serialize( ).
 
 
@@ -292,7 +292,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_website.
+      i_data = ls_website.
   go_serializer->serialize( ).
 
 
@@ -305,7 +305,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_name1.
+      i_data = ls_name1.
   go_serializer->serialize( ).
 
 
@@ -319,7 +319,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_adress.
+      i_data = ls_adress.
   go_serializer->serialize( ).
 
 
@@ -330,7 +330,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_stcd1.
+      i_data = ls_stcd1.
   go_serializer->serialize( ).
 
 
@@ -341,7 +341,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = lv_land1.
+      i_data = lv_land1.
   go_serializer->serialize( ).
 
 
@@ -352,7 +352,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_spras.
+      i_data = ls_spras.
   go_serializer->serialize( ).
 
 
@@ -364,7 +364,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = lt_recdt.
+      i_data = lt_recdt.
   go_serializer->serialize( ).
 
 
@@ -375,7 +375,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = lt_recdt2.
+      i_data = lt_recdt2.
   go_serializer->serialize( ).
 
 
@@ -387,7 +387,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = lt_recdt3.
+      i_data = lt_recdt3.
   go_serializer->serialize( ).
 
 
@@ -400,7 +400,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_receiverinfo.
+      i_data = ls_receiverinfo.
   go_serializer->serialize( ).
 
 
@@ -412,7 +412,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_senderinfo.
+      i_data = ls_senderinfo.
   go_serializer->serialize( ).
 
 
@@ -423,7 +423,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_minfo.
+      i_data = ls_minfo.
   go_serializer->serialize( ).
 
 
@@ -435,7 +435,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_subrc.
+      i_data = ls_subrc.
   go_serializer->serialize( ).
 
 
@@ -447,7 +447,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_count.
+      i_data = ls_count.
   go_serializer->serialize( ).
 
 
@@ -458,7 +458,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_t005.
+      i_data = ls_t005.
   go_serializer->serialize( ).
 
 
@@ -469,7 +469,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_spimg.
+      i_data = ls_spimg.
   go_serializer->serialize( ).
 
 
@@ -480,7 +480,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_logo.
+      i_data = ls_logo.
   go_serializer->serialize( ).
 
 
@@ -492,7 +492,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_attview.
+      i_data = ls_attview.
   go_serializer->serialize( ).
 
 
@@ -504,7 +504,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_reject.
+      i_data = ls_reject.
   go_serializer->serialize( ).
 
 
@@ -515,7 +515,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_darklogo.
+      i_data = ls_darklogo.
   go_serializer->serialize( ).
 
 
@@ -526,7 +526,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_bkybs.
+      i_data = ls_bkybs.
   go_serializer->serialize( ).
 
 
@@ -538,7 +538,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = ls_bkybs.
+      i_data = ls_bkybs.
   go_serializer->serialize( ).
 
 
@@ -549,7 +549,7 @@ function zem_f001_59.
 
   create object go_serializer
     exporting
-      iv_data = lt_change.
+      i_data = lt_change.
   go_serializer->serialize( ).
 
 
@@ -576,7 +576,7 @@ function zem_f001_59.
   select MANDT
 SEQNR
 SPRAS
-TEXTL from zem_t001 into table lt_t001 where spras eq ls_spras and seqnr gt 142 .
+TEXTL from zem_t001 into table lt_t001 where spras eq ls_spras and seqnr gt 142 .  "#EC CI_NOORDER
 
   clear: ls_t001.
 
@@ -794,7 +794,7 @@ TEXTL from zem_t001 into table lt_t001 where spras eq ls_spras and seqnr gt 142 
 
   create object go_serializer
     exporting
-      iv_data = ls_021.
+      i_data = ls_021.
   go_serializer->serialize( ).
 
   lv_veri = go_serializer->get_data( ).

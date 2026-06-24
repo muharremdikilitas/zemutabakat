@@ -103,7 +103,7 @@ function zem_f001_60.
                and zem_t003~gjahr in lo_gjahr
                and zem_t003~ernam in lo_ernam
                and zem_t003~accno in i_accno
-               and zem_t003~mtype eq '01'.
+               and zem_t003~mtype eq '01'.  "#EC CI_NOORDER
 
   elseif i_koart eq 'k'.
 
@@ -116,7 +116,7 @@ function zem_f001_60.
                and zem_t003~gjahr in lo_gjahr
                and zem_t003~ernam in lo_ernam
                and zem_t003~accno in i_accno
-               and zem_t003~mtype eq '02'.
+               and zem_t003~mtype eq '02'.  "#EC CI_NOORDER
   endif.
 
 
@@ -154,8 +154,8 @@ function zem_f001_60.
 
 
     data : lv_tabix       type i,
-           lv_netter      type p length 12 decimals 2,
-           lv_netter_buff type p length 12 decimals 2.
+           lv_netter      type bseg-wrbtr,
+           lv_netter_buff type bseg-wrbtr.
 
     lv_netter = 0.
     loop at lt_t001 into ls_s001 where accno = ls_s001_cari-accno and perio eq ls_s001_cari-perio.  "#EC CI_STDSEQ
@@ -214,25 +214,17 @@ function zem_f001_60.
 
     clear:ls_s003.
     if i_koart eq 'd'.
-      select single a1~customername as name1,
-                    a1~taxnumber1   as stcd1,
-                    a1~taxnumber2   as stcd2,
-                    a1~creationdate as erdat
-        from i_customer as a1
-        inner join i_customercompany as b1
-          on b1~customer eq a1~customer
-        where a1~customer eq @ls_s001_cari-accno
-        into corresponding fields of @ls_s003.
+      select kna1~name1 kna1~name2 kna1~stcd1 kna1~stcd2 knb1~erdat
+        from kna1 inner join knb1 on knb1~kunnr eq kna1~kunnr up to 1 rows
+        into corresponding fields of ls_s003
+        where kna1~kunnr eq ls_s001_cari-accno.  "#EC CI_NOORDER
+      endselect.
     else.
-      select single a1~suppliername as name1,
-                    a1~taxnumber1   as stcd1,
-                    a1~taxnumber2   as stcd2,
-                    a1~creationdate as erdat
-        from i_supplier as a1
-        inner join i_suppliercompany as b1
-          on b1~supplier eq a1~supplier
-        where a1~supplier eq @ls_s001_cari-accno
-        into corresponding fields of @ls_s003.
+      select lfa1~name1 lfa1~name2 lfa1~stcd1 lfa1~stcd2 lfb1~erdat
+        from lfa1 inner join lfb1 on lfb1~lifnr eq lfa1~lifnr up to 1 rows
+        into corresponding fields of ls_s003
+        where lfa1~lifnr eq ls_s001_cari-accno.  "#EC CI_NOORDER
+      endselect.
     endif.
 
 

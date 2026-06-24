@@ -1,4 +1,4 @@
-function zem_f001_41.
+FUNCTION zem_f001_41.
 *"----------------------------------------------------------------------
 *"*"Local Interface:
 *"  IMPORTING
@@ -17,104 +17,104 @@ function zem_f001_41.
 *"     VALUE(E_MAILLIST) TYPE  ZEM_TT049
 *"----------------------------------------------------------------------
 *-
-  types: begin of ty_satir,
-           email type ad_smtpadr,
-         end of ty_satir.
+  TYPES: BEGIN OF ty_satir,
+           email TYPE ad_smtpadr,
+         END OF ty_satir.
 
-  types : begin of ty_receipt ,
-            kunnr type zem_t015-accno,
-            btype type zem_t015-btype,
-          end of ty_receipt .
+  TYPES : BEGIN OF ty_receipt ,
+            kunnr TYPE zem_t015-accno,
+            btype TYPE zem_t015-btype,
+          END OF ty_receipt .
 
-  types : begin of ty_cari ,
-            kunnr type kunnr,
-            lifnr type lifnr,
-          end of ty_cari .
+  TYPES : BEGIN OF ty_cari ,
+            kunnr TYPE kna1-kunnr,
+            lifnr TYPE lfa1-lifnr,
+          END OF ty_cari .
 
-  types: begin of ty_t050_sel,
-    accno type zem_t051-ACCNO,
-    btype type zem_t051-BTYPE,
-    stcd2 type   zem_t051-STCD2,
-    end of TY_T050_SEL.
-    data lt_t050_sel type STANDARD TABLE OF ty_t050_sel.
-
-
-  data : lcl_serializer type ref to ZCL_CL_JSON_SERIALIZER,
-        " lt_t050        type table of zem_t050 with header line,
-         lt_satir       type table of ty_satir,
+  TYPES: BEGIN OF ty_t050_sel,
+           accno TYPE zem_t051-accno,
+           btype TYPE zem_t051-btype,
+           stcd2 TYPE   zem_t051-stcd2,
+         END OF ty_t050_sel.
+  DATA lt_t050_sel TYPE STANDARD TABLE OF ty_t050_sel.
 
 
+  DATA : lcl_serializer TYPE REF TO zcl_cl_json_serializer,
+         " lt_t050        type table of zem_t050 with header line,
+         lt_satir       TYPE TABLE OF ty_satir,
 
-         lt_receipt     type standard table of ty_receipt,
-         ls_receipt     type ty_receipt,
-         lt_ty_cari        type standard table of ty_cari,
-         ls_ty_cari        type ty_cari,
-         lv_kunnr       type kunnr,
-         lv_lifnr       type lifnr,
-         lv_type2        type char2,
-         ls_zem_s053    type zem_s053,
-"         ls_t015        type zem_t015,
-         lv_accn        type zem_de_020.
+
+
+         lt_receipt     TYPE STANDARD TABLE OF ty_receipt,
+         ls_receipt     TYPE ty_receipt,
+         lt_ty_cari     TYPE STANDARD TABLE OF ty_cari,
+         ls_ty_cari     TYPE ty_cari,
+         lv_kunnr       TYPE kunnr,
+         lv_lifnr       TYPE lifnr,
+         lv_type2       TYPE char2,
+         ls_zem_s053    TYPE zem_s053,
+         "         ls_t015        type zem_t015,
+         lv_accn        TYPE zem_de_020.
 
   lv_accn = i_accno.
 
-  if  i_type = 98. " B formu
+  IF  i_type = 98. " B formu
 
 
-    clear: lv_accn.
-    case  i_dork.
-      when 'K'. " BA ..
+    CLEAR: lv_accn.
+    CASE  i_dork.
+      WHEN 'K'. " BA ..
         lv_type2 = '95'.
-        select accno btype stcd2 from zem_t051 into table lt_t050_sel where bukrs eq i_bukrs
-                                                                                         and   gjahr eq i_gjahr
-                                                                                         and   perio eq i_perio
-                                                                                         and   stcd2 eq i_vkn .
+        SELECT accno btype stcd2 FROM zem_t051 INTO TABLE lt_t050_sel WHERE bukrs EQ i_bukrs
+                                                                                         AND   gjahr EQ i_gjahr
+                                                                                         AND   perio EQ i_perio
+                                                                                         AND   stcd2 EQ i_vkn .  "#EC CI_NOORDER
 
-      when 'D'. " BS ..
+      WHEN 'D'. " BS ..
         lv_type2 = '96'.
-        select accno btype stcd2 from zem_t050 into  table lt_t050_sel where bukrs eq i_bukrs
-                                                                                         and   gjahr eq i_gjahr
-                                                                                         and   perio eq i_perio
-                                                                                         and   stcd2 eq i_vkn .
-    endcase.
+        SELECT accno btype stcd2 FROM zem_t050 INTO  TABLE lt_t050_sel WHERE bukrs EQ i_bukrs
+                                                                                         AND   gjahr EQ i_gjahr
+                                                                                         AND   perio EQ i_perio
+                                                                                         AND   stcd2 EQ i_vkn .  "#EC CI_NOORDER
+    ENDCASE.
 
-    sort lt_t050_sel by stcd2 .
-    delete adjacent duplicates from lt_t050_sel comparing stcd2 .
+    SORT lt_t050_sel BY stcd2 .
+    DELETE ADJACENT DUPLICATES FROM lt_t050_sel COMPARING stcd2 .
 
-    loop at lt_t050_sel into data(ls_t050) .
-      select email from zem_t015 appending corresponding fields of table lt_satir
-        where accno = ls_t050-accno and btype = ls_t050-btype  and ( pafkt = lv_type2 or pafkt = 99 or pafkt = i_type )  and bukrs = i_bukrs.
-    endloop .
-
-
-  else . " ty_cari mutabakat ..
+    LOOP AT lt_t050_sel INTO DATA(ls_t050) .
+      SELECT email FROM zem_t015 APPENDING CORRESPONDING FIELDS OF TABLE lt_satir
+        WHERE accno = ls_t050-accno AND btype = ls_t050-btype  AND ( pafkt = lv_type2 OR pafkt = 99 OR pafkt = i_type )  AND bukrs = i_bukrs.
+    ENDLOOP .
 
 
-
-    if lv_accn is not initial and i_dork is not initial.
-
-      if i_dork = 'D' . lv_kunnr = lv_accn.endif."satıcı musteri numaralarını eşledim
-      if i_dork = 'K' . lv_lifnr = lv_accn.endif.
+  ELSE . " ty_cari mutabakat ..
 
 
-      clear:lt_receipt , ls_receipt.
-      if i_dork = 'B' .
 
-        clear:lv_kunnr, lv_lifnr,ls_receipt,lt_receipt.
+    IF lv_accn IS NOT INITIAL AND i_dork IS NOT INITIAL.
 
-        call function 'CONVERSION_EXIT_ALPHA_INPUT'
-          exporting
+      IF i_dork = 'D' . lv_kunnr = lv_accn.ENDIF."satıcı musteri numaralarını eşledim
+      IF i_dork = 'K' . lv_lifnr = lv_accn.ENDIF.
+
+
+      CLEAR:lt_receipt , ls_receipt.
+      IF i_dork = 'B' .
+
+        CLEAR:lv_kunnr, lv_lifnr,ls_receipt,lt_receipt.
+
+        CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+          EXPORTING
             input  = lv_accn
-          importing
+          IMPORTING
             output = ls_ty_cari-kunnr.
 
 
-        select * from zem_t015 into corresponding fields of table lt_satir where ( btype = 'B' or  btype = 'D' or  btype = 'K' ) "#EC CI_ALL_FIELDS_NEEDED
-                                                      and bukrs eq i_bukrs
-                                                      and accno eq ls_ty_cari-kunnr.
+        SELECT * FROM zem_t015 INTO CORRESPONDING FIELDS OF TABLE lt_satir WHERE ( btype = 'B' OR  btype = 'D' OR  btype = 'K' ) "#EC CI_ALL_FIELDS_NEEDED
+                                                      AND bukrs EQ i_bukrs
+                                                      AND accno EQ ls_ty_cari-kunnr.  "#EC CI_NOORDER
 
-        sort lt_satir ascending by email.
-        delete adjacent duplicates from lt_satir comparing email.
+        SORT lt_satir ASCENDING BY email.
+        DELETE ADJACENT DUPLICATES FROM lt_satir COMPARING email.
 *        if ls_t015 is not  initial .
 *
 *          ls_receipt-kunnr = ls_ty_cari-kunnr.
@@ -174,134 +174,116 @@ function zem_f001_41.
 *          endloop.
 *        endif.
 
-      endif.
+      ENDIF.
 
 
-      if  i_dork = 'D' and i_satitems = 'X'. "ty_cari tipini diğeri seçildiyse eşledim ve hem satıcı hem musteri numarlaını aldım
+      IF  i_dork = 'D' AND i_satitems = 'X'. "ty_cari tipini diğeri seçildiyse eşledim ve hem satıcı hem musteri numarlaını aldım
 
-        clear:lv_lifnr.
-        select single supplier
-          from i_customer
-          where customer = @lv_kunnr
-          into @lv_lifnr.
+        CLEAR:lv_lifnr.
 
-      elseif  i_dork = 'K' and i_musitems = 'X'.
+        SELECT SINGLE Supplier
+   FROM I_Customer
+   WHERE Customer = @lv_kunnr
+   INTO @lv_lifnr.
 
-        clear:lv_kunnr.
-        select single customer
-          from i_supplier
-          where supplier = @lv_lifnr
-          into @lv_kunnr.
+      ELSEIF  i_dork = 'K' AND i_musitems = 'X'.
 
-      endif.
+        CLEAR:lv_kunnr.
+        SELECT kunnr FROM lfa1 UP TO 1 ROWS INTO lv_kunnr WHERE lifnr =  lv_lifnr.ENDSELECT.  "#EC CI_NOORDER
+
+      ENDIF.
 
 
 
       "hangi nurma dolu ise gittim onun ortak vkn veya ayrı vkn bilgisini çektim
-      if  lv_kunnr is not initial.
+      IF  lv_kunnr IS NOT INITIAL.
 
-        if i_oitms = 'X' .
-          select customer as kunnr,
-                 supplier as lifnr
-            from i_customer
-            where taxnumber2 = ( select taxnumber2 from i_customer where customer = @lv_kunnr )
-            into table @lt_ty_cari.
-        else.
-          select customer as kunnr,
-                 supplier as lifnr
-            from i_customer
-            where customer = @lv_kunnr
-            into table @lt_ty_cari.
-        endif.
+        IF i_oitms = 'X' .
+          SELECT kunnr lifnr FROM kna1 INTO TABLE lt_ty_cari WHERE stcd2 = ( SELECT stcd2 FROM kna1 WHERE kunnr = lv_kunnr ).  "#EC CI_NOORDER
+        ELSE.
+          SELECT kunnr lifnr FROM kna1 INTO TABLE lt_ty_cari WHERE kunnr = lv_kunnr.  "#EC CI_NOORDER
+        ENDIF.
 
 
-        loop at lt_ty_cari into ls_ty_cari.
+        LOOP AT lt_ty_cari INTO ls_ty_cari.  "#EC CI_NESTED
 
-          clear:ls_receipt.
-          call function 'CONVERSION_EXIT_ALPHA_INPUT'
-            exporting
+          CLEAR:ls_receipt.
+          CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+            EXPORTING
               input  = ls_ty_cari-kunnr
-            importing
+            IMPORTING
               output = ls_ty_cari-kunnr.
 
 
           ls_receipt-kunnr = ls_ty_cari-kunnr.
           ls_receipt-btype = 'D'.
-          append ls_receipt to lt_receipt.
+          APPEND ls_receipt TO lt_receipt.
 
-        endloop.
+        ENDLOOP.
 
-      elseif lv_lifnr is not initial.
+      ELSEIF lv_lifnr IS NOT INITIAL.
 
-        if i_oitms = 'X' .
-          select customer as kunnr,
-                 supplier as lifnr
-            from i_supplier
-            where taxnumber2 = ( select taxnumber2 from i_supplier where supplier = @lv_lifnr )
-            into table @lt_ty_cari.
-        else.
-          select customer as kunnr,
-                 supplier as lifnr
-            from i_supplier
-            where supplier = @lv_lifnr
-            into table @lt_ty_cari.
-        endif.
+        IF i_oitms = 'X' .
+          SELECT kunnr lifnr FROM lfa1 INTO TABLE lt_ty_cari WHERE stcd2 = ( SELECT stcd2 FROM lfa1 WHERE lifnr = lv_lifnr ).  "#EC CI_NOORDER
+        ELSE.
+          SELECT kunnr lifnr FROM lfa1 INTO TABLE lt_ty_cari WHERE lifnr = lv_lifnr.  "#EC CI_NOORDER
+        ENDIF.
 
-        loop at lt_ty_cari into ls_ty_cari.
+        LOOP AT lt_ty_cari INTO ls_ty_cari.  "#EC CI_NESTED
 
-          clear:ls_receipt.
-          call function 'CONVERSION_EXIT_ALPHA_INPUT'
-            exporting
+          CLEAR:ls_receipt.
+          CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+            EXPORTING
               input  = ls_ty_cari-lifnr
-            importing
+            IMPORTING
               output = ls_ty_cari-lifnr.
 
           ls_receipt-kunnr = ls_ty_cari-lifnr.
           ls_receipt-btype = 'K'.
-          append ls_receipt to lt_receipt.
+          APPEND ls_receipt TO lt_receipt.
 
-        endloop.
-
-
-      endif.
+        ENDLOOP.
 
 
-
-      if lt_receipt is not initial.
-
-        select * from zem_t015 into corresponding fields of table lt_satir for all entries in  lt_receipt "#EC CI_ALL_FIELDS_NEEDED
-                                                                                where accno = lt_receipt-kunnr  and
-                                                                                      btype = lt_receipt-btype  and
-                                                                      ( pafkt = 99 or pafkt = i_type )          and
-                                                                                      bukrs = i_bukrs.
-        sort lt_satir ascending by email.
-        delete adjacent duplicates from lt_satir comparing email.
+      ENDIF.
 
 
-      endif.
 
-    endif.
+      IF lt_receipt IS NOT INITIAL.
 
-  endif.
+        SELECT * FROM zem_t015 INTO CORRESPONDING FIELDS OF TABLE lt_satir FOR ALL ENTRIES IN  lt_receipt "#EC CI_ALL_FIELDS_NEEDED
+                                                                                WHERE accno = lt_receipt-kunnr  AND
+                                                                                      btype = lt_receipt-btype  AND
+                                                                      ( pafkt = 99 OR pafkt = i_type )          AND
+                                                                                      bukrs = i_bukrs.  "#EC CI_NOORDER
+        SORT lt_satir ASCENDING BY email.
+        DELETE ADJACENT DUPLICATES FROM lt_satir COMPARING email.
+
+
+      ENDIF.
+
+    ENDIF.
+
+  ENDIF.
 
 *-
-  sort lt_satir by email .
-  delete adjacent duplicates from lt_satir comparing email .
+  SORT lt_satir BY email .
+  DELETE ADJACENT DUPLICATES FROM lt_satir COMPARING email .
 
 
 
 
 *    move-corresponding ls_satir to ls_zem_s053.
-    append ls_zem_s053 to e_maillist.
+  APPEND ls_zem_s053 TO e_maillist.
 
 
 
 
-  create object lcl_serializer
-    exporting
-      iv_data = lt_satir[].
+  CREATE OBJECT lcl_serializer
+    EXPORTING
+      i_data = lt_satir[].
 
   lcl_serializer->serialize( ).
   response  = lcl_serializer->get_data( ) .
 
-endfunction.
+ENDFUNCTION.

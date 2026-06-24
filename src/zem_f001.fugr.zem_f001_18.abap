@@ -38,7 +38,7 @@ SPRAS
 
 
 data: lt_users type table of zem_t009.
-  select mandt bukrs uname spras ename email telno faxno autyp from zem_t009 into corresponding fields of table lt_users where bukrs eq i_bukrs.
+  select mandt bukrs uname spras ename email telno faxno autyp from zem_t009 into corresponding fields of table lt_users where bukrs eq i_bukrs.  "#EC CI_NOORDER
 
 e_users = lt_users .
 
@@ -63,7 +63,7 @@ e_users = lt_users .
 
 
 
-  select mandt seqnr spras textl from zem_t100 into CORRESPONDING FIELDS OF table lt_t100 where spras = e_usrsettings-spras or spras = lv_spras.
+  select mandt seqnr spras textl from zem_t100 into CORRESPONDING FIELDS OF table lt_t100 where spras = e_usrsettings-spras or spras = lv_spras.  "#EC CI_NOORDER
   sort lt_t100 ascending by seqnr.
 
   e_language = '['.
@@ -79,7 +79,7 @@ e_users = lt_users .
   concatenate e_language ']'  into e_language .
 
 
-  select seqnr spras textl from zem_t101 into corresponding fields of table lt_t101 where spras = e_usrsettings-spras or spras = lv_spras.
+  select seqnr spras textl from zem_t101 into corresponding fields of table lt_t101 where spras = e_usrsettings-spras or spras = lv_spras.  "#EC CI_NOORDER
   sort lt_t101 ascending by seqnr.
 
   e_sabit_dil = '['.
@@ -94,10 +94,10 @@ e_users = lt_users .
 
 
 
-  select text into e_usrsettings-autnm1 from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DE_029' ) up to 1 rows where ( language = @e_usrsettings-spras or language = @lv_spras )
-                                                                  and value_low eq @e_usrsettings-autyp order by primary key.
+  select ddtext into e_usrsettings-autnm1 from dd07t up to 1 rows  where domname eq 'ZEM_DE_029'
+                                                                  and ( ddlanguage = e_usrsettings-spras or ddlanguage = lv_spras )
+                                                                  and domvalue_l eq e_usrsettings-autyp order by primary key.
   endselect.
 
 
 endfunction.
-

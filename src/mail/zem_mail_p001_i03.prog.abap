@@ -25,12 +25,12 @@ class lcl_report definition.
   public section.
 
     types : begin of ty_list ,
-              icon        type icon-id,
+              icon        type c LENGTH 4,
               proce_id    type zem_mail_t001-proce_id,
-              ptext       type dd07t-ddtext,
+              ptext       type ddcds_customer_domain_value_t-text,
               mail_id     type zem_mail_t001-mail_id,
               statu       type zem_mail_t001-statu,
-              stext       type dd07t-ddtext,
+              stext       type ddcds_customer_domain_value_t-text,
               sender      type zem_mail_t001-sender,
               receiver    type so_recname,
               objdes      type zem_mail_t001-objdes,
@@ -42,11 +42,11 @@ class lcl_report definition.
               send_time   type zem_mail_t001-send_time,
             end of ty_list .
 
-    types : begin of ty_dd07t ,
-              domname    type dd07t-domname,
-              domvalue_l type dd07t-domvalue_l,
-              ddtext     type dd07t-ddtext,
-            end of ty_dd07t .
+   TYPES: BEGIN OF ty_dd07t,
+         domname    TYPE c LENGTH 30,
+         domvalue_l TYPE c LENGTH 10,
+         ddtext     TYPE c LENGTH 60,
+       END OF ty_dd07t.
 
     data : mt_list  type standard table of ty_list,
            ms_list  type ty_list.
@@ -72,15 +72,15 @@ class lcl_report definition.
       at_selection_screen,
       set_selection_value,
 *      confirm_popup importing iv_message type char200 exporting ev_response type char1,
-      get_data returning value(rv_subrc) type sy-subrc,
+      get_data returning value(r_subrc) type sy-subrc,
       set_data,
-      progress_indicator importing iv_text type any,
-      check_fields returning value(rv_subrc) type sy-subrc,
+      progress_indicator importing i_text type any,
+      check_fields returning value(r_subrc) type sy-subrc,
       prepare_alv,
-      counter importing iv_statu type char1 returning value(rv_count) type i,
-      mails_to_check importing it_rows type salv_t_row,
+      counter importing i_statu type char1 returning value(r_count) type i,
+      mails_to_check importing i_rows type salv_t_row,
       auto_check,
-      show_mail importing it_rows type salv_t_row.
+      show_mail importing i_rows type salv_t_row.
 
   protected section.
 
@@ -110,8 +110,8 @@ class lcl_report definition.
       set_end_of_page,
       set_alv_properties,
       set_column_text
-        importing iv_fname type lvc_fname
-                  iv_text  type any,
+        importing i_fname type lvc_fname
+                  i_text  type any,
 *      set_sort
 *        importing value(iv_col)  type lvc_fname
 *                  value(iv_seq)  type salv_de_sort_sequence
@@ -171,7 +171,7 @@ class lcl_report implementation.
 
   method get_data.
 *
-    rv_subrc = 0.
+    r_subrc = 0.
 
 *    select  PROCE_ID
 *            MAIL_ID
@@ -251,7 +251,7 @@ SELECT mandt
 
 
 IF sy-subrc <> 0.
-  rv_subrc = 4.
+  r_subrc = 4.
   RETURN.
 ENDIF.
 
@@ -275,9 +275,15 @@ ENDLOOP.
 
 
 
-    select domname domvalue_l ddtext from dd07t into corresponding fields of table mt_dd07t
-      where domname    like 'ZEM_MAIL%'
-      and   ddlanguage eq sy-langu .
+SELECT domain_name AS domname,
+       value_low   AS domvalue_l,
+       text        AS ddtext
+  FROM ddcds_customer_domain_value_t(
+         p_domain_name = 'ZEM_MAIL'
+       )
+  WHERE language = @sy-langu
+  INTO TABLE @mt_dd07t.
+
     sort mt_dd07t by domname domvalue_l.
 
     select mandt langu proce_id  proce_text from zem_mail_t002_t into corresponding fields of table mt_t002t
@@ -355,14 +361,14 @@ types: BEGIN OF tt_receivers_sel,
     call function 'SAPGUI_PROGRESS_INDICATOR'
       exporting
         percentage = 75
-        text       = iv_text.
+        text       = i_text.
 
   endmethod.
 
   method check_fields.
 *-
 "    data lv_response .
-    rv_subrc = 0 .
+    r_subrc = 0 .
 return.
   endmethod.
 
@@ -501,21 +507,21 @@ return.
     set handler go_report->on_link_click for mo_events.
 try.
 * Set Column Text..
-    me->set_column_text( iv_fname = 'STEXT' iv_text = text-h01 ).
-    me->set_column_text( iv_fname = 'PTEXT' iv_text = text-h02 ).
-    me->set_column_text( iv_fname = 'CREATOR' iv_text = text-h03 ).
-    me->set_column_text( iv_fname = 'RECEIVER'  iv_text = text-h12 ).
-    me->set_column_text( iv_fname = 'STAT_DATE' iv_text = text-h04 ).
-    me->set_column_text( iv_fname = 'STAT_TIME' iv_text = text-h05 ).
-    me->set_column_text( iv_fname = 'SEND_DATE' iv_text = text-h06 ).
-    me->set_column_text( iv_fname = 'SEND_TIME' iv_text = text-h07 ).
+    me->set_column_text( i_fname = 'STEXT' i_text = text-h01 ).
+    me->set_column_text( i_fname = 'PTEXT' i_text = text-h02 ).
+    me->set_column_text( i_fname = 'CREATOR' i_text = text-h03 ).
+    me->set_column_text( i_fname = 'RECEIVER'  i_text = text-h12 ).
+    me->set_column_text( i_fname = 'STAT_DATE' i_text = text-h04 ).
+    me->set_column_text( i_fname = 'STAT_TIME' i_text = text-h05 ).
+    me->set_column_text( i_fname = 'SEND_DATE' i_text = text-h06 ).
+    me->set_column_text( i_fname = 'SEND_TIME' i_text = text-h07 ).
 
     mo_columns = mo_alv->get_columns( ).
     mo_column ?= mo_columns->get_column( 'RECEIVER' ).
     mo_column->set_output_length('100').
 
-    catch cx_salv_not_found into data(lx_not_found).
-      message LX_NOT_FOUND->GET_TEXT( ) type 'S' DISPLAY LIKE 'E'.
+    catch cx_salv_not_found into data(lv_not_found).
+      message Lv_NOT_FOUND->GET_TEXT( ) type 'S' DISPLAY LIKE 'E'.
       endtry.
 
 * Hotspot.
@@ -563,10 +569,10 @@ try.
            lv_textm type scrtext_m,
            lv_texts type scrtext_s.
 
-    lv_texts = lv_textm = lv_textl = iv_text.
+    lv_texts = lv_textm = lv_textl = i_text.
 
     try.
-        mo_column ?= mo_columns->get_column( iv_fname ).
+        mo_column ?= mo_columns->get_column( i_fname ).
         mo_column->set_long_text( lv_textl ).
         mo_column->set_medium_text( lv_textm ).
         mo_column->set_short_text( lv_texts ).
@@ -615,14 +621,14 @@ try.
 
         go_report->mails_to_check(
           exporting
-            it_rows = lt_rows ).
+            i_rows = lt_rows ).
 
         go_check->control_mails(
           exporting
-            it_check = mt_check
-            iv_wait  = p_wait
+            i_check = mt_check
+            i_wait  = p_wait
           importing
-            et_check = it_check ).
+            e_check = it_check ).
 
         sort it_check by proce_id mail_id.
         loop at mt_list assigning field-symbol(<mail>).
@@ -654,7 +660,7 @@ try.
 
         go_report->show_mail(
           exporting
-            it_rows = lt_rows ).
+            i_rows = lt_rows ).
 
       when '&CANCEL'.
 
@@ -694,8 +700,8 @@ return.
     data lt_list type table of ty_list .
 
     lt_list[] = mt_list[] .
-    if iv_statu ne space . delete lt_list where statu ne iv_statu . endif . "#EC CI_STDSEQ
-    describe table lt_list lines rv_count .
+    if i_statu ne space . delete lt_list where statu ne i_statu . endif . "#EC CI_STDSEQ
+    describe table lt_list lines r_count .
 
   endmethod.
 
@@ -712,28 +718,28 @@ return.
     lo_f_label = lo_footer->create_label( row = 1 column = 1 ).
     lo_f_label->set_text( text-h08 ).
 
-    lv_count = me->counter( exporting iv_statu = '1' ).
+    lv_count = me->counter( exporting i_statu = '1' ).
     lo_f_flow = lo_footer->create_flow( row = 1  column = 2 ).
     lo_f_flow->create_text( text = lv_count ).
 *
     lo_f_label = lo_footer->create_label( row = 1 column = 3 ).
     lo_f_label->set_text( text-h09 ).
 
-    lv_count = me->counter( exporting iv_statu = '2' ).
+    lv_count = me->counter( exporting i_statu = '2' ).
     lo_f_flow = lo_footer->create_flow( row = 1  column = 4 ).
     lo_f_flow->create_text( text = lv_count ).
 *
     lo_f_label = lo_footer->create_label( row = 1 column = 5 ).
     lo_f_label->set_text( text-h10 ).
 
-    lv_count = me->counter( exporting iv_statu = '3' ).
+    lv_count = me->counter( exporting i_statu = '3' ).
     lo_f_flow = lo_footer->create_flow( row = 1  column = 6 ).
     lo_f_flow->create_text( text = lv_count ).
 *
     lo_f_label = lo_footer->create_label( row = 1 column = 7 ).
     lo_f_label->set_text( text-h11 ).
 
-    lv_count = me->counter( exporting iv_statu = '' ).
+    lv_count = me->counter( exporting i_statu = '' ).
     lo_f_flow = lo_footer->create_flow( row = 1  column = 8 ).
     lo_f_flow->create_text( text = lv_count ).
 
@@ -744,7 +750,7 @@ return.
 
   method mails_to_check.
     clear mt_check.
-    loop at it_rows into data(ls_row) .
+    loop at i_rows into data(ls_row) .
       read table mt_list into ms_list index ls_row .
       if sy-subrc eq 0.
         clear ms_check.
@@ -773,10 +779,10 @@ return.
 
     go_check->control_mails(
       exporting
-        it_check = mt_check
-        iv_wait  = p_wait
+        i_check = mt_check
+        i_wait  = p_wait
       importing
-        et_check = it_check ).
+        e_check = it_check ).
 
   endmethod.
 
@@ -784,7 +790,7 @@ return.
     data: lt_contents_txt type srm_t_solisti1,
           lv_line         type string.
 
-    loop at it_rows into data(ls_row) .
+    loop at i_rows into data(ls_row) .
       read table mt_list into ms_list index ls_row .
     endloop.
 
@@ -800,7 +806,7 @@ return.
 
     else.
       loop at lt_contents_txt into data(ls_contents).
-        concatenate lv_line ls_contents-line into lv_line.
+        concatenate lv_line ls_contents-line into lv_line.  "#EC CI_NOORDER
       endloop.
 
       cl_demo_output=>begin_section( 'Mail Contents' ).

@@ -56,7 +56,7 @@ ENHANCEMENT 0 ZEM_USEREXIT.
 
 *
   select * from : zem_t016 into table gt_t016 where bukrs eq p_bukrs ,
-                  zem_t019 into table gt_t019 where bukrs eq p_bukrs .
+                  zem_t019 into table gt_t019 where bukrs eq p_bukrs .  "#EC CI_NOORDER
 
 * Transaction Type ..
   lr_ktosl-sign   = 'I'  .

@@ -8,12 +8,20 @@ function zem_f001_52.
 *"----------------------------------------------------------------------
 
   types : begin of ty_satir,
-            stcd1 type c length 16,
-            stcd2 type c length 11,
-            telf1 type c length 30,
-            telfx type c length 31,
+            stcd1 type stcd1,
+            stcd2 type stcd2,
+            telf1 type telf1,
+            telfx type telfx,
             land1 type land1,
           end of ty_satir.
+
+          TYPES: BEGIN OF ty_dd07v,
+         domain_name   TYPE c LENGTH 30,
+         value_position TYPE n LENGTH 4,
+         value_low     TYPE c LENGTH 10,
+         value_high    TYPE c LENGTH 10,
+         ddtext        TYPE string,
+       END OF ty_dd07v.
 
   data : ls_fields     type ihttpnvp,
 "         lv_jsonrequest   type string,
@@ -40,9 +48,7 @@ function zem_f001_52.
       "   lv_t003_formn type zem_t003-formn,
          ls_satir      type ty_satir,
 "         lt_dd07v      type standard table of dd07v,
-         begin of ls_dd07v,
-           domainvaluetext type c length 60,
-         end of ls_dd07v.
+        ls_dd07v TYPE ty_dd07v.
 
 
   sort t_fields by name.
@@ -172,19 +178,9 @@ SEQNO
       output = lv_accno.
 
   if ls_t003-mtype eq '01' or ls_t003-mtype eq '03'.
-    select single taxnumber1   as stcd1,
-                  taxnumber2   as stcd2,
-                  country      as land1
-      from i_customer
-      where customer eq @lv_accno
-      into corresponding fields of @ls_satir.
+    select single *  into  corresponding fields of ls_satir from kna1 where kunnr eq lv_accno.
   elseif ls_t003-mtype eq '02' or ls_t003-mtype eq '04'.
-    select single taxnumber1   as stcd1,
-                  taxnumber2   as stcd2,
-                  country      as land1
-      from i_supplier
-      where supplier eq @lv_accno
-      into corresponding fields of @ls_satir.
+    select single *  into  corresponding fields of ls_satir from lfa1  where lifnr eq lv_accno.
   endif.
 
   data ls_yanit type zem_t015 .
@@ -217,7 +213,7 @@ SEQNO
          lv_manuel(1).
   clear:lv_manuel.
   if ls_t010-conid is not initial.
-    select text from ddcds_customer_domain_value_t( p_domain_name = 'ZEM_DO_105' ) into  ls_dd07v UP TO 1 ROWS where language  = 'T' and value_low = @ls_t010-conid ORDER BY PRIMARY KEY.
+    select  DDTEXT from dd07v into  ls_dd07v UP TO 1 ROWS  where domname = 'ZEM_DO_105' and ddlanguage  = 'T' and domvalue_l = ls_t010-conid ORDER BY PRIMARY KEY.
       ENDSELECT.
     lv_manuel = 'X'.
   endif.
@@ -256,7 +252,7 @@ SEQNO
                            '","mstxt":"'  ls_t001-textl
                            '","erdatx":"' lv_erdatx
                            '","durum":"'  lv_durum
-                           '","cevap":"'  ls_dd07v-domainvaluetext
+                           '","cevap":"'  ls_dd07v-ddtext
                            '","manuel":"' lv_manuel
                            '","budat":"'  ls_t003-budat
                            '","budat2":"'  lv_budat2
@@ -269,4 +265,3 @@ SEQNO
 ***  endcase.
 response =    lv_responsejson.
 endfunction.
-
